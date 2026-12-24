@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MACRO BR — Roblox Aim Tools and Macros</title>
+<meta name="claude:search" content="MACRO BR is a gaming tools website for Roblox players, with a browser aim trainer, crosshair and sensitivity settings, and a configurable Double E AutoHotkey macro with free downloads. Dark black, charcoal and silver esports look.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08090a;--panel:#131518;--panel2:#1b1e22;--line:#2a2e34;--silver:#c9ced6;--white:#f3f5f7;--mute:#8d949e;--ok:#6ee7a0;--warn:#f2c14e;--bad:#ff6b6b;--head:'Chakra Petch',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg) radial-gradient(900px 420px at 50% -80px,#22262c,transparent) no-repeat;color:var(--silver);font:15px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:var(--head);color:var(--white);line-height:1.15;margin:0 0 .5em;letter-spacing:.02em}
+a{color:var(--white)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(8,9,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:auto;display:flex;align-items:center;gap:16px;padding:12px 18px}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px var(--head);color:var(--white);text-decoration:none;letter-spacing:.14em;margin-right:auto}
+nav{display:flex;gap:4px}
+nav a{padding:8px 12px;text-decoration:none;color:var(--mute);font:600 14px var(--head);text-transform:uppercase;border-bottom:2px solid transparent;transition:.2s}
+nav a:hover,nav a[aria-current]{color:var(--white);border-color:var(--silver)}
+#menu{display:none}
+@media(max-width:780px){#menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 18px}nav.open{display:flex}}
+main{max-width:1120px;margin:auto;padding:32px 18px 60px;min-height:70vh}
+.view{display:none}.view.on{display:block;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));align-items:start}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel) 60%);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0;transition:border-color .25s,transform .25s}
+.card:hover{border-color:#555c66}
+.btn,button{font:600 14px var(--head);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;background:var(--panel2);color:var(--white);border:1px solid #454b54;border-radius:8px;padding:10px 16px;text-decoration:none;display:inline-block;transition:.18s}
+.btn:hover,button:hover{border-color:var(--silver);transform:translateY(-1px)}
+button:active{transform:translateY(1px)}
+.primary{background:linear-gradient(180deg,#eef1f4,#aab1bb);color:#0b0c0e;border-color:#eef1f4}
+.on-state{border-color:var(--ok)!important;color:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tag{display:inline-block;font:700 11px var(--head);letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:4px;border:1px solid;margin:0 6px 10px 0}
+.practice{color:var(--ok)}.automation{color:var(--warn)}.untested{color:var(--bad)}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+select,input[type=number]{width:100%;background:#0c0d0f;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}
+input[type=range]{width:100%;accent-color:#c9ced6}
+input[type=checkbox]{accent-color:#c9ced6;width:16px;height:16px;vertical-align:-3px}
+.note{border-left:3px solid var(--warn);background:#17150f;padding:12px 14px;border-radius:6px;margin:16px 0}
+pre{background:#060708;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;max-height:320px;font:12px/1.55 ui-monospace,Consolas,monospace;white-space:pre;user-select:text}
+code{background:#0c0d0f;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;color:var(--white);font-weight:600}
+footer{border-top:1px solid var(--line);padding:24px 18px;text-align:center;color:var(--mute);font-size:13px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,200%);visibility:hidden;background:var(--white);color:#0b0c0e;padding:10px 18px;border-radius:8px;font-weight:600;transition:.3s;z-index:30;max-width:90%}
+#toast.show{transform:translate(-50%,0);visibility:visible}
+</style>
+<header><div class="bar">
+<a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#c9ced6" stroke-width="2"><path d="M16 1 30 9v14L16 31 2 23V9z"/><path d="M9 22V11l7 7 7-7v11"/></svg>MACRO BR</a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav"><a href="#home">Home</a><a href="#aim">Aim Tools</a><a href="#macros">Macros</a><a href="#downloads">Downloads</a><a href="#tutorials">Tutorials</a><a href="#faq">FAQ</a></nav>
+</div></header>
+<main>
+
+<section class="view on" id="v-home">
+<style>
+.hero{text-align:center;padding:48px 0 40px}
+.hero h1{font-size:clamp(42px,9vw,84px);background:linear-gradient(180deg,#fff,#7d848e);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.08em}
+.hero p{max-width:560px;margin:0 auto 24px;font-size:17px}.hero .row{justify-content:center}
+</style>
+<div class="hero"><h1>MACRO BR</h1><p>Aim practice, crosshair settings and a configurable Double E macro for Roblox players. Free, with every script readable before you run it.</p>
+<div class="row"><a class="btn primary" href="#downloads">Free downloads</a><a class="btn" href="#aim">Train your aim</a></div></div>
+<div class="grid">
+<div class="card"><span class="tag practice">Practice tool</span><h3>Aim Tools</h3><p>Flick and tracking drills that run only inside this web page. They never touch Roblox.</p><a class="btn" href="#aim">Open Aim Tools</a></div>
+<div class="card"><span class="tag automation">Input automation</span><h3>Double E Macro</h3><p>Press E once and it is sent twice. Choose your keys and delay, then download your own AutoHotkey script.</p><a class="btn" href="#macros">Configure macro</a></div>
+<div class="card"><span class="tag untested">Read first</span><h3>Honest status</h3><p>The website controls were checked in a desktop and mobile-size browser. The AutoHotkey scripts have <b>not yet been run on Windows or in Roblox</b>.</p><a class="btn" href="#tutorials">How to test it</a></div>
+</div>
+</section>
+
+<section class="view" id="v-aim">
+<style>
+.arena{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b0c0e}
+#arena{display:block;width:100%;height:min(460px,65vh);touch-action:none;cursor:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;font-size:12px;color:var(--mute)}
+.stats b{display:block;font:700 22px var(--head);color:var(--white)}
+.swatch{width:34px;height:34px;padding:0;border-radius:50%}.swatch[aria-pressed=true]{outline:2px solid var(--white);outline-offset:2px}
+#xprev{display:block;margin:0 auto;background:repeating-conic-gradient(#202329 0 25%,#17191d 0 50%) 0 0/24px 24px;border-radius:8px}
+</style>
+<h2>Aim Tools</h2><span class="tag practice">Practice tools — not game cheats</span>
+<p>Everything on this page runs in your browser. It cannot read, aim or click inside Roblox.</p>
+<div class="row"><button id="bFlick" class="primary">Start flick drill</button><button id="bTrack">Start tracking drill</button><button id="bDemoF">Watch flick demo</button><button id="bDemoT">Watch tracking demo</button><button id="bStop">Stop</button></div>
+<div class="stats"><div>Time<b id="sTime">30</b></div><div>Hits<b id="sHit">0</b></div><div id="accBox">Accuracy<b id="sAcc">–</b></div><div>Avg reaction<b id="sRt">–</b></div></div>
+<div class="arena"><canvas id="arena" aria-label="Aim practice arena"></canvas></div>
+<p id="amsg" aria-live="polite">Pick a drill. Each lasts 30 seconds.</p>
+<div class="grid">
+<div class="card"><h3>Sensitivity</h3>
+<label><input type="checkbox" id="lock"> Lock the mouse in the arena (desktop). Needed for the slider to apply; press Esc to release.</label>
+<label for="sens">Practice sensitivity: <b id="sensV">1.00</b></label><input type="range" id="sens" min="0.1" max="3" step="0.05" value="1">
+<label for="size">Target size: <b id="sizeV">26</b> px</label><input type="range" id="size" min="10" max="50" value="26">
+<p>This changes the practice arena only. To change Roblox sensitivity, open the in-game menu, then Settings.</p></div>
+<div class="card"><h3>Crosshair</h3><canvas id="xprev" width="140" height="140"></canvas>
+<label>Colour</label><div class="row" id="colors"></div>
+<label for="xLen">Line length</label><input type="range" id="xLen" min="0" max="30" value="10">
+<label for="xTh">Thickness</label><input type="range" id="xTh" min="1" max="8" value="2">
+<label for="xGap">Centre gap</label><input type="range" id="xGap" min="0" max="20" value="4">
+<label for="xOp">Opacity (%)</label><input type="range" id="xOp" min="20" max="100" value="100">
+<label><input type="checkbox" id="xDot" checked> Centre dot</label><label><input type="checkbox" id="xOut" checked> Black outline</label>
+<div class="row" style="margin-top:12px"><button id="xSave" class="primary">Download PNG</button><button id="xReset">Reset</button></div>
+<p>The crosshair is used in the arena above. The PNG is an image; it does not add a crosshair to Roblox.</p></div>
+</div>
+</section>
+
+<section class="view" id="v-macros">
+<style>
+.led{display:flex;align-items:center;gap:10px;font:700 20px var(--head);color:var(--mute)}
+.led i{width:14px;height:14px;border-radius:50%;background:#555c66}
+.led.on{color:var(--ok)}.led.on i{background:var(--ok);box-shadow:0 0 14px var(--ok);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.keys{display:flex;gap:12px;margin:14px 0}.key{width:64px;height:64px;border:1px solid #454b54;border-bottom-width:5px;border-radius:10px;display:grid;place-items:center;font:700 26px var(--head);color:var(--mute);transition:.06s}
+.key.hit{background:var(--white);color:#000;transform:translateY(3px)}
+#log{min-height:1.6em;font-family:ui-monospace,monospace;font-size:13px}
+</style>
+<h2>Double E Macro</h2><span class="tag automation">Input automation — acts on your PC</span><span class="tag untested">Not yet tested on Windows / Roblox</span>
+<div class="note"><b>Check the rules before you use it.</b> Some Roblox games ban macros, and Roblox or a game can act against your account. Use it only where automation is allowed. MACRO BR makes no claim that it is undetectable or approved. <a href="https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use" target="_blank" rel="noopener">Roblox Terms of Use</a></div>
+<div class="grid">
+<div class="card"><h3>1. Settings</h3>
+<label for="kTrig">Trigger key (default E: press E, get E twice)</label><div class="row" style="flex-wrap:nowrap"><select id="kTrig"></select><button id="bind">Press a key</button></div>
+<label for="kTog">On / off toggle key</label><select id="kTog"></select>
+<label for="kExit">Close script key</label><select id="kExit"></select>
+<label for="delay">Delay between the two presses (ms): 10–1000</label><input type="number" id="delay" min="10" max="1000" value="60">
+<label for="hold">How long each E is held (ms): 10–200</label><input type="number" id="hold" min="10" max="200" value="30">
+<label><input type="checkbox" id="only" checked> Only work while the Roblox window is focused</label>
+<p id="kerr" style="color:var(--bad)" aria-live="polite"></p>
+<div class="row"><button class="primary" id="dCustom">Download my script</button><button id="copy">Copy script</button><button id="mReset">Reset</button></div></div>
+<div class="card"><h3>2. Browser preview</h3><p>Shows the timing on this page only. It does <b>not</b> send keys to Roblox or reflect the script on your PC.</p>
+<div class="led" id="led" role="status"><i></i><span id="ledT">PREVIEW OFF</span></div>
+<div class="keys"><div class="key" id="k1">E</div><div class="key" id="k2">E</div></div>
+<div class="row"><button id="tog">Turn preview on</button><button id="fire">Press trigger</button></div>
+<p id="log" aria-live="polite"></p>
+<h3>Status on your PC</h3><p>The downloaded script shows its real status in a small overlay at the top-left of your screen: <b>MACRO BR: OFF</b> or <b>ON</b>. It starts OFF. Exclusive fullscreen may hide overlays; the tray icon tooltip shows the same status.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Your script</h3><pre id="code"></pre></div>
+<div class="card" style="margin-top:16px"><h3>Install</h3><ol>
+<li>On Windows, install <b>AutoHotkey v2</b> from <a href="https://www.autohotkey.com/" target="_blank" rel="noopener">autohotkey.com</a>.</li>
+<li>Download the ZIP, right-click it and choose <b>Extract All</b>.</li>
+<li>Open the <code>.ahk</code> file in Notepad and read it, then double-click it.</li>
+<li>Press your toggle key until the overlay says ON, then press your trigger key.</li><li>With E as the trigger, turn it OFF before typing in chat or holding E to interact.</li>
+<li>Press the close key, or right-click the tray icon and choose Exit, when finished.</li></ol></div>
+</section>
+
+<section class="view" id="v-downloads">
+<h2>Downloads</h2><p>All free. The macros are written for AutoHotkey v2 on Windows and <b>have not yet been tested on Windows or in Roblox</b>.</p>
+<p id="dlnote" class="note" hidden>Saving files isn't available in this view. Use "View contents" and copy the text instead.</p>
+<div class="grid" id="cards"></div>
+</section>
+
+<section class="view" id="v-tutorials">
+<h2>Tutorials</h2>
+<details open><summary>Test the macro safely in Notepad</summary><ol><li>Install AutoHotkey v2.</li><li>Download <b>Double E — Notepad test</b> and extract it.</li><li>Open Notepad, then double-click the script.</li><li>Press F8. The overlay should say ON.</li><li>Press E once. Notepad should show <code>ee</code>.</li><li>Press F8 again (E should type once), then F10 to close.</li></ol><p>If all six steps behave as described, try the Roblox-only build in a game that allows macros.</p><a class="btn" href="#downloads">Get the test build</a></details>
+<details><summary>Change keys and delay</summary><p>Set them on the Macros page and download again, or edit the lines at the top of the script and reload it. If a game misses the second E, raise the delay in steps of 20 ms.</p><a class="btn" href="#macros">Open settings</a></details>
+<details><summary>Get more from aim practice</summary><p>Start with large targets and aim for accuracy. Reduce the size once you stay above 90%. In flick drills, move fast toward the target, then make a small correction. In tracking, move smoothly and look slightly ahead.</p><a class="btn" href="#aim">Practise now</a></details>
+<details><summary>Check a download's fingerprint</summary><p>Each script card shows the SHA-256 of the .ahk file inside its ZIP. After extracting, run this in PowerShell and compare:</p><pre>Get-FileHash .\MACRO-BR-DoubleE.ahk -Algorithm SHA256</pre></details>
+</section>
+
+<section class="view" id="v-faq">
+<h2>FAQ</h2>
+<details><summary>Is this a cheat?</summary><p>The aim tools are practice only and never touch the game. The macro is input automation: it presses keys for you. Some games treat that as cheating, so check their rules.</p></details>
+<details><summary>Can I get banned?</summary><p>Yes, it is possible. Rules vary between games and can change.</p></details>
+<details><summary>Has the macro been tested?</summary><p>Not yet on Windows or in Roblox. The website's own controls have been checked in a browser. Use the Notepad test first.</p></details>
+<details><summary>Why is the download a ZIP?</summary><p>It holds the readable <code>.ahk</code> script and a short instruction file. There is no .exe.</p></details>
+<details><summary>Does it work on phone, Mac or console?</summary><p>No. The macro needs Windows. The aim drills also work with touch.</p></details>
+<details><summary>Nothing happens when I press the key</summary><p>Check the overlay says ON. With the Roblox-only option, the Roblox desktop player (RobloxPlayerBeta.exe) must be focused; the Microsoft Store version uses a different process name. If Roblox runs as administrator, run the script the same way only after reading it.</p></details>
+<details><summary>My antivirus warned me</summary><p>Do not override a warning blindly. Read the script, compare the SHA-256, and get AutoHotkey only from its official site.</p></details>
+</section>
+</main>
+<footer>MACRO BR is an independent project. Not affiliated with or endorsed by Roblox Corporation.</footer>
+<div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2600)}
+function load(k,d){try{return Object.assign({},d,JSON.parse(localStorage.getItem(k)))}catch{return{...d}}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+
+/* routing */
+const VIEWS=['home','aim','macros','downloads','tutorials','faq'];let view='home';
+function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';
+ VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===view));
+ document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ closeMenu();scrollTo({top:0,behavior:'instant'});if(view==='aim')resize();else stop()}
+function closeMenu(){$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
+$('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
+$('nav').onclick=closeMenu;
+
+/* files */
+const dlP=window.claude?.use?window.claude.use('downloads').catch(()=>null):undefined;
+if(dlP)dlP.then(d=>{if(!d)$('dlnote').hidden=false});
+async function save(name,blob){
+ if(dlP){const d=await dlP;if(!d){toast('Saving is unavailable here. Copy the script instead.');return}
+  try{await d.save({filename:name,data:blob});toast('Saved '+name)}catch(e){toast(e.code==='declined'?'Download cancelled':'Could not save ('+e.code+')')}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Download started: '+name)}
+const enc=new TextEncoder();
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+function crc(b){let c=~0;for(const x of b)c=CRC[(c^x)&255]^(c>>>8);return~c>>>0}
+function zip(files){const out=[],dir=[];let off=0;
+ const rec=a=>{const n=a.reduce((s,[,w])=>s+w,0),v=new DataView(new ArrayBuffer(n));let p=0;for(const[x,w]of a){w===2?v.setUint16(p,x,true):v.setUint32(p,x,true);p+=w}return new Uint8Array(v.buffer)};
+ for(const[name,text]of files){const n=enc.encode(name),d=enc.encode(text),c=crc(d);
+  const com=[[20,2],[0x800,2],[0,2],[0,2],[0x5D98,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+  out.push(rec([[0x04034b50,4],...com]),n,d);dir.push(rec([[0x02014b50,4],[20,2],...com,[0,2],[0,2],[0,2],[0,4],[off,4]]),n);off+=30+n.length+d.length}
+ const size=dir.reduce((s,a)=>s+a.length,0);
+ return new Blob([...out,...dir,rec([[0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[size,4],[off,4],[0,2]])],{type:'application/zip'})}
+async function sha(text){try{const h=await crypto.subtle.digest('SHA-256',enc.encode(text));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch{return'unavailable in this browser'}}
+
+/* macro */
+const DEF={trig:'e',tog:'F8',exit:'F10',delay:60,hold:30,only:true};
+const F=Array.from({length:12},(_,i)=>'F'+(i+1)),NAV=['Insert','Home','End','PgUp','PgDn'];
+const TRIG=[...'ebcfghijklmnopqrtuvxyz','0','1','2','3','4','5','6','7','8','9','XButton1','XButton2','MButton','CapsLock','Tab',...F,...NAV];
+const NICE={XButton1:'Mouse side button 1',XButton2:'Mouse side button 2',MButton:'Middle mouse'};
+for(const[id,list]of[['kTrig',TRIG],['kTog',[...F,...NAV]],['kExit',[...F,...NAV]]])$(id).innerHTML=list.map(k=>`<option value="${k}">${NICE[k]||k.toUpperCase()}</option>`).join('');
+let cfg=load('mbr-macro-e',DEF);
+function script(c){return `; MACRO BR - Double E (AutoHotkey v2)
+; Sends E twice when you press the trigger key. No network or file access.
+; Status: NOT yet tested on Windows or Roblox. Check game rules before use.
+#Requires AutoHotkey v2.0
+#SingleInstance Force
+
+TRIGGER_KEY := "${c.trig}"
+TOGGLE_KEY  := "${c.tog}"
+EXIT_KEY    := "${c.exit}"
+DELAY_MS    := ${c.delay}
+HOLD_MS     := ${c.hold}
+ROBLOX_ONLY := ${c.only}
+
+enabled := false
+
+statusGui := Gui("+AlwaysOnTop -Caption +ToolWindow +E0x20")
+statusGui.BackColor := "111214"
+statusGui.SetFont("s10 bold cC9CED6", "Segoe UI")
+statusText := statusGui.Add("Text", "w260 Center")
+UpdateStatus()
+statusGui.Show("x12 y12 NoActivate")
+WinSetTransparent(230, statusGui)
+
+Hotkey("*$" TOGGLE_KEY, ToggleMacro)
+Hotkey("*$" EXIT_KEY, (*) => ExitApp())
+HotIf(CanFire)
+Hotkey("*$" TRIGGER_KEY, DoubleE)
+HotIf()
+
+CanFire(*) {
+    return enabled && (!ROBLOX_ONLY || WinActive("ahk_exe RobloxPlayerBeta.exe"))
+}
+
+ToggleMacro(*) {
+    global enabled
+    enabled := !enabled
+    UpdateStatus()
+    SoundBeep(enabled ? 900 : 500, 90)
+    KeyWait(TOGGLE_KEY)
+}
+
+UpdateStatus() {
+    state := enabled ? "ON" : "OFF"
+    statusText.SetFont(enabled ? "c6EE7A0" : "cC9CED6")
+    statusText.Value := "MACRO BR: " state "  (" TOGGLE_KEY " toggle)"
+    A_IconTip := "MACRO BR Double E: " state
+}
+
+PressE() {
+    SendEvent("{Blind}{e down}")
+    Sleep(HOLD_MS)
+    SendEvent("{Blind}{e up}")
+}
+
+DoubleE(*) {
+    PressE()
+    Sleep(DELAY_MS)
+    PressE()
+    KeyWait(TRIGGER_KEY, "P")  ; wait for your finger to lift: one double press per press
+}
+`.replace(/\n/g,'\r\n')}
+function readme(c){return `MACRO BR - Double E macro\r\n\r\n1. Install AutoHotkey v2 from https://www.autohotkey.com/\r\n2. Extract this ZIP, read the .ahk file, then double-click it.\r\n3. ${c.tog} = on/off, ${c.trig} = double E, ${c.exit} = close.\r\n   It starts OFF. ${c.only?'Works only while the Roblox desktop player is focused.':'Works in every window: use it to test in Notepad, then close it.'}\r\n\r\nNot yet tested on Windows or Roblox. Macros may break a game's rules and risk your account.\r\n`}
+function valid(){const c=cfg;let e='';
+ if(new Set([c.trig,c.tog,c.exit]).size<3)e='Trigger, toggle and close keys must all be different.';
+ else if(!(Number.isInteger(c.delay)&&c.delay>=10&&c.delay<=1000))e='Delay must be a whole number from 10 to 1000.';
+ else if(!(Number.isInteger(c.hold)&&c.hold>=10&&c.hold<=200))e='Hold time must be a whole number from 10 to 200.';
+ $('kerr').textContent=e;return!e}
+function showCfg(){$('kTrig').value=cfg.trig;$('kTog').value=cfg.tog;$('kExit').value=cfg.exit;$('delay').value=cfg.delay;$('hold').value=cfg.hold;$('only').checked=cfg.only;refresh()}
+function refresh(){const ok=valid();$('code').textContent=ok?script(cfg):'Fix the setting marked above to generate your script.';$('dCustom').disabled=$('copy').disabled=!ok;if(ok)store('mbr-macro-e',cfg);else setOn(false)}
+for(const[id,k]of[['kTrig','trig'],['kTog','tog'],['kExit','exit'],['delay','delay'],['hold','hold'],['only','only']])
+ $(id).addEventListener('input',e=>{cfg[k]=k==='only'?e.target.checked:(k==='delay'||k==='hold')?(e.target.value===''?NaN:+e.target.value):e.target.value;refresh()});
+$('mReset').onclick=()=>{cfg={...DEF};showCfg();toast('Macro settings reset')};
+const bundle=(c,base)=>zip([[base+'.ahk',script(c)],['README.txt',readme(c)]]);
+$('dCustom').onclick=()=>save('MACRO-BR-DoubleE-custom.zip',bundle(cfg,'MACRO-BR-DoubleE'));
+async function copyText(t,el){try{await navigator.clipboard.writeText(t);toast('Copied')}catch{getSelection().selectAllChildren(el);toast('Text selected — press Ctrl+C')}}
+$('copy').onclick=()=>copyText(script(cfg),$('code'));
+
+/* preview */
+let on=false,busy=false,binding=false;
+function setOn(v){on=v;$('led').classList.toggle('on',v);$('ledT').textContent=v?'PREVIEW ON':'PREVIEW OFF';$('tog').textContent=v?'Turn preview off':'Turn preview on';$('tog').classList.toggle('on-state',v)}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function fire(){if(busy)return;if(!on){$('log').textContent='Preview is off: nothing sent.';return}if(!valid())return;busy=true;const{hold,delay}=cfg;
+ $('log').textContent='';for(const id of['k1','k2']){$(id).classList.add('hit');await wait(Math.max(hold,90));$(id).classList.remove('hit');if(id==='k1')await wait(Math.max(delay,60))}
+ $('log').textContent=`E (${hold} ms) → wait ${delay} ms → E (${hold} ms)`;busy=false}
+$('tog').onclick=()=>{if(valid())setOn(!on)};$('fire').onclick=fire;
+function keyName(e){const c=e.code;if(/^Key[A-Z]$/.test(c))return c[3].toLowerCase();if(/^Digit\d$/.test(c))return c[5];return{PageUp:'PgUp',PageDown:'PgDn'}[c]||c}
+$('bind').onclick=()=>{binding=true;$('bind').textContent='Waiting… (Esc)'};
+function bound(k){binding=false;$('bind').textContent='Press a key';if(k==='Escape')return;if(!TRIG.includes(k)){toast(k.toUpperCase()+' cannot be the trigger (WASD are reserved)');return}cfg.trig=k;showCfg()}
+const MB={1:'MButton',3:'XButton1',4:'XButton2'};
+addEventListener('mousedown',e=>{if(binding&&MB[e.button]){e.preventDefault();bound(MB[e.button])}});
+addEventListener('keydown',e=>{const k=keyName(e);
+ if(binding){e.preventDefault();bound(k);return}
+ if(view!=='macros'||e.repeat||e.ctrlKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if(k===cfg.tog){e.preventDefault();if(valid())setOn(!on)}else if(k===cfg.exit){e.preventDefault();setOn(false)}else if(k===cfg.trig){e.preventDefault();fire()}});
+
+/* crosshair */
+const XDEF={color:'#6ee7a0',len:10,th:2,gap:4,op:100,dot:true,out:true};let x=load('mbr-cross',XDEF);
+const COLORS={Green:'#6ee7a0',White:'#ffffff',Silver:'#c9ced6',Red:'#ff4d4d',Yellow:'#ffe14d',Cyan:'#4de8ff'};
+for(const[n,c]of Object.entries(COLORS)){const b=document.createElement('button');b.className='swatch';b.style.background=c;b.dataset.c=c;b.setAttribute('aria-label',n);b.onclick=()=>{x.color=c;showX()};$('colors').append(b)}
+function cross(g,px,py){g.save();g.globalAlpha=x.op/100;const{len,th,gap}=x,r=[];
+ if(len){r.push([px-th/2,py-gap-len,th,len],[px-th/2,py+gap,th,len],[px-gap-len,py-th/2,len,th],[px+gap,py-th/2,len,th])}
+ if(x.dot)r.push([px-th/2,py-th/2,th,th]);
+ if(x.out){g.fillStyle='#000';for(const[a,b,w,h]of r)g.fillRect(a-1,b-1,w+2,h+2)}
+ g.fillStyle=x.color;for(const q of r)g.fillRect(...q);g.restore()}
+function showX(){for(const[id,k]of[['xLen','len'],['xTh','th'],['xGap','gap'],['xOp','op']])$(id).value=x[k];$('xDot').checked=x.dot;$('xOut').checked=x.out;
+ document.querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===x.color));
+ const g=$('xprev').getContext('2d');g.clearRect(0,0,140,140);cross(g,70,70);store('mbr-cross',x)}
+for(const[id,k]of[['xLen','len'],['xTh','th'],['xGap','gap'],['xOp','op'],['xDot','dot'],['xOut','out']])$(id).addEventListener('input',e=>{x[k]=e.target.type==='checkbox'?e.target.checked:+e.target.value;showX()});
+$('xReset').onclick=()=>{x={...XDEF};showX();toast('Crosshair reset')};
+function savePng(){const c=document.createElement('canvas');c.width=c.height=100;cross(c.getContext('2d'),50,50);c.toBlob(b=>save('MACRO-BR-crosshair.png',b))}
+$('xSave').onclick=savePng;
+
+/* arena */
+const cv=$('arena'),g=cv.getContext('2d');let W=0,H=0,mode=null,raf,t0,last,st,tg,cur={x:0,y:0},demo;
+function resize(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);if(!mode){cur={x:W/2,y:H/2};draw()}}
+addEventListener('resize',()=>{if(view==='aim')resize()});
+const R=()=>+$('size').value,rand=(a,b)=>a+Math.random()*Math.max(0,b-a);
+function spawn(){tg={x:rand(R(),W-R()),y:rand(R(),H-R()),born:performance.now(),vx:(Math.random()<.5?-1:1)*rand(110,190),vy:rand(-140,140)}}
+function draw(){g.clearRect(0,0,W,H);g.strokeStyle='#1c1f24';for(let i=0;i<W;i+=40){g.beginPath();g.moveTo(i,0);g.lineTo(i,H);g.stroke()}for(let i=0;i<H;i+=40){g.beginPath();g.moveTo(0,i);g.lineTo(W,i);g.stroke()}
+ if(tg&&mode){const on=Math.hypot(cur.x-tg.x,cur.y-tg.y)<=R();g.beginPath();g.arc(tg.x,tg.y,R(),0,7);g.fillStyle=mode.includes('track')&&on?'#f3f5f7':'#8d949e';g.fill();g.lineWidth=3;g.strokeStyle='#e8ebef';g.stroke();g.lineWidth=1}
+ cross(g,cur.x,cur.y);if(demo){g.fillStyle='#f2c14e';g.font='700 13px sans-serif';g.fillText('DEMONSTRATION',12,22)}}
+function stats(left){$('sTime').textContent=Math.ceil(left);$('sHit').textContent=st.hit;const track=mode?.includes('track');
+ $('accBox').firstChild.textContent=track?'On target':'Accuracy';
+ $('sAcc').textContent=track?(st.total?Math.round(st.on/st.total*100)+'%':'–'):(st.hit+st.miss?Math.round(st.hit/(st.hit+st.miss)*100)+'%':'–');
+ $('sRt').textContent=st.hit?Math.round(st.rt/st.hit)+' ms':'–'}
+function start(m,isDemo){stop();resize();mode=m;demo=isDemo;st={hit:0,miss:0,rt:0,on:0,total:0};t0=last=performance.now();cur={x:W/2,y:H/2};spawn();
+ $('amsg').textContent=isDemo?(m==='flick'?'Demo: a fast move to the target, a short settle, then click.':'Demo: the crosshair follows smoothly and stays near the centre of the target.'):(m==='flick'?'Click or tap each target.':'Keep the crosshair on the moving target. On touch screens, drag.');
+ cv.scrollIntoView({block:'nearest'});raf=requestAnimationFrame(loop)}
+function loop(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;const left=(demo?12:30)-(now-t0)/1000;
+ if(left<=0){const msg=demo?'Demo finished.':mode==='track'?`Finished: ${$('sAcc').textContent} on target.`:`Finished: ${st.hit} hits, ${$('sAcc').textContent} accuracy.`;stats(0);stop();$('amsg').textContent=msg;return}
+ if(mode==='track'){tg.x+=tg.vx*dt;tg.y+=tg.vy*dt;const r=R();if(tg.x<r||tg.x>W-r){tg.vx*=-1;tg.x=Math.max(r,Math.min(W-r,tg.x))}if(tg.y<r||tg.y>H-r){tg.vy*=-1;tg.y=Math.max(r,Math.min(H-r,tg.y))}}
+ if(demo){const k=1-Math.exp(-dt*(mode==='flick'?11:9));cur.x+=(tg.x-cur.x)*k;cur.y+=(tg.y-cur.y)*k;if(mode==='flick'&&now-tg.born>550)hit(now)}
+ if(mode==='track'){st.total+=dt;if(Math.hypot(cur.x-tg.x,cur.y-tg.y)<=R())st.on+=dt}
+ stats(left);draw();raf=requestAnimationFrame(loop)}
+function hit(now){st.hit++;st.rt+=now-tg.born;spawn()}
+function stop(){cancelAnimationFrame(raf);const was=mode;mode=null;demo=false;tg=null;if(document.pointerLockElement)document.exitPointerLock();if(W)draw();return was}
+const locked=()=>document.pointerLockElement===cv;
+function point(e){const r=cv.getBoundingClientRect();cur={x:e.clientX-r.left,y:e.clientY-r.top}}
+cv.addEventListener('pointermove',e=>{if(demo)return;if(locked()){const s=+$('sens').value;cur.x=Math.max(0,Math.min(W,cur.x+e.movementX*s));cur.y=Math.max(0,Math.min(H,cur.y+e.movementY*s))}else point(e);if(!mode)draw()});
+cv.addEventListener('pointerdown',e=>{if(demo)return;if($('lock').checked&&e.pointerType==='mouse'&&!locked()){const fail=()=>toast('Mouse lock unavailable: aiming directly');try{cv.requestPointerLock()?.catch(fail)}catch{fail()}return}
+ if(!locked())point(e);if(mode!=='flick')return;if(Math.hypot(cur.x-tg.x,cur.y-tg.y)<=R())hit(performance.now());else st.miss++});
+$('bFlick').onclick=()=>start('flick');$('bTrack').onclick=()=>start('track');$('bDemoF').onclick=()=>start('flick',true);$('bDemoT').onclick=()=>start('track',true);
+$('bStop').onclick=()=>{if(stop())$('amsg').textContent='Stopped.'};
+for(const id of['sens','size'])$(id).addEventListener('input',e=>$(id+'V').textContent=id==='sens'?(+e.target.value).toFixed(2):e.target.value);
+
+/* download cards */
+const SAFE='Plain-text script. No network, file or game-memory access. Only presses E. ';
+const ITEMS=[
+ {t:'Double E — Roblox',d:'Press E once to send it twice. F8 toggles, F10 closes. 60 ms delay. Active only in the Roblox desktop player.',s:SAFE+'Check the game allows macros.',file:'MACRO-BR-DoubleE.zip',base:'MACRO-BR-DoubleE',c:DEF,tag:'automation'},
+ {t:'Double E — Notepad test',d:'Same macro, but active in every window so you can check it in Notepad first.',s:SAFE+'Works in every window: close it with F10 after testing.',file:'MACRO-BR-DoubleE-test.zip',base:'MACRO-BR-DoubleE-test',c:{...DEF,only:false},tag:'automation'},
+ {t:'Crosshair image',d:'100×100 transparent PNG of your current crosshair settings.',s:'An image only. It runs nothing and changes nothing in Roblox.',png:true,tag:'practice'}];
+for(const it of ITEMS){const el=document.createElement('article');el.className='card';
+ el.innerHTML=`<span class="tag ${it.tag}">${it.png?'Image':'Script · AutoHotkey v2'}</span><span class="tag">Free</span>${it.png?'':'<span class="tag untested">Untested on Windows</span>'}<h3>${it.t}</h3><p>${it.d}</p><p><b>Safety:</b> ${it.s}</p><div class="row"><button class="primary">Download ${it.png?'PNG':'ZIP'}</button>${it.png?'<a class="btn" href="#aim">Edit crosshair</a>':'<button>View contents</button><button hidden>Copy</button>'}</div>${it.png?'':'<p style="font-size:11px;word-break:break-all;color:var(--mute)">SHA-256 of .ahk: <span></span></p><pre hidden></pre>'}`;
+ const[dl,view_,cp]=el.querySelectorAll('button');
+ dl.onclick=()=>it.png?savePng():save(it.file,bundle(it.c,it.base));
+ if(!it.png){const pre=el.querySelector('pre');pre.textContent=script(it.c);view_.onclick=()=>{pre.hidden=!pre.hidden;cp.hidden=pre.hidden;view_.textContent=pre.hidden?'View contents':'Hide contents'};cp.onclick=()=>copyText(script(it.c),pre);sha(script(it.c)).then(h=>el.querySelector('p span').textContent=h)}
+ $('cards').append(el)}
+addEventListener('hashchange',route);showCfg();showX();route();
+</script>
+</body>
+</html>
