@@ -24,7 +24,7 @@ nav{display:flex;gap:4px}
 nav a{padding:8px 12px;text-decoration:none;color:var(--mute);font:600 14px var(--head);text-transform:uppercase;border-bottom:2px solid transparent;transition:.2s}
 nav a:hover,nav a[aria-current]{color:var(--white);border-color:var(--silver)}
 #menu{display:none}
-@media(max-width:780px){#menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 18px}nav.open{display:flex}}
+@media(max-width:920px){#menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 18px}nav.open{display:flex}}
 main{max-width:1120px;margin:auto;padding:32px 18px 60px;min-height:70vh}
 .view{display:none}.view.on{display:block;animation:in .4s ease}
 @keyframes in{from{opacity:0;transform:translateY(12px)}}
@@ -49,13 +49,13 @@ code{background:#0c0d0f;border:1px solid var(--line);border-radius:4px;padding:0
 details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:8px}
 summary{cursor:pointer;color:var(--white);font-weight:600}
 footer{border-top:1px solid var(--line);padding:24px 18px;text-align:center;color:var(--mute);font-size:13px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,1000%);visibility:hidden;background:var(--white);color:#0b0c0e;padding:10px 18px;border-radius:8px;font-weight:600;transition:.3s;z-index:30;max-width:90%}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,200%);visibility:hidden;background:var(--white);color:#0b0c0e;padding:10px 18px;border-radius:8px;font-weight:600;transition:.3s;z-index:30;max-width:90%}
 #toast.show{transform:translate(-50%,0);visibility:visible}
 </style>
 <header><div class="bar">
 <a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#c9ced6" stroke-width="2"><path d="M16 1 30 9v14L16 31 2 23V9z"/><path d="M9 22V11l7 7 7-7v11"/></svg>MACRO BR</a>
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav"><a href="#home">Home</a><a href="#aim">Aim Tools</a><a href="#macros">Macros</a><a href="#downloads">Downloads</a><a href="#tutorials">Tutorials</a><a href="#faq">FAQ</a></nav>
+<nav id="nav"><a href="#home">Home</a><a href="#aim">Aim Tools</a><a href="#crosshairs">Crosshairs</a><a href="#macros">Macros</a><a href="#downloads">Downloads</a><a href="#tutorials">Tutorials</a><a href="#faq">FAQ</a></nav>
 </div></header>
 <main>
 
@@ -96,7 +96,15 @@ footer{border-top:1px solid var(--line);padding:24px 18px;text-align:center;colo
 <label for="sens">Practice sensitivity: <b id="sensV">1.00</b></label><input type="range" id="sens" min="0.1" max="3" step="0.05" value="1">
 <label for="size">Target size: <b id="sizeV">26</b> px</label><input type="range" id="size" min="10" max="50" value="26">
 <p>This changes the practice arena only. To change Roblox sensitivity, open the in-game menu, then Settings.</p></div>
-<div class="card"><h3>Crosshair</h3><canvas id="xprev" width="140" height="140"></canvas>
+<div class="card"><h3>Crosshair</h3><p>The arena uses the crosshair you set on the Crosshairs page.</p><a class="btn" href="#crosshairs">Edit crosshair</a></div>
+</div>
+</section>
+
+<section class="view" id="v-crosshairs">
+<h2>Game Crosshairs</h2><span class="tag automation">Screen overlay for Windows</span><span class="tag untested">Not yet tested on Windows / Roblox</span>
+<p>Design a crosshair, then download a script that draws it in the middle of the game window. It only draws: it does not aim, click or read the game.</p>
+<div class="note"><b>Check the game's rules first.</b> Some games ban overlays and could act against your account.</div>
+<div class="grid"><div class="card"><h3>Design</h3><label>Presets</label><div class="row"><button data-p="classic">Classic</button><button data-p="dot">Dot</button><button data-p="small">Small</button><button data-p="big">Big</button></div><canvas id="xprev" width="140" height="140"></canvas>
 <label>Colour</label><div class="row" id="colors"></div>
 <label for="xLen">Line length</label><input type="range" id="xLen" min="0" max="30" value="10">
 <label for="xTh">Thickness</label><input type="range" id="xTh" min="1" max="8" value="2">
@@ -104,9 +112,11 @@ footer{border-top:1px solid var(--line);padding:24px 18px;text-align:center;colo
 <label for="xOp">Opacity (%)</label><input type="range" id="xOp" min="20" max="100" value="100">
 <label><input type="checkbox" id="xDot" checked> Centre dot</label><label><input type="checkbox" id="xOut" checked> Black outline</label>
 <div class="row" style="margin-top:12px"><button id="xSave" class="primary">Download PNG</button><button id="xReset">Reset</button></div>
-<p>The crosshair is used in the arena above. The PNG is an image; it does not add a crosshair to Roblox.</p></div>
 </div>
-</section>
+
+<div class="card"><h3>Use it in a game</h3><ol><li>Install AutoHotkey v2 from <a href="https://www.autohotkey.com/" target="_blank" rel="noopener">autohotkey.com</a>.</li><li>Download the overlay and extract the ZIP.</li><li>Double-click the <code>.ahk</code> file, then click into your game.</li><li><b>F7</b> hides or shows it. <b>F9</b> closes it.</li></ol><p>Use windowed or borderless mode if it does not appear. If it sits slightly off centre, edit <code>OFFSET_X</code> or <code>OFFSET_Y</code> in the script.</p>
+<div class="row"><button class="primary" id="xOver">Download game overlay</button><button id="xCopy">Copy script</button></div><pre id="xCode"></pre></div>
+</div></section>
 
 <section class="view" id="v-macros">
 <style>
@@ -180,7 +190,7 @@ function load(k,d){try{return Object.assign({},d,JSON.parse(localStorage.getItem
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 
 /* routing */
-const VIEWS=['home','aim','macros','downloads','tutorials','faq'];let view='home';
+const VIEWS=['home','aim','crosshairs','macros','downloads','tutorials','faq'];let view='home';
 function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';
  VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===view));
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -321,11 +331,94 @@ function cross(g,px,py){g.save();g.globalAlpha=x.op/100;const{len,th,gap}=x,r=[]
  g.fillStyle=x.color;for(const q of r)g.fillRect(...q);g.restore()}
 function showX(){for(const[id,k]of[['xLen','len'],['xTh','th'],['xGap','gap'],['xOp','op']])$(id).value=x[k];$('xDot').checked=x.dot;$('xOut').checked=x.out;
  document.querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===x.color));
- const g=$('xprev').getContext('2d');g.clearRect(0,0,140,140);cross(g,70,70);store('mbr-cross',x)}
+ const g=$('xprev').getContext('2d');g.clearRect(0,0,140,140);cross(g,70,70);store('mbr-cross',x);const t=overlay(x);$('xCode').textContent=t||'Turn on the dot or add line length.';$('xOver').disabled=$('xCopy').disabled=!t}
 for(const[id,k]of[['xLen','len'],['xTh','th'],['xGap','gap'],['xOp','op'],['xDot','dot'],['xOut','out']])$(id).addEventListener('input',e=>{x[k]=e.target.type==='checkbox'?e.target.checked:+e.target.value;showX()});
 $('xReset').onclick=()=>{x={...XDEF};showX();toast('Crosshair reset')};
 function savePng(){const c=document.createElement('canvas');c.width=c.height=100;cross(c.getContext('2d'),50,50);c.toBlob(b=>save('MACRO-BR-crosshair.png',b))}
 $('xSave').onclick=savePng;
+
+/* game overlay */
+function overlay(c){const h=Math.floor(c.th/2),m=c.gap+c.len+c.th+2,rc=[];
+ if(c.len)rc.push([m-h,m-c.gap-c.len,c.th,c.len],[m-h,m+c.gap,c.th,c.len],[m-c.gap-c.len,m-h,c.len,c.th],[m+c.gap,m-h,c.len,c.th]);
+ if(c.dot)rc.push([m-h,m-h,c.th,c.th]);
+ if(!rc.length)return'';
+ return `; MACRO BR - crosshair overlay (AutoHotkey v2)
+; Draws a click-through crosshair. It does not aim, click or read the game.
+; Status: NOT yet tested on Windows. Check game rules before use.
+#Requires AutoHotkey v2.0
+#SingleInstance Force
+
+COLOR    := "${c.color.slice(1)}"
+OPACITY  := ${Math.round(c.op*2.55)}
+OUTLINE  := ${c.out}
+OFFSET_X := 0
+OFFSET_Y := 0
+HALF     := ${m}
+RECTS    := [${rc.map(q=>'['+q.join(', ')+']').join(', ')}]
+
+visible := true
+lastPos := ""
+
+back := MakeLayer("000000", OUTLINE ? 1 : 0, "")
+front := MakeLayer(COLOR, 0, " +Owner" back.Hwnd)
+if !OUTLINE
+    WinSetTransparent(0, back)
+
+Hotkey("*$F7", Toggle)
+Hotkey("*$F9", (*) => ExitApp())
+SetTimer(Follow, 200)
+Follow()
+
+MakeLayer(color, grow, extra) {
+    layer := Gui("+AlwaysOnTop -Caption +ToolWindow -DPIScale +E0x08000020" extra)
+    layer.BackColor := color
+    region := DllCall("CreateRectRgn", "int", 0, "int", 0, "int", 0, "int", 0, "ptr")
+    for q in RECTS {
+        part := DllCall("CreateRectRgn", "int", q[1] - grow, "int", q[2] - grow, "int", q[1] + q[3] + grow, "int", q[2] + q[4] + grow, "ptr")
+        DllCall("CombineRgn", "ptr", region, "ptr", region, "ptr", part, "int", 2)
+        DllCall("DeleteObject", "ptr", part)
+    }
+    DllCall("SetWindowRgn", "ptr", layer.Hwnd, "ptr", region, "int", true)
+    WinSetTransparent(OPACITY, layer)
+    return layer
+}
+
+Follow() {
+    global lastPos
+    if !visible
+        return
+    try WinGetClientPos(&x, &y, &w, &h, "A")
+    catch
+        return
+    px := x + w // 2 - HALF + OFFSET_X
+    py := y + h // 2 - HALF + OFFSET_Y
+    pos := "x" px " y" py " w" (HALF * 2) " h" (HALF * 2)
+    if (pos = lastPos)
+        return
+    lastPos := pos
+    back.Show(pos " NoActivate")
+    front.Show(pos " NoActivate")
+}
+
+Toggle(*) {
+    global visible, lastPos
+    visible := !visible
+    lastPos := ""
+    if visible {
+        Follow()
+    } else {
+        front.Hide()
+        back.Hide()
+    }
+    KeyWait("F7", "P")
+}
+`.replace(/\n/g,'\r\n')}
+const overReadme='MACRO BR - crosshair overlay\r\n\r\n1. Install AutoHotkey v2 from https://www.autohotkey.com/\r\n2. Extract this ZIP, read the .ahk file, then double-click it.\r\n3. F7 hides/shows, F9 closes.\r\n\r\nNot yet tested on Windows. Some games ban overlays.\r\n';
+const saveOver=()=>{const t=overlay(x);t?save('MACRO-BR-crosshair-overlay.zip',zip([['MACRO-BR-Crosshair.ahk',t],['README.txt',overReadme]])):toast('Turn on the dot or add line length first')};
+$('xOver').onclick=saveOver;
+$('xCopy').onclick=()=>copyText(overlay(x),$('xCode'));
+const PRE={classic:{len:10,th:2,gap:4,dot:true},dot:{len:0,th:4,gap:0,dot:true},small:{len:5,th:2,gap:2,dot:false},big:{len:18,th:4,gap:6,dot:false}};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{Object.assign(x,PRE[b.dataset.p]);showX()});
 
 /* arena */
 const cv=$('arena'),g=cv.getContext('2d');let W=0,H=0,mode=null,raf,t0,last,st,tg,cur={x:0,y:0},demo;
@@ -363,11 +456,13 @@ for(const id of['sens','size'])$(id).addEventListener('input',e=>$(id+'V').textC
 /* download cards */
 const SAFE='Plain-text script. No network, file or game-memory access. Only presses E. ';
 const ITEMS=[
+ {t:'Game crosshair overlay',d:'Shows your crosshair over the game. F7 hides it, F9 closes it.',s:'Draws only: no aiming, clicking, network or game-memory access. Check the game allows overlays.',over:true,tag:'automation'},
  {t:'Double E — Roblox',d:'Press E once to send it twice. F8 toggles, F10 closes. 60 ms delay. Active only in the Roblox desktop player.',s:SAFE+'Check the game allows macros.',file:'MACRO-BR-DoubleE.zip',base:'MACRO-BR-DoubleE',c:DEF,tag:'automation'},
  {t:'Double E — Notepad test',d:'Same macro, but active in every window so you can check it in Notepad first.',s:SAFE+'Works in every window: close it with F10 after testing.',file:'MACRO-BR-DoubleE-test.zip',base:'MACRO-BR-DoubleE-test',c:{...DEF,only:false},tag:'automation'},
  {t:'Crosshair image',d:'100×100 transparent PNG of your current crosshair settings.',s:'An image only. It runs nothing and changes nothing in Roblox.',png:true,tag:'practice'}];
 for(const it of ITEMS){const el=document.createElement('article');el.className='card';
- el.innerHTML=`<span class="tag ${it.tag}">${it.png?'Image':'Script · AutoHotkey v2'}</span><span class="tag">Free</span>${it.png?'':'<span class="tag untested">Untested on Windows</span>'}<h3>${it.t}</h3><p>${it.d}</p><p><b>Safety:</b> ${it.s}</p><div class="row"><button class="primary">Download ${it.png?'PNG':'ZIP'}</button>${it.png?'<a class="btn" href="#aim">Edit crosshair</a>':'<button>View contents</button><button hidden>Copy</button>'}</div>${it.png?'':'<p style="font-size:11px;word-break:break-all;color:var(--mute)">SHA-256 of .ahk: <span></span></p><pre hidden></pre>'}`;
+ if(it.over){el.innerHTML=`<span class="tag automation">Script · AutoHotkey v2</span><span class="tag">Free</span><span class="tag untested">Untested on Windows</span><h3>${it.t}</h3><p>${it.d}</p><p><b>Safety:</b> ${it.s}</p><div class="row"><button class="primary">Download ZIP</button><a class="btn" href="#crosshairs">Design and view script</a></div>`;el.querySelector('button').onclick=saveOver;$('cards').append(el);continue}
+ el.innerHTML=`<span class="tag ${it.tag}">${it.png?'Image':'Script · AutoHotkey v2'}</span><span class="tag">Free</span>${it.png?'':'<span class="tag untested">Untested on Windows</span>'}<h3>${it.t}</h3><p>${it.d}</p><p><b>Safety:</b> ${it.s}</p><div class="row"><button class="primary">Download ${it.png?'PNG':'ZIP'}</button>${it.png?'<a class="btn" href="#crosshairs">Edit crosshair</a>':'<button>View contents</button><button hidden>Copy</button>'}</div>${it.png?'':'<p style="font-size:11px;word-break:break-all;color:var(--mute)">SHA-256 of .ahk: <span></span></p><pre hidden></pre>'}`;
  const[dl,view_,cp]=el.querySelectorAll('button');
  dl.onclick=()=>it.png?savePng():save(it.file,bundle(it.c,it.base));
  if(!it.png){const pre=el.querySelector('pre');pre.textContent=script(it.c);view_.onclick=()=>{pre.hidden=!pre.hidden;cp.hidden=pre.hidden;view_.textContent=pre.hidden?'View contents':'Hide contents'};cp.onclick=()=>copyText(script(it.c),pre);sha(script(it.c)).then(h=>el.querySelector('p span').textContent=h)}
