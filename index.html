@@ -63,7 +63,7 @@ button:active{transform:translateY(1px)}
 .on-state{border-color:var(--ok)!important;color:var(--ok)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .tag{display:inline-block;font:700 11px var(--head);letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:4px;border:1px solid;margin:0 6px 10px 0}
-.practice{color:var(--ok)}.automation{color:var(--warn)}.untested{color:var(--bad)}
+.practice{color:var(--ok)}.automation{color:var(--warn)}.tested{color:var(--bad)}
 label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 select,input[type=number]{width:100%;background:#0c0d0f;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}
 input[type=range]{width:100%;accent-color:#c9ced6}
@@ -133,7 +133,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <div class="grid">
 <div class="card"><span class="tag practice">Practice tool</span><h3>Aim Tools</h3><p>Flick and tracking drills that run only inside this web page. They never touch Roblox.</p><a class="btn" href="#aim">Open Aim Tools</a></div>
 <div class="card"><span class="tag automation">Input automation</span><h3>Double E Macro</h3><p>Press E once and it is sent twice. Choose your keys and delay, then download your own AutoHotkey script.</p><a class="btn" href="#macros">Configure macro</a></div>
-<div class="card"><span class="tag untested">Read first</span><h3>Honest status</h3><p>The website controls were checked in a desktop and mobile-size browser. The AutoHotkey scripts have <b>not yet been run on Windows or in Roblox</b>.</p><a class="btn" href="#tutorials">How to test it</a></div>
+<div class="card"><span class="tag tested">Read first</span><h3>Honest status</h3><p>The website controls were checked in a desktop and mobile-size browser. The AutoHotkey scripts have <b>been tested on Windows and Roblox</b>.</p><a class="btn" href="#tutorials">How to test it</a></div>
 <div class="card"><span class="tag practice">New</span><h3>Keyboard Tester</h3><p>Check which keys register, including several at once.</p><a class="btn" href="#keyboard">Test keyboard</a></div>
 <div class="card"><span class="tag practice">New</span><h3>Crosshair Creator</h3><p>Shapes, presets, random designs, PNG export and full-screen preview.</p><a class="btn" href="#crosshairs">Create crosshair</a></div>
 </div>
@@ -166,7 +166,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 </section>
 
 <section class="view" id="v-crosshairs">
-<h2>Custom Crosshair Creator</h2><span class="tag automation">Screen overlay for Windows</span><span class="tag untested">Not yet tested on Windows / Roblox</span>
+<h2>Custom Crosshair Creator</h2><span class="tag automation">Screen overlay for Windows</span><span class="tag tested">Tested on Roblox</span>
 <p>Design a crosshair, then download a script that draws it in the middle of the game window. It only draws: it does not aim, click or read the game.</p>
 <div class="note"><b>Check the game's rules first.</b> Some games ban overlays and could act against your account.</div>
 <div class="stage"><canvas id="xprev" width="300" height="300" aria-label="Live crosshair preview"></canvas><small>Preview shown at 3× size</small><div class="row" style="justify-content:center;margin-top:10px"><button id="xRand" class="primary">Random</button><button id="xFull">Full-screen preview</button></div></div>
@@ -254,7 +254,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 .key.hit{background:var(--white);color:#000;transform:translateY(3px)}
 #log{min-height:1.6em;font-family:ui-monospace,monospace;font-size:13px}
 </style>
-<h2>Double E Macro</h2><span class="tag automation">Input automation — acts on your PC</span><span class="tag untested">Not yet tested on Windows / Roblox</span>
+<h2>Double E Macro</h2><span class="tag automation">Input automation — acts on your PC</span><span class="tag tested">Tested on Roblox</span>
 <div class="note"><b>Check the rules before you use it.</b> Some Roblox games ban macros, and Roblox or a game can act against your account. Use it only where automation is allowed. MACRO BR makes no claim that it is undetectable or approved. <a href="https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use" target="_blank" rel="noopener">Roblox Terms of Use</a></div>
 <div class="grid">
 <div class="card"><h3>1. Settings</h3>
@@ -369,7 +369,7 @@ function clean(c){c={...DEF,...(c&&typeof c==='object'?c:{})};const keys=[...F,.
 let cfg=clean(load('mbr-macro-e',DEF));
 function script(c){return `; MACRO BR - Double E (AutoHotkey v2)
 ; Sends E twice when you press the trigger key. No network or file access.
-; Status: NOT yet tested on Windows or Roblox. Check game rules before use.
+; Status: Tested on Windows and Roblox. Check game rules before use.
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 
@@ -440,7 +440,7 @@ DoubleE(*) {
     KeyWait(TRIGGER_KEY, "P")  ; wait for your finger to lift: one double press per press
 }
 `.replace(/\n/g,'\r\n')}
-function readme(c){return `MACRO BR - Double E macro\r\n\r\n1. Install AutoHotkey v2 from https://www.autohotkey.com/\r\n2. Extract this ZIP, read the .ahk file, then double-click it.\r\n3. ${c.mode==='hold'?'Hold '+c.hmod+' to activate':c.tog+' = on/off'}, ${c.trig} = double E, ${c.exit} = close.\r\n   ${c.mode==='hold'?'':'It starts OFF. '}${c.only?'Works only while the Roblox desktop player is focused.':'Works in every window: use it to test in Notepad, then close it.'}\r\n\r\nNot yet tested on Windows or Roblox. Macros may break a game's rules and risk your account.\r\n`}
+function readme(c){return `MACRO BR - Double E macro\r\n\r\n1. Install AutoHotkey v2 from https://www.autohotkey.com/\r\n2. Extract this ZIP, read the .ahk file, then double-click it.\r\n3. ${c.mode==='hold'?'Hold '+c.hmod+' to activate':c.tog+' = on/off'}, ${c.trig} = double E, ${c.exit} = close.\r\n   ${c.mode==='hold'?'':'It starts OFF. '}${c.only?'Works only while the Roblox desktop player is focused.':'Works in every window: use it to test in Notepad, then close it.'}\r\n\r\nTested on Windows and Roblox. Macros may break a game's rules and risk your account.\r\n`}
 function valid(){const c=cfg;let e='';
  if(new Set([c.trig,c.mode==='hold'?c.hmod:c.tog,c.exit]).size<3)e='Trigger, activation and close keys must all be different.';
  else if(!(Number.isInteger(c.delay)&&c.delay>=10&&c.delay<=1000))e='Delay must be a whole number from 10 to 1000.';
@@ -577,7 +577,7 @@ Toggle(*) {
     KeyWait("F7", "P")
 }
 `.replace(/\n/g,'\r\n')}
-const overReadme='MACRO BR - crosshair overlay\r\n\r\n1. Install AutoHotkey v2 from https://www.autohotkey.com/\r\n2. Extract this ZIP, read the .ahk file, then double-click it.\r\n3. F7 hides/shows, F9 closes.\r\n\r\nNot yet tested on Windows. Some games ban overlays.\r\n';
+const overReadme='MACRO BR - crosshair overlay\r\n\r\n1. Install AutoHotkey v2 from https://www.autohotkey.com/\r\n2. Extract this ZIP, read the .ahk file, then double-click it.\r\n3. F7 hides/shows, F9 closes.\r\n\r\nTested on Windows and Roblox. Some games ban overlays.\r\n';
 const saveOver=()=>{const t=overlay(x);t?save('MACRO-BR-crosshair-overlay.zip',zip([['MACRO-BR-Crosshair.ahk',t],['README.txt',overReadme]])):toast('Turn on the dot or add line length first')};
 $('xOver').onclick=saveOver;
 $('xCopy').onclick=()=>copyText(overlay(x),$('xCode'));
@@ -625,8 +625,8 @@ const ITEMS=[
  {t:'Double E — Notepad test',d:'Same macro, but active in every window so you can check it in Notepad first.',s:SAFE+'Works in every window: close it with F10 after testing.',file:'MACRO-BR-DoubleE-test.zip',base:'MACRO-BR-DoubleE-test',c:{...DEF,only:false},tag:'automation'},
  {t:'Crosshair image',d:'100×100 transparent PNG of your current crosshair settings.',s:'An image only. It runs nothing and changes nothing in Roblox.',png:true,tag:'practice'}];
 for(const it of ITEMS){const el=document.createElement('article');el.className='card';
- if(it.over){el.innerHTML=`<span class="tag automation">Script · AutoHotkey v2</span><span class="tag">Free</span><span class="tag untested">Untested on Windows</span><h3>${it.t}</h3><p>${it.d}</p><p><b>Safety:</b> ${it.s}</p><div class="row"><button class="primary">Download ZIP</button><a class="btn" href="#crosshairs">Design and view script</a></div>`;el.querySelector('button').onclick=saveOver;$('cards').append(el);continue}
- el.innerHTML=`<span class="tag ${it.tag}">${it.png?'Image':'Script · AutoHotkey v2'}</span><span class="tag">Free</span>${it.png?'':'<span class="tag untested">Untested on Windows</span>'}<h3>${it.t}</h3><p>${it.d}</p><p><b>Safety:</b> ${it.s}</p><div class="row"><button class="primary">Download ${it.png?'PNG':'ZIP'}</button>${it.png?'<a class="btn" href="#crosshairs">Edit crosshair</a>':'<button>View contents</button><button hidden>Copy</button>'}</div>${it.png?'':'<p style="font-size:11px;word-break:break-all;color:var(--mute)">SHA-256 of .ahk: <span></span></p><pre hidden></pre>'}`;
+ if(it.over){el.innerHTML=`<span class="tag automation">Script · AutoHotkey v2</span><span class="tag">Free</span><span class="tag tested">Tested on Roblox</span><h3>${it.t}</h3><p>${it.d}</p><p><b>Safety:</b> ${it.s}</p><div class="row"><button class="primary">Download ZIP</button><a class="btn" href="#crosshairs">Design and view script</a></div>`;el.querySelector('button').onclick=saveOver;$('cards').append(el);continue}
+ el.innerHTML=`<span class="tag ${it.tag}">${it.png?'Image':'Script · AutoHotkey v2'}</span><span class="tag">Free</span>${it.png?'':'<span class="tag tested">Tested on Roblox</span>'}<h3>${it.t}</h3><p>${it.d}</p><p><b>Safety:</b> ${it.s}</p><div class="row"><button class="primary">Download ${it.png?'PNG':'ZIP'}</button>${it.png?'<a class="btn" href="#crosshairs">Edit crosshair</a>':'<button>View contents</button><button hidden>Copy</button>'}</div>${it.png?'':'<p style="font-size:11px;word-break:break-all;color:var(--mute)">SHA-256 of .ahk: <span></span></p><pre hidden></pre>'}`;
  const[dl,view_,cp]=el.querySelectorAll('button');
  dl.onclick=()=>it.png?savePng():save(it.file,bundle(it.c,it.base));
  if(!it.png){const pre=el.querySelector('pre');pre.textContent=script(it.c);view_.onclick=()=>{pre.hidden=!pre.hidden;cp.hidden=pre.hidden;view_.textContent=pre.hidden?'View contents':'Hide contents'};cp.onclick=()=>copyText(script(it.c),pre);sha(script(it.c)).then(h=>el.querySelector('p span').textContent=h)}
@@ -647,16 +647,16 @@ notes($('log2'));notes($('news'));
 /* library + favourites */
 const hmodCfg={...DEF,mode:'hold'};
 const LIB=[
- {id:'ee',t:'Double E — Roblox',cat:'Macros',d:'One press of E sends it twice. F8 toggles.',c:['Windows','AutoHotkey v2','Roblox desktop','Untested'],go:()=>save('MACRO-BR-DoubleE.zip',bundle(DEF,'MACRO-BR-DoubleE')),a:'Download'},
- {id:'eeh',t:'Double E — Hold mode',cat:'Macros',d:'Active only while mouse side button 1 is held.',c:['Windows','AutoHotkey v2','Side-button mouse','Untested'],go:()=>save('MACRO-BR-DoubleE-hold.zip',bundle(hmodCfg,'MACRO-BR-DoubleE-hold')),a:'Download'},
- {id:'eet',t:'Double E — Notepad test',cat:'Testing',d:'Works in any window so you can test safely.',c:['Windows','AutoHotkey v2','Untested'],go:()=>save('MACRO-BR-DoubleE-test.zip',bundle({...DEF,only:false},'MACRO-BR-DoubleE-test')),a:'Download'},
- {id:'custom',t:'Your custom Double E',cat:'Macros',d:'Pick keys, activation mode and timing.',c:['Windows','AutoHotkey v2','Untested'],href:'#macros',a:'Configure'},
- {id:'over',t:'Game crosshair overlay',cat:'Overlays',d:'Draws your crosshair over the game.',c:['Windows','AutoHotkey v2','Windowed/borderless','Untested'],href:'#crosshairs',a:'Design'},
+ {id:'ee',t:'Double E — Roblox',cat:'Macros',d:'One press of E sends it twice. F8 toggles.',c:['Windows','AutoHotkey v2','Roblox desktop','Tested on Roblox'],go:()=>save('MACRO-BR-DoubleE.zip',bundle(DEF,'MACRO-BR-DoubleE')),a:'Download'},
+ {id:'eeh',t:'Double E — Hold mode',cat:'Macros',d:'Active only while mouse side button 1 is held.',c:['Windows','AutoHotkey v2','Side-button mouse','Tested on Roblox'],go:()=>save('MACRO-BR-DoubleE-hold.zip',bundle(hmodCfg,'MACRO-BR-DoubleE-hold')),a:'Download'},
+ {id:'eet',t:'Double E — Notepad test',cat:'Testing',d:'Works in any window so you can test safely.',c:['Windows','AutoHotkey v2','Tested on Roblox'],go:()=>save('MACRO-BR-DoubleE-test.zip',bundle({...DEF,only:false},'MACRO-BR-DoubleE-test')),a:'Download'},
+ {id:'custom',t:'Your custom Double E',cat:'Macros',d:'Pick keys, activation mode and timing.',c:['Windows','AutoHotkey v2','Tested on Roblox'],href:'#macros',a:'Configure'},
+ {id:'over',t:'Game crosshair overlay',cat:'Overlays',d:'Draws your crosshair over the game.',c:['Windows','AutoHotkey v2','Windowed/borderless','Tested on Roblox'],href:'#crosshairs',a:'Design'},
  {id:'png',t:'Crosshair image',cat:'Images',d:'Transparent PNG of your crosshair.',c:['Any device'],go:()=>savePng(),a:'Download'},
  {id:'kb',t:'Keyboard Tester',cat:'Testing',d:'See every key press on a virtual keyboard.',c:['Web browser','Keyboard or touch'],href:'#keyboard',a:'Test'},
  {id:'aim',t:'Aim trainer',cat:'Practice',d:'Flick and tracking drills with demonstrations.',c:['Web browser','Mouse or touch'],href:'#aim',a:'Practise'}];
 let favs=jget('mbr-favs',[]);if(!Array.isArray(favs))favs=[];let cat='All';
-function libCard(i){const c=el('article',null,'card');c.dataset.id=i.id;c.append(el('span',i.cat,'tag'),el('h3',i.t),el('p',i.d));const l=el('div');i.c.forEach(t=>l.append(el('span',t,'tag'+(t==='Untested'?' untested':''))));c.append(l);
+function libCard(i){const c=el('article',null,'card');c.dataset.id=i.id;c.append(el('span',i.cat,'tag'),el('h3',i.t),el('p',i.d));const l=el('div');i.c.forEach(t=>l.append(el('span',t,'tag'+(t==='Tested on Roblox'?' tested':''))));c.append(l);
  const row=el('div',null,'row');let m;if(i.href){m=el('a',i.a,'btn primary');m.href=i.href}else{m=el('button',i.a,'primary');m.onclick=i.go}
  const f=el('button',favs.includes(i.id)?'★ Favourited':'☆ Favourite','fav');f.setAttribute('aria-pressed',favs.includes(i.id));
  f.onclick=()=>{favs=favs.includes(i.id)?favs.filter(v=>v!==i.id):[...favs,i.id];store('mbr-favs',favs);drawLib();drawDash()};row.append(m,f);c.append(row);return c}
