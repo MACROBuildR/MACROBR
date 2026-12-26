@@ -114,7 +114,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <button class="icon" id="bBell" aria-label="Release notifications">News<span class="badge" id="badge" hidden></span></button>
 </div></header>
 <nav id="nav" aria-label="Main">
-<small>Platform</small><a href="#home">Home</a><a href="#library">Macro Library</a><a href="#macros">Macros &amp; Config</a><a href="#crosshairs">Crosshair Creator</a><a href="#keyboard">Keyboard Tester</a><a href="#aim">Aim Tools</a><a href="#downloads">Downloads</a>
+<small>Platform</small><a href="#home">Home</a><a href="#library">Macro Library</a><a href="#macros">Macros &amp; Config</a><a href="#crosshairs">Crosshair Creator</a><a href="#keyboard">Keyboard Tester</a><a href="#mouse">Mouse Tester</a><a href="#reaction">Reaction Test</a><a href="#keybinds">Keybind Editor</a><a href="#aim">Aim Tools</a><a href="#downloads">Downloads</a>
 <small>Your space</small><a href="#dashboard">Dashboard</a><a href="#preferences">Settings</a>
 <small>Support</small><a href="#tutorials">Tutorials</a><a href="#faq">FAQ</a><a href="#safety">Safety</a><a href="#changelog">Changelog</a><a href="#feedback">Feedback</a>
 </nav>
@@ -136,6 +136,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <div class="card"><span class="tag tested">Read first</span><h3>Honest status</h3><p>The website controls were checked in a desktop and mobile-size browser. The AutoHotkey scripts have <b>been tested on Windows and Roblox</b>.</p><a class="btn" href="#tutorials">How to test it</a></div>
 <div class="card"><span class="tag practice">New</span><h3>Keyboard Tester</h3><p>Check which keys register, including several at once.</p><a class="btn" href="#keyboard">Test keyboard</a></div>
 <div class="card"><span class="tag practice">New</span><h3>Crosshair Creator</h3><p>Shapes, presets, random designs, PNG export and full-screen preview.</p><a class="btn" href="#crosshairs">Create crosshair</a></div>
+<div class="card"><span class="tag practice">New</span><h3>Mouse Tester</h3><p>Check mouse buttons, movement, wheel and click counts.</p><a class="btn" href="#mouse">Test mouse</a></div>
+<div class="card"><span class="tag practice">New</span><h3>Reaction Time Test</h3><p>Measure your visual reaction time and track your best result.</p><a class="btn" href="#reaction">Test reaction</a></div>
+<div class="card"><span class="tag practice">New</span><h3>Keybind Editor</h3><p>Build and save keybind layouts for your favourite games.</p><a class="btn" href="#keybinds">Edit keybinds</a></div>
 </div>
 </section>
 
@@ -195,6 +198,39 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <div class="kscroll" id="kWrap"><div class="kboard" id="kBoard"></div></div>
 <label for="kType">Phone typing box</label><input type="text" id="kType" placeholder="Tap here to use your phone keyboard" autocomplete="off" autocapitalize="off">
 <p>Some keys are handled by your computer before the browser sees them, such as Fn, and some shortcuts like Ctrl+W or Alt+Tab cannot be blocked. A key that never lights up is not proof that it is broken.</p>
+</section>
+
+<section class="view" id="v-mouse">
+<h2>Mouse Tester</h2><span class="tag practice">Browser tool</span>
+<p>Test your mouse buttons, movement and scroll wheel. This page only reads input while it is open.</p>
+<div class="grid">
+<div class="card"><h3>Click test area</h3><div id="mousePad" tabindex="0" role="application" aria-label="Mouse test area" style="min-height:250px;border:1px dashed #68717d;border-radius:12px;background:radial-gradient(circle at center,#252a31,#0b0c0e);display:grid;place-items:center;text-align:center;touch-action:pan-y;user-select:none"><div><b style="font:700 22px var(--head);color:var(--white)">CLICK / MOVE HERE</b><p id="mouseMsg">Left, right, middle click or scroll</p><small>Right-click is captured only inside this test area.</small></div></div>
+<div class="kstats"><div>Left clicks<b id="mLeft">0</b></div><div>Right clicks<b id="mRight">0</b></div><div>Middle clicks<b id="mMiddle">0</b></div><div>Other buttons<b id="mOther">0</b></div><div>Wheel steps<b id="mWheel">0</b></div><div>Movement<b id="mMove">0 px</b></div></div>
+<div class="row"><button id="mReset">Reset counters</button><button id="mClear">Clear button status</button></div></div>
+<div class="card"><h3>Button status</h3><div class="row" style="gap:8px"><span class="tag" id="mStatus0">Left · idle</span><span class="tag" id="mStatus1">Middle · idle</span><span class="tag" id="mStatus2">Right · idle</span><span class="tag" id="mStatus3">Back · idle</span><span class="tag" id="mStatus4">Forward · idle</span></div><p>Some touchpads, browser settings and remote desktops do not expose every mouse button. If a button does not register here, it may still work elsewhere.</p></div>
+</div>
+</section>
+
+<section class="view" id="v-reaction">
+<h2>Reaction Time Test</h2><span class="tag practice">Reflex trainer</span>
+<p>Wait until the panel turns silver, then click as quickly as you can. Early clicks count as a false start.</p>
+<div class="card" style="text-align:center">
+<div id="reactionPad" role="button" tabindex="0" style="min-height:260px;border:1px solid var(--line);border-radius:14px;background:#252a31;display:grid;place-items:center;cursor:pointer;user-select:none"><div><h2 id="reactionTitle">Ready?</h2><p id="reactionHint">Press Start, then wait for the signal.</p></div></div>
+<div class="kstats"><div>Last result<b id="rLast">—</b></div><div>Best result<b id="rBest">—</b></div><div>Average<b id="rAvg">—</b></div><div>Attempts<b id="rCount">0</b></div></div>
+<div class="row" style="justify-content:center"><button class="primary" id="rStart">Start test</button><button id="rReset">Reset results</button></div><p id="rMessage" role="status" aria-live="polite">Your best result is saved on this device.</p>
+</div>
+</section>
+
+<section class="view" id="v-keybinds">
+<h2>Keybind Editor</h2><span class="tag practice">Custom layouts</span>
+<p>Create a reference sheet for your game controls. This editor does not change game settings or send key presses into games.</p>
+<div class="card">
+<div class="row"><label style="flex:1">Profile name<input id="bindName" type="text" maxlength="40" value="My keybinds"></label><label style="flex:1">Game preset<select id="bindPreset"><option value="custom">Custom</option><option value="fortnite">Fortnite-style</option><option value="roblox">Roblox-style</option><option value="minecraft">Minecraft-style</option></select></label></div>
+<div id="bindRows" class="grid" style="margin-top:12px"></div>
+<div class="row" style="margin-top:14px"><button class="primary" id="bindSave">Save layout</button><button id="bindReset">Reset layout</button><button id="bindExport">Export JSON</button><label class="btn" for="bindImport" style="margin:0">Import JSON</label><input id="bindImport" type="file" accept="application/json,.json" hidden></div>
+<p id="bindMessage" role="status" aria-live="polite">Select “Change key”, then press the key you want to assign.</p>
+</div>
+<div class="card" style="margin-top:14px"><h3>Saved layouts</h3><div id="bindSaved"><p>No saved layouts yet.</p></div></div>
 </section>
 
 <section class="view" id="v-library">
@@ -327,7 +363,7 @@ function load(k,d){try{return Object.assign({},d,JSON.parse(localStorage.getItem
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 
 /* routing */
-const VIEWS=['home','keyboard','library','aim','crosshairs','macros','downloads','dashboard','preferences','tutorials','faq','safety','changelog','feedback'];let view='home';
+const VIEWS=['home','keyboard','mouse','reaction','keybinds','library','aim','crosshairs','macros','downloads','dashboard','preferences','tutorials','faq','safety','changelog','feedback'];let view='home';
 function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';if(view==='dashboard'&&window.drawDash)drawDash();
  VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===view));
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -636,6 +672,7 @@ function jget(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}c
 try{localStorage.setItem('mbr-t','1');localStorage.removeItem('mbr-t')}catch{$('noStore').hidden=false}
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const RELEASES=[
+ {v:'2.1',d:'26 December 2026',n:['Mouse Tester for clicks, movement and scroll wheel','Reaction Time Test with best and average results','Keybind Editor with presets, custom assignments, import and export']},
  {v:'2.0.1',d:'26 December 2026',n:['New Keyboard Tester','Crosshair Creator: shapes, outline thickness, random, copy configuration and full-screen preview']},
  {v:'2.0',d:'26 December 2026',n:['Macro Library with search and categories','Dashboard with favourites and saved configurations','Hold-to-activate mode and overlay preferences','Settings, search, release notes, safety and feedback pages']},
  {v:'1.2',d:'25 December 2026',n:['Game crosshair overlay and presets','New Crosshairs page']},
@@ -654,6 +691,9 @@ const LIB=[
  {id:'over',t:'Game crosshair overlay',cat:'Overlays',d:'Draws your crosshair over the game.',c:['Windows','AutoHotkey v2','Windowed/borderless','Tested on Roblox'],href:'#crosshairs',a:'Design'},
  {id:'png',t:'Crosshair image',cat:'Images',d:'Transparent PNG of your crosshair.',c:['Any device'],go:()=>savePng(),a:'Download'},
  {id:'kb',t:'Keyboard Tester',cat:'Testing',d:'See every key press on a virtual keyboard.',c:['Web browser','Keyboard or touch'],href:'#keyboard',a:'Test'},
+ {id:'mouse',t:'Mouse Tester',cat:'Testing',d:'Test mouse buttons, movement and scroll wheel.',c:['Web browser','Mouse or touchpad'],href:'#mouse',a:'Test'},
+ {id:'reaction',t:'Reaction Time Test',cat:'Practice',d:'Measure visual reaction time and track your personal best.',c:['Web browser','Mouse or touch'],href:'#reaction',a:'Play'},
+ {id:'keybinds',t:'Keybind Editor',cat:'Tools',d:'Create, save, import and export game control layouts.',c:['Web browser','Local save'],href:'#keybinds',a:'Edit'},
  {id:'aim',t:'Aim trainer',cat:'Practice',d:'Flick and tracking drills with demonstrations.',c:['Web browser','Mouse or touch'],href:'#aim',a:'Practise'}];
 let favs=jget('mbr-favs',[]);if(!Array.isArray(favs))favs=[];let cat='All';
 function libCard(i){const c=el('article',null,'card');c.dataset.id=i.id;c.append(el('span',i.cat,'tag'),el('h3',i.t),el('p',i.d));const l=el('div');i.c.forEach(t=>l.append(el('span',t,'tag'+(t==='Tested on Roblox'?' tested':''))));c.append(l);
@@ -741,6 +781,52 @@ $('kLayout').value=layout;$('kLayout').onchange=e=>{layout=e.target.value;store(
 $('kPad').onchange=e=>{buildBoard();e.target.blur()};
 $('kReset').onclick=e=>{held.clear();tested.clear();total=most=0;lastKey='';$('kType').value='';paint();e.currentTarget.blur()};
 buildBoard();
+
+
+/* ---------- MACRO BR 2.1: Mouse Tester ---------- */
+const mouseCounts={left:0,right:0,middle:0,other:0,wheel:0,move:0};
+const mouseNames=['Left','Middle','Right','Back','Forward'];
+function paintMouse(){for(const [id,k] of [['mLeft','left'],['mRight','right'],['mMiddle','middle'],['mOther','other'],['mWheel','wheel']])$(id).textContent=mouseCounts[k];$('mMove').textContent=mouseCounts.move+' px'}
+function mouseButton(e,down){const n=e.button;if(n>=0&&n<=4){const el=$('mStatus'+n);if(el){el.textContent=mouseNames[n]+' · '+(down?'pressed':'idle');el.classList.toggle('practice',down)}}}
+$('mousePad').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){if(e.button===2)e.preventDefault();$('mousePad').classList.add('active');mouseButton(e,true);const k=e.button===0?'left':e.button===2?'right':e.button===1?'middle':'other';if(mouseCounts[k]!=null)mouseCounts[k]++;paintMouse();try{$('mousePad').setPointerCapture(e.pointerId)}catch{}}});
+$('mousePad').addEventListener('pointerup',e=>{mouseButton(e,false);$('mousePad').classList.remove('active')});
+$('mousePad').addEventListener('pointercancel',e=>{$('mousePad').classList.remove('active');for(let i=0;i<5;i++)$('mStatus'+i).textContent=mouseNames[i]+' · idle'});
+$('mousePad').addEventListener('contextmenu',e=>e.preventDefault());
+$('mousePad').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouseCounts.move+=Math.max(1,Math.round(Math.hypot(e.movementX||0,e.movementY||0)));paintMouse()}});
+$('mousePad').addEventListener('wheel',e=>{mouseCounts.wheel+=Math.max(1,Math.round(Math.abs(e.deltaY)/100));paintMouse();$('mouseMsg').textContent=e.deltaY<0?'Scrolling up':'Scrolling down';},{passive:true});
+$('mReset').onclick=()=>{Object.keys(mouseCounts).forEach(k=>mouseCounts[k]=0);paintMouse();$('mouseMsg').textContent='Counters reset'};
+$('mClear').onclick=()=>{for(let i=0;i<5;i++)$('mStatus'+i).textContent=mouseNames[i]+' · idle';$('mousePad').classList.remove('active')};paintMouse();
+
+/* ---------- MACRO BR 2.1: Reaction Time Test ---------- */
+let reactionTimer=null,reactionStarted=0,reactionState='idle',reactionResults=jget('mbr-reaction-results',[]);
+if(!Array.isArray(reactionResults))reactionResults=[];
+function reactionStats(){const sorted=[...reactionResults].sort((a,b)=>a-b),n=sorted.length;$('rLast').textContent=n?reactionResults[0]+' ms':'—';$('rBest').textContent=n?sorted[0]+' ms':'—';$('rAvg').textContent=n?Math.round(reactionResults.reduce((a,b)=>a+b,0)/n)+' ms':'—';$('rCount').textContent=n}
+function stopReaction(){if(reactionTimer){clearTimeout(reactionTimer);reactionTimer=null}reactionState='idle';if($('reactionPad')){$('reactionPad').className='';$('reactionTitle').textContent='Ready?';$('reactionHint').textContent='Press Start, then wait for the signal.'}}
+function startReaction(){if(reactionTimer)clearTimeout(reactionTimer);reactionTimer=null;reactionState='waiting';$('reactionPad').className='waiting';$('reactionTitle').textContent='Wait for silver…';$('reactionHint').textContent='Do not click yet';$('rMessage').textContent='Wait for the colour change.';reactionTimer=setTimeout(()=>{reactionState='go';reactionStarted=performance.now();$('reactionPad').className='go';$('reactionTitle').textContent='CLICK NOW';$('reactionHint').textContent='Tap or click anywhere in this panel';reactionTimer=null},1500+Math.random()*2500)}
+function reactionClick(){if(reactionState==='waiting'){if(reactionTimer)clearTimeout(reactionTimer);reactionTimer=null;reactionState='idle';$('reactionPad').className='';$('reactionTitle').textContent='Too soon!';$('reactionHint').textContent='You clicked before the signal.';$('rMessage').textContent='False start — press Start to try again.';return}if(reactionState==='go'){const ms=Math.round(performance.now()-reactionStarted);reactionResults.unshift(ms);reactionResults=reactionResults.slice(0,50);store('mbr-reaction-results',reactionResults);reactionState='done';$('reactionPad').className='';$('reactionTitle').textContent=ms+' ms';$('reactionHint').textContent='Press Start for another round.';$('rMessage').textContent=ms<200?'Very quick reaction!':'Result recorded.';reactionStats()}}
+$('rStart').onclick=startReaction;$('reactionPad').addEventListener('pointerdown',e=>{e.preventDefault();reactionClick()});$('reactionPad').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reactionClick()}});
+$('rReset').onclick=()=>{stopReaction();reactionResults=[];store('mbr-reaction-results',reactionResults);reactionStats();$('rMessage').textContent='Results cleared.'};reactionStats();
+
+/* ---------- MACRO BR 2.1: Keybind Editor ---------- */
+const bindActions=['Move forward','Move backward','Move left','Move right','Jump','Crouch','Sprint','Reload','Use / Interact','Primary action','Secondary action','Build / Special'];
+const bindPresets={
+ custom:['W','S','A','D','Space','C','Shift','R','E','Mouse 1','Mouse 2','Q'],
+ fortnite:['W','S','A','D','Space','C','Shift','R','E','Mouse 1','Mouse 2','Q'],
+ roblox:['W','S','A','D','Space','C','Shift','R','E','Mouse 1','Mouse 2','F'],
+ minecraft:['W','S','A','D','Space','Shift','A','R','E','Mouse 1','Mouse 2','Q']
+};
+let bindValues=[...bindPresets.custom],binding=null,bindSaved=jget('mbr-keybind-saved',[]);
+if(!Array.isArray(bindSaved))bindSaved=[];
+function bindDraw(){const box=$('bindRows');box.replaceChildren(...bindActions.map((name,i)=>{const row=el('div',null,'bind-row'),label=el('b',name),key=el('span',bindValues[i],'bind-key'),btn=el('button','Change key');btn.onclick=()=>{binding=i;$('bindMessage').textContent='Press a key for: '+name+' (Esc cancels).';btn.textContent='Press a key…';btn.classList.add('on-state')};row.append(label,key,btn);return row}));}
+function bindApplyPreset(name){bindValues=[...(bindPresets[name]||bindPresets.custom)];bindDraw();$('bindMessage').textContent='Loaded '+name+' layout. You can change any key.'}
+$('bindPreset').onchange=e=>bindApplyPreset(e.target.value);
+document.addEventListener('keydown',e=>{if(binding===null||view!=='keybinds')return;e.preventDefault();e.stopImmediatePropagation();if(e.key==='Escape'){binding=null;$('bindMessage').textContent='Key assignment cancelled.';bindDraw();return}let value=e.code==='Space'?'Space':e.key.length===1?e.key.toUpperCase():e.key;if(e.code==='ShiftLeft'||e.code==='ShiftRight')value='Shift';if(e.code==='ControlLeft'||e.code==='ControlRight')value='Ctrl';if(e.code==='AltLeft'||e.code==='AltRight')value='Alt';if(e.code==='ArrowUp')value='↑';if(e.code==='ArrowDown')value='↓';if(e.code==='ArrowLeft')value='←';if(e.code==='ArrowRight')value='→';bindValues[binding]=value;binding=null;bindDraw();$('bindMessage').textContent='Key assigned. Save your layout to keep it on this device.'},true);
+$('bindSave').onclick=()=>{const name=$('bindName').value.trim()||'My keybinds';bindSaved=[{name,values:[...bindValues]},...bindSaved.filter(v=>v.name!==name)].slice(0,30);store('mbr-keybind-saved',bindSaved);bindRenderSaved();$('bindMessage').textContent='Saved "'+name+'" on this device.'};
+function bindRenderSaved(){$('bindSaved').replaceChildren(...(bindSaved.length?bindSaved.map((item,i)=>{const row=el('div',null,'row');row.style.margin='8px 0';const name=el('b',item.name);name.style.marginRight='auto';const load=el('button','Load'),del=el('button','Delete');load.onclick=()=>{bindValues=[...item.values];$('bindName').value=item.name;bindDraw();$('bindMessage').textContent='Loaded '+item.name};del.onclick=()=>{bindSaved.splice(i,1);store('mbr-keybind-saved',bindSaved);bindRenderSaved()};row.append(name,load,del);return row}):[el('p','No saved layouts yet.')]))}
+$('bindReset').onclick=()=>{binding=null;bindApplyPreset('custom');$('bindPreset').value='custom'};
+$('bindExport').onclick=()=>{const data={app:'MACRO BR keybinds',name:$('bindName').value.trim()||'My keybinds',values:bindValues};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='MACRO-BR-keybinds.json';a.click();URL.revokeObjectURL(url);$('bindMessage').textContent='Exported JSON file.'};
+$('bindImport').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>20000)throw 0;const data=JSON.parse(await f.text());if(data.app!=='MACRO BR keybinds'||!Array.isArray(data.values)||data.values.length!==bindActions.length||!data.values.every(v=>typeof v==='string'&&v.length<=24))throw 0;bindValues=[...data.values];$('bindName').value=String(data.name||'Imported layout').slice(0,40);bindDraw();$('bindMessage').textContent='Imported layout. Press Save layout to store it.'}catch{$('bindMessage').textContent='Invalid MACRO BR keybinds JSON file.'}};
+bindDraw();bindRenderSaved();
 
 /* settings + notifications */
 const SDEF={theme:'obsidian',accent:'#c9ced6',motion:true,compact:false,news:true,start:'home'};let set=load('mbr-settings',SDEF);
