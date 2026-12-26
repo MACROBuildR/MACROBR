@@ -114,7 +114,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <button class="icon" id="bBell" aria-label="Release notifications">News<span class="badge" id="badge" hidden></span></button>
 </div></header>
 <nav id="nav" aria-label="Main">
-<small>Platform</small><a href="#home">Home</a><a href="#library">Macro Library</a><a href="#macros">Macros &amp; Config</a><a href="#crosshairs">Crosshair Creator</a><a href="#keyboard">Keyboard Tester</a><a href="#mouse">Mouse Tester</a><a href="#reaction">Reaction Test</a><a href="#keybinds">Keybind Editor</a><a href="#gallery">Crosshair Gallery</a><a href="#sound">Keyboard Sound</a><a href="#performance">Performance</a><a href="#robloxboost">Roblox FPS Optimizer</a><a href="#aim">Aim Tools</a><a href="#downloads">Downloads</a>
+<small>Platform</small><a href="#home">Home</a><a href="#library">Macro Library</a><a href="#macros">Macros &amp; Config</a><a href="#crosshairs">Crosshair Creator</a><a href="#keyboard">Keyboard Tester</a><a href="#mouse">Mouse Tester</a><a href="#controller">Controller Tester</a><a href="#reaction">Reaction Test</a><a href="#keybinds">Keybind Editor</a><a href="#gallery">Crosshair Gallery</a><a href="#sound">Keyboard Sound</a><a href="#performance">Performance</a><a href="#robloxboost">Roblox FPS Optimizer</a><a href="#aim">Aim Tools</a><a href="#downloads">Downloads</a>
 <small>Your space</small><a href="#dashboard">Dashboard</a><a href="#preferences">Settings</a>
 <small>Support</small><a href="#tutorials">Tutorials</a><a href="#faq">FAQ</a><a href="#safety">Safety</a><a href="#changelog">Changelog</a><a href="#feedback">Feedback</a>
 </nav>
@@ -239,6 +239,64 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <section class="view" id="v-gallery"><h2>Crosshair Gallery</h2><span class="tag practice">Saved locally</span><p>Save designs from your Crosshair Creator, preview them, and load them back into the editor. Gallery entries stay in this browser.</p><div class="row" style="margin-bottom:14px"><button class="primary" id="gallerySave">Save current crosshair</button><button id="galleryRefresh">Refresh gallery</button></div><div id="galleryGrid" class="grid"></div><p id="galleryEmpty">No saved crosshairs yet. Create one first, then save it here.</p></section>
 <section class="view" id="v-sound"><h2>Keyboard Sound Tester</h2><span class="tag practice">Browser audio</span><p>Play simple synthesized sounds when you press keys on this page. Audio is generated locally and no recordings are made.</p><div class="card"><label><input type="checkbox" id="soundEnabled"> Enable key sounds</label><label for="soundStyle">Sound style</label><select id="soundStyle"><option value="soft">Soft click</option><option value="mechanical">Mechanical tap</option><option value="beep">Digital beep</option></select><label for="soundVolume">Volume: <b id="soundVolumeText">35%</b></label><input type="range" id="soundVolume" min="0" max="100" value="35"><label for="soundPitch">Pitch: <b id="soundPitchText">440 Hz</b></label><input type="range" id="soundPitch" min="180" max="880" value="440"><div class="row" style="margin-top:14px"><button class="primary" id="soundPreview">Preview sound</button><button id="soundMute">Mute</button></div><p id="soundMessage" role="status">Turn on Enable key sounds, then press any key outside text fields.</p></div></section>
 <section class="view" id="v-performance"><h2>FPS &amp; Performance Dashboard</h2><span class="tag practice">Browser benchmark</span><p>This measures how smoothly this webpage is rendering. It cannot read Fortnite, Roblox, or another game's internal FPS.</p><div class="grid"><div class="card"><small>Current FPS</small><div id="perfFps" style="font:700 42px var(--head);color:var(--white)">—</div></div><div class="card"><small>Average frame time</small><div id="perfFrame" style="font:700 42px var(--head);color:var(--white)">— ms</div></div><div class="card"><small>Lowest observed FPS</small><div id="perfLow" style="font:700 42px var(--head);color:var(--white)">—</div></div><div class="card"><small>Frames measured</small><div id="perfFrames" style="font:700 42px var(--head);color:var(--white)">0</div></div></div><div class="card" style="margin-top:14px"><h3>Live frame-rate history</h3><canvas id="perfChart" width="900" height="180" style="width:100%;height:180px;background:#0b0c0e;border:1px solid var(--line);border-radius:8px"></canvas><div class="row" style="margin-top:12px"><button class="primary" id="perfStart">Start measuring</button><button id="perfStop">Stop</button><button id="perfReset">Reset</button></div><p id="perfStatus" role="status">Measurement is paused. Start to measure this page.</p></div></section>
+
+<section class="view" id="v-controller">
+<style>
+#v-controller .ctrl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px}
+#v-controller .ctrl-tile{border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:11px;min-width:0;transition:border-color .08s,background .08s}
+#v-controller .ctrl-tile.is-active{border-color:var(--accent);background:var(--panel)}
+#v-controller .ctrl-name{font-size:13px;font-weight:700;display:block;overflow-wrap:anywhere}
+#v-controller .ctrl-val{font:12px var(--mono,monospace);color:var(--muted);display:block;margin-top:5px}
+#v-controller .ctrl-meter{height:5px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:8px}
+#v-controller .ctrl-meter span{display:block;height:100%;width:0;background:var(--accent);border-radius:20px}
+#v-controller .ctrl-axis{display:grid;grid-template-columns:minmax(70px,110px) 1fr 55px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+#v-controller .ctrl-axis:last-child{border-bottom:0}
+#v-controller .ctrl-axis progress{width:100%;height:9px;accent-color:var(--accent)}
+#v-controller .ctrl-help{color:var(--muted);font-size:13px}
+#v-controller select{max-width:100%;min-width:0}
+</style>
+<h2>Universal Controller Tester</h2>
+<span class="tag practice">PlayStation · Xbox · Switch · Generic</span>
+<p>Test every controller button, trigger and stick axis that your browser exposes. This is a hardware input tester, not a Roblox remapper: it cannot change in-game sensitivity, create hair triggers or send automatic gameplay inputs.</p>
+<div class="card">
+ <h3>Connect your controller</h3>
+ <p>Connect by USB or Bluetooth, open this page over HTTPS, then press a controller button once. Some browsers only reveal a controller after its first button press.</p>
+ <div class="row" style="margin:12px 0">
+  <button class="primary" id="ctrlStart" type="button">Start testing</button>
+  <button id="ctrlRescan" type="button">Rescan controllers</button>
+  <span id="ctrlStatus" role="status" aria-live="polite">Not scanning yet.</span>
+ </div>
+ <label for="ctrlSelect">Selected controller</label>
+ <select id="ctrlSelect" style="display:block;width:100%;margin-top:7px">
+  <option value="">No controller detected</option>
+ </select>
+ <p id="ctrlDevice" class="ctrl-help">Controller information will appear here.</p>
+</div>
+<div class="grid" style="margin-top:14px">
+ <div class="card"><small>Buttons detected</small><div id="ctrlButtonCount" style="font-size:30px;font-weight:700">—</div></div>
+ <div class="card"><small>Axes detected</small><div id="ctrlAxisCount" style="font-size:30px;font-weight:700">—</div></div>
+ <div class="card"><small>Pressed now</small><div id="ctrlPressedCount" style="font-size:30px;font-weight:700">0</div></div>
+</div>
+<div class="card" style="margin-top:14px">
+ <h3>All buttons and triggers</h3>
+ <p class="ctrl-help">Press buttons, bumpers, triggers, D-pad directions, sticks or extra paddles. Analog trigger values are shown from 0.00 to 1.00.</p>
+ <div id="ctrlButtons" class="ctrl-grid"><p class="ctrl-help">Press Start testing, then press a button on your controller.</p></div>
+</div>
+<div class="card" style="margin-top:14px">
+ <h3>Analog sticks and axes</h3>
+ <p class="ctrl-help">Move both sticks and test any extra axes. Values run from -1.00 to +1.00.</p>
+ <div id="ctrlAxes"><p class="ctrl-help">Axis readings will appear here when a controller is detected.</p></div>
+</div>
+<div class="card" style="margin-top:14px">
+ <h3>Compatibility notes</h3>
+ <ul>
+  <li>Supports controllers exposed through the browser's Gamepad API, including many PlayStation, Xbox, Nintendo Switch and generic USB/Bluetooth controllers.</li>
+  <li>Standard-mapped controllers get familiar button labels. Unusual layouts show their raw button and axis numbers so extra inputs are not hidden.</li>
+  <li>PC, Android phones and tablets may work when the OS and browser expose the controller. Support varies by device and browser; iPhone/iPad browsers may not expose gamepads.</li>
+  <li>Keep this page focused while testing. The browser does not pass these readings into Roblox and cannot adjust physical trigger travel.</li>
+ </ul>
+</div>
+</section>
 <section class="view" id="v-robloxboost">
 <h2>Roblox FPS Optimizer</h2>
 <span class="tag practice">Real settings · No fake booster</span>
@@ -440,11 +498,11 @@ function load(k,d){try{return Object.assign({},d,JSON.parse(localStorage.getItem
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 
 /* routing */
-const VIEWS=['home','keyboard','mouse','reaction','keybinds','gallery','sound','performance','robloxboost','library','aim','crosshairs','macros','downloads','dashboard','preferences','tutorials','faq','safety','changelog','feedback'];let view='home';
+const VIEWS=['home','keyboard','mouse','controller','reaction','keybinds','gallery','sound','performance','robloxboost','library','aim','crosshairs','macros','downloads','dashboard','preferences','tutorials','faq','safety','changelog','feedback'];let view='home';
 function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';if(view==='dashboard'&&window.drawDash)drawDash();
  VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===view));
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- closeMenu();scrollTo({top:0,behavior:'instant'});if(view==='aim')resize();else stop();if(view!=='reaction'&&typeof stopReaction==='function')stopReaction();if(view==='performance')perfStart();else if(typeof perfStop==='function')perfStop()}
+ closeMenu();scrollTo({top:0,behavior:'instant'});if(view==='aim')resize();else stop();if(view!=='reaction'&&typeof stopReaction==='function')stopReaction();if(view==='performance')perfStart();else if(typeof perfStop==='function')perfStop();if(view==='controller')controllerStart();else controllerStop()}
 function closeMenu(){$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
 $('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
 $('nav').onclick=closeMenu;
@@ -992,6 +1050,128 @@ function initRobloxOptimizer(){
 }
 
 initRobloxOptimizer();
+
+/* Universal controller tester: reads browser Gamepad API state only. */
+let ctrlRaf=0,ctrlSelected=null,ctrlSignature='';
+const ctrlStandardNames=[
+ 'South • A / Cross','East • B / Circle','West • X / Square','North • Y / Triangle',
+ 'LB / L1','RB / R1','LT / L2','RT / R2','Back / Select / Share','Start / Options',
+ 'Left stick click / L3','Right stick click / R3','D-pad Up','D-pad Down','D-pad Left','D-pad Right',
+ 'Home / Guide','Capture / Misc','Paddle 1','Paddle 2','Paddle 3','Paddle 4','Touchpad'
+];
+function ctrlGetPads(){
+ try{return navigator.getGamepads?Array.from(navigator.getGamepads()).filter(Boolean):[]}
+ catch{return []}
+}
+function ctrlButtonName(gp,i){
+ if(gp.mapping==='standard')return ctrlStandardNames[i]||('Extra button '+(i+1));
+ return 'Button '+(i+1);
+}
+function ctrlSetStatus(t){const e=$('ctrlStatus');if(e)e.textContent=t}
+function ctrlSetDevice(gp){
+ $('ctrlDevice').textContent=gp
+  ?(gp.id||'Controller')+' · '+(gp.mapping==='standard'?'Standard mapping':'Non-standard mapping')+' · Index '+gp.index
+  :'No controller selected.';
+}
+function ctrlMakeTile(name){
+ const tile=document.createElement('div');tile.className='ctrl-tile';
+ const title=document.createElement('span');title.className='ctrl-name';title.textContent=name;
+ const value=document.createElement('span');value.className='ctrl-val';value.textContent='0.00';
+ const meter=document.createElement('div');meter.className='ctrl-meter';
+ const fill=document.createElement('span');meter.append(fill);
+ tile.append(title,value,meter);
+ return {tile,value,fill};
+}
+function ctrlPaint(gp){
+ const buttons=$('ctrlButtons'),axes=$('ctrlAxes');
+ if(!gp){
+  $('ctrlButtonCount').textContent='—';$('ctrlAxisCount').textContent='—';$('ctrlPressedCount').textContent='0';
+  buttons.textContent='No controller selected. Connect one and press a button.';axes.textContent='No axis readings available.';ctrlSetDevice(null);return;
+ }
+ $('ctrlButtonCount').textContent=gp.buttons.length;
+ $('ctrlAxisCount').textContent=gp.axes.length;
+ $('ctrlPressedCount').textContent=gp.buttons.filter(b=>b.pressed||b.value>.5).length;
+ const sig=gp.index+'|'+gp.mapping+'|'+gp.buttons.length+'|'+gp.axes.length;
+ if(sig!==ctrlSignature){
+  ctrlSignature=sig;buttons.replaceChildren();axes.replaceChildren();
+  gp.buttons.forEach((b,i)=>{const x=ctrlMakeTile(ctrlButtonName(gp,i));x.tile.dataset.buttonIndex=i;buttons.append(x.tile)});
+  gp.axes.forEach((a,i)=>{
+   const row=document.createElement('div');row.className='ctrl-axis';row.dataset.axisIndex=i;
+   const label=document.createElement('span');label.textContent='Axis '+(i+1);
+   const meter=document.createElement('progress');meter.max=2;meter.value=1;
+   const val=document.createElement('span');val.textContent='0.00';
+   row.append(label,meter,val);axes.append(row);
+  });
+ }
+ gp.buttons.forEach((b,i)=>{
+  const tile=buttons.querySelector('[data-button-index="'+i+'"]');if(!tile)return;
+  const active=!!(b.pressed||b.value>.5);
+  tile.classList.toggle('is-active',active);
+  const value=Number.isFinite(b.value)?Math.max(0,Math.min(1,b.value)):0;
+  tile.querySelector('.ctrl-val').textContent=value.toFixed(2)+(active?' · PRESSED':'');
+  tile.querySelector('.ctrl-meter span').style.width=(value*100)+'%';
+ });
+ gp.axes.forEach((a,i)=>{
+  const row=axes.querySelector('[data-axis-index="'+i+'"]');if(!row)return;
+  const value=Number.isFinite(a)?Math.max(-1,Math.min(1,a)):0;
+  row.querySelector('progress').value=value+1;
+  row.lastElementChild.textContent=value.toFixed(2);
+ });
+ ctrlSetDevice(gp);
+}
+let ctrlSignatureList='';
+function controllerTick(){
+ if(location.hash.slice(1)!=='controller'){controllerStop();return}
+ const pads=ctrlGetPads(),select=$('ctrlSelect');
+ const signature=pads.map(p=>p.index+':'+p.id+':'+p.buttons.length+':'+p.axes.length).join('|');
+ if(signature!==ctrlSignatureList){
+  ctrlSignatureList=signature;
+  const previous=select.value;select.replaceChildren();
+  pads.forEach(p=>{
+   const option=document.createElement('option');option.value=String(p.index);
+   option.textContent='Controller '+(p.index+1)+' — '+(p.id||'Gamepad');
+   select.append(option);
+  });
+  if(pads.some(p=>String(p.index)===previous))select.value=previous;
+  else if(pads.length)select.value=String(pads[0].index);
+ }
+ const chosen=pads.find(p=>String(p.index)===select.value)||null;
+ ctrlSelected=chosen?chosen.index:null;
+ if(chosen){ctrlSetStatus('Controller connected · live input');ctrlPaint(chosen)}
+ else if(!pads.length){
+  ctrlSetStatus(navigator.getGamepads?'No controller detected. Press a button after connecting it.':'This browser does not support the Gamepad API.');
+  ctrlSignature='';ctrlPaint(null);
+ }
+ ctrlRaf=requestAnimationFrame(controllerTick);
+}
+function controllerStart(){
+ if(ctrlRaf)return;
+ if(!navigator.getGamepads){ctrlSetStatus('This browser does not expose the Gamepad API.');return}
+ ctrlSetStatus('Scanning for connected controllers…');
+ ctrlRaf=requestAnimationFrame(controllerTick);
+}
+function controllerStop(){
+ if(ctrlRaf){cancelAnimationFrame(ctrlRaf);ctrlRaf=0}
+}
+$('ctrlStart').addEventListener('click',()=>{ctrlSignature='';ctrlSignatureList='';controllerStart()});
+$('ctrlRescan').addEventListener('click',()=>{
+ ctrlSignature='';ctrlSignatureList='';
+ const pads=ctrlGetPads();
+ ctrlSetStatus(pads.length?'Found '+pads.length+' controller(s).':'No controller detected yet.');
+ if(!ctrlRaf)controllerStart();
+});
+$('ctrlSelect').addEventListener('change',()=>{ctrlSignature='';});
+addEventListener('gamepadconnected',e=>{
+ if(location.hash.slice(1)==='controller'){
+  ctrlSignatureList='';ctrlSetStatus('Connected: '+(e.gamepad.id||'Controller'));
+  controllerStart();
+ }
+});
+addEventListener('gamepaddisconnected',()=>{
+ ctrlSignatureList='';
+ if(location.hash.slice(1)==='controller')ctrlSetStatus('Controller disconnected. Connect another controller or rescan.');
+});
+
 addEventListener('hashchange',route);showCfg();showX();drawLib();drawDash();apply();fbSync();
 if(!location.hash&&set.start!=='home'&&VIEWS.includes(set.start))history.replaceState(null,'','#'+set.start);
 route();
