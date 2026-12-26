@@ -114,7 +114,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <button class="icon" id="bBell" aria-label="Release notifications">News<span class="badge" id="badge" hidden></span></button>
 </div></header>
 <nav id="nav" aria-label="Main">
-<small>Platform</small><a href="#home">Home</a><a href="#library">Macro Library</a><a href="#macros">Macros &amp; Config</a><a href="#crosshairs">Crosshair Creator</a><a href="#keyboard">Keyboard Tester</a><a href="#mouse">Mouse Tester</a><a href="#reaction">Reaction Test</a><a href="#keybinds">Keybind Editor</a><a href="#gallery">Crosshair Gallery</a><a href="#sound">Keyboard Sound</a><a href="#performance">Performance</a><a href="#aim">Aim Tools</a><a href="#downloads">Downloads</a>
+<small>Platform</small><a href="#home">Home</a><a href="#library">Macro Library</a><a href="#macros">Macros &amp; Config</a><a href="#crosshairs">Crosshair Creator</a><a href="#keyboard">Keyboard Tester</a><a href="#mouse">Mouse Tester</a><a href="#reaction">Reaction Test</a><a href="#keybinds">Keybind Editor</a><a href="#gallery">Crosshair Gallery</a><a href="#sound">Keyboard Sound</a><a href="#performance">Performance</a><a href="#robloxboost">Roblox FPS Optimizer</a><a href="#aim">Aim Tools</a><a href="#downloads">Downloads</a>
 <small>Your space</small><a href="#dashboard">Dashboard</a><a href="#preferences">Settings</a>
 <small>Support</small><a href="#tutorials">Tutorials</a><a href="#faq">FAQ</a><a href="#safety">Safety</a><a href="#changelog">Changelog</a><a href="#feedback">Feedback</a>
 </nav>
@@ -238,7 +238,79 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 
 <section class="view" id="v-gallery"><h2>Crosshair Gallery</h2><span class="tag practice">Saved locally</span><p>Save designs from your Crosshair Creator, preview them, and load them back into the editor. Gallery entries stay in this browser.</p><div class="row" style="margin-bottom:14px"><button class="primary" id="gallerySave">Save current crosshair</button><button id="galleryRefresh">Refresh gallery</button></div><div id="galleryGrid" class="grid"></div><p id="galleryEmpty">No saved crosshairs yet. Create one first, then save it here.</p></section>
 <section class="view" id="v-sound"><h2>Keyboard Sound Tester</h2><span class="tag practice">Browser audio</span><p>Play simple synthesized sounds when you press keys on this page. Audio is generated locally and no recordings are made.</p><div class="card"><label><input type="checkbox" id="soundEnabled"> Enable key sounds</label><label for="soundStyle">Sound style</label><select id="soundStyle"><option value="soft">Soft click</option><option value="mechanical">Mechanical tap</option><option value="beep">Digital beep</option></select><label for="soundVolume">Volume: <b id="soundVolumeText">35%</b></label><input type="range" id="soundVolume" min="0" max="100" value="35"><label for="soundPitch">Pitch: <b id="soundPitchText">440 Hz</b></label><input type="range" id="soundPitch" min="180" max="880" value="440"><div class="row" style="margin-top:14px"><button class="primary" id="soundPreview">Preview sound</button><button id="soundMute">Mute</button></div><p id="soundMessage" role="status">Turn on Enable key sounds, then press any key outside text fields.</p></div></section>
-<section class="view" id="v-performance"><h2>FPS &amp; Performance Dashboard</h2><span class="tag practice">Browser benchmark</span><p>This measures how smoothly this webpage is rendering. It cannot read Fortnite, Roblox, or another game's internal FPS.</p><div class="grid"><div class="card"><small>Current FPS</small><div id="perfFps" style="font:700 42px var(--head);color:var(--white)">—</div></div><div class="card"><small>Average frame time</small><div id="perfFrame" style="font:700 42px var(--head);color:var(--white)">— ms</div></div><div class="card"><small>Lowest observed FPS</small><div id="perfLow" style="font:700 42px var(--head);color:var(--white)">—</div></div><div class="card"><small>Frames measured</small><div id="perfFrames" style="font:700 42px var(--head);color:var(--white)">0</div></div></div><div class="card" style="margin-top:14px"><h3>Live frame-rate history</h3><canvas id="perfChart" width="900" height="180" style="width:100%;height:180px;background:#0b0c0e;border:1px solid var(--line);border-radius:8px"></canvas><div class="row" style="margin-top:12px"><button class="primary" id="perfStart">Start measuring</button><button id="perfStop">Stop</button><button id="perfReset">Reset</button></div><p id="perfStatus" role="status">Measurement is paused. Start to measure this page.</p></div></section><section class="view" id="v-library">
+<section class="view" id="v-performance"><h2>FPS &amp; Performance Dashboard</h2><span class="tag practice">Browser benchmark</span><p>This measures how smoothly this webpage is rendering. It cannot read Fortnite, Roblox, or another game's internal FPS.</p><div class="grid"><div class="card"><small>Current FPS</small><div id="perfFps" style="font:700 42px var(--head);color:var(--white)">—</div></div><div class="card"><small>Average frame time</small><div id="perfFrame" style="font:700 42px var(--head);color:var(--white)">— ms</div></div><div class="card"><small>Lowest observed FPS</small><div id="perfLow" style="font:700 42px var(--head);color:var(--white)">—</div></div><div class="card"><small>Frames measured</small><div id="perfFrames" style="font:700 42px var(--head);color:var(--white)">0</div></div></div><div class="card" style="margin-top:14px"><h3>Live frame-rate history</h3><canvas id="perfChart" width="900" height="180" style="width:100%;height:180px;background:#0b0c0e;border:1px solid var(--line);border-radius:8px"></canvas><div class="row" style="margin-top:12px"><button class="primary" id="perfStart">Start measuring</button><button id="perfStop">Stop</button><button id="perfReset">Reset</button></div><p id="perfStatus" role="status">Measurement is paused. Start to measure this page.</p></div></section>
+<section class="view" id="v-robloxboost">
+<h2>Roblox FPS Optimizer</h2>
+<span class="tag practice">Real settings · No fake booster</span>
+<p>This tool guides you through changes that can reduce graphics and background-app load. It does not secretly change Roblox or Windows, and it cannot guarantee a specific FPS.</p>
+<div class="grid">
+ <div class="card">
+  <h3>1. Lower Roblox graphics</h3>
+  <ol>
+   <li>Join the Roblox experience you want to play.</li>
+   <li>Press <b>Esc</b> and open <b>Settings</b>.</li>
+   <li>Set <b>Graphics Mode</b> to <b>Manual</b>.</li>
+   <li>Move <b>Graphics Quality</b> a few steps to the left.</li>
+   <li>Resume and check whether gameplay feels smoother.</li>
+  </ol>
+  <p>Lower quality can improve performance, but the picture will look less detailed.</p>
+  <a href="https://en.help.roblox.com/hc/en-us/articles/203314310-Graphics-Quality" target="_blank" rel="noopener">Roblox's official graphics instructions</a>
+ </div>
+ <div class="card">
+  <h3>2. Reduce background load</h3>
+  <ul>
+   <li>Close extra browser tabs and apps you are not using.</li>
+   <li>Pause large downloads while playing.</li>
+   <li>On a laptop, connect the charger when practical.</li>
+   <li>Keep the laptop on a hard, flat surface with its vents clear.</li>
+  </ul>
+  <p>Do not end unfamiliar Windows tasks or turn off security protection to chase FPS.</p>
+ </div>
+ <div class="card">
+  <h3>3. Check real Roblox FPS</h3>
+  <ol>
+   <li>While in a Roblox game, press <b>Shift + F5</b>.</li>
+   <li>Look for the FPS value in the on-screen stats.</li>
+   <li>Press <b>Shift + F5</b> again to cycle or hide the stats.</li>
+  </ol>
+  <p>Test in the same experience and roughly the same area before and after changing settings.</p>
+  <a href="https://create.roblox.com/docs/performance-optimization/identify" target="_blank" rel="noopener">Roblox performance measurement guide</a>
+ </div>
+ <div class="card">
+  <h3>4. Optional Windows setting</h3>
+  <ol>
+   <li>Open Windows <b>Settings</b>.</li>
+   <li>Go to <b>System → Power &amp; battery</b> (if available).</li>
+   <li>Choose <b>Best performance</b> while plugged in, if your device offers it.</li>
+  </ol>
+  <p>This can use more battery and create more heat. You can switch back afterward.</p>
+ </div>
+</div>
+<div class="card" style="margin-top:14px">
+ <h3>Your optimization checklist</h3>
+ <p>Tick the steps after completing them. Your progress is saved in this browser.</p>
+ <div class="stack" id="rbxChecklist" style="gap:10px">
+  <label><input type="checkbox" data-rbx-step="graphics"> Set Roblox Graphics Mode to Manual and tested a lower level</label>
+  <label><input type="checkbox" data-rbx-step="apps"> Closed apps and tabs I do not need</label>
+  <label><input type="checkbox" data-rbx-step="power"> Checked the Windows power mode (if available)</label>
+  <label><input type="checkbox" data-rbx-step="vents"> Made sure the laptop vents are clear</label>
+  <label><input type="checkbox" data-rbx-step="fps"> Checked Roblox FPS with Shift + F5</label>
+ </div>
+ <div class="row" style="margin-top:12px"><button id="rbxReset" type="button">Reset checklist</button><span id="rbxProgress" role="status">0 / 5 completed</span></div>
+</div>
+<div class="card" style="margin-top:14px">
+ <h3>Before / after FPS comparison</h3>
+ <p>Enter the FPS you saw in Roblox before and after changing settings. This calculator compares your own readings; it does not measure Roblox automatically.</p>
+ <div class="grid">
+  <label>Before (FPS)<input id="rbxBefore" type="number" min="1" max="1000" step="1" placeholder="e.g. 35"></label>
+  <label>After (FPS)<input id="rbxAfter" type="number" min="1" max="1000" step="1" placeholder="e.g. 48"></label>
+ </div>
+ <div class="row" style="margin-top:12px"><button class="primary" id="rbxCompare" type="button">Compare results</button><button id="rbxClear" type="button">Clear</button></div>
+ <p id="rbxResult" role="status" aria-live="polite">Enter both readings to compare them.</p>
+</div>
+<p class="muted">Avoid third-party “FPS booster” downloads, registry tweaks, and scripts that promise huge FPS increases. They can be unsafe or make the PC less stable.</p>
+</section>
+<section class="view" id="v-library">
 <h2>Macro Library</h2><p>Everything you can use or download, with what it runs on.</p>
 <input type="search" id="libQ" placeholder="Search the library" aria-label="Search the library">
 <div class="row" id="libCats" style="margin:12px 0"></div><div class="grid" id="lib"></div><p id="libNone" hidden>Nothing matches. Clear the search or pick another category.</p>
@@ -368,7 +440,7 @@ function load(k,d){try{return Object.assign({},d,JSON.parse(localStorage.getItem
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 
 /* routing */
-const VIEWS=['home','keyboard','mouse','reaction','keybinds','gallery','sound','performance','library','aim','crosshairs','macros','downloads','dashboard','preferences','tutorials','faq','safety','changelog','feedback'];let view='home';
+const VIEWS=['home','keyboard','mouse','reaction','keybinds','gallery','sound','performance','robloxboost','library','aim','crosshairs','macros','downloads','dashboard','preferences','tutorials','faq','safety','changelog','feedback'];let view='home';
 function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';if(view==='dashboard'&&window.drawDash)drawDash();
  VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===view));
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -892,6 +964,34 @@ $('fbText').oninput=$('fbType').onchange=fbSync;
 $('fbCopy').onclick=()=>{if(!$('fbText').value.trim()){toast('Write a message first');return}$('fbPre').hidden=false;$('fbPre').textContent=fbBody();copyText(fbBody(),$('fbPre'))};
 $('fbClear').onclick=()=>{$('fbText').value='';$('fbPre').hidden=true;fbSync()};
 
+
+function initRobloxOptimizer(){
+ const key='mbr-roblox-optimizer-checklist';
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+ const boxes=[...document.querySelectorAll('[data-rbx-step]')];
+ const update=()=>{
+  const count=boxes.filter(b=>b.checked).length;
+  $('rbxProgress').textContent=count+' / '+boxes.length+' completed';
+  const state={};boxes.forEach(b=>state[b.dataset.rbxStep]=b.checked);
+  try{localStorage.setItem(key,JSON.stringify(state))}catch{}
+ };
+ boxes.forEach(b=>{b.checked=!!saved[b.dataset.rbxStep];b.addEventListener('change',update)});
+ update();
+ $('rbxReset').onclick=()=>{boxes.forEach(b=>b.checked=false);update();};
+ $('rbxCompare').onclick=()=>{
+  const before=Number($('rbxBefore').value),after=Number($('rbxAfter').value);
+  if(!Number.isFinite(before)||!Number.isFinite(after)||before<=0||after<=0){
+   $('rbxResult').textContent='Enter two FPS readings greater than zero.';return;
+  }
+  const diff=after-before,pct=diff/before*100;
+  const direction=diff>0?'increase':diff<0?'decrease':'no change';
+  $('rbxResult').textContent='Change: '+(diff>0?'+':'')+diff.toFixed(1)+' FPS ('+(pct>0?'+':'')+pct.toFixed(1)+'%). That is a '+direction+' in your recorded reading.';
+ };
+ $('rbxClear').onclick=()=>{$('rbxBefore').value='';$('rbxAfter').value='';$('rbxResult').textContent='Enter both readings to compare them.'};
+}
+
+initRobloxOptimizer();
 addEventListener('hashchange',route);showCfg();showX();drawLib();drawDash();apply();fbSync();
 if(!location.hash&&set.start!=='home'&&VIEWS.includes(set.start))history.replaceState(null,'','#'+set.start);
 route();
