@@ -68,6 +68,20 @@ input[type=color]{width:52px;height:36px;padding:0;background:none;border:1px so
  #full .row button{flex:1 1 42%}
 }
 </style>
+<style>
+/* MACRO BR 2.3: TV-friendly console mode */
+html.console-mode{font-size:18px}
+html.console-mode body{font-size:18px}
+html.console-mode #nav{width:280px}
+html.console-mode #nav a{font-size:17px;padding:13px 14px;min-height:48px}
+html.console-mode main{max-width:1500px;padding:36px 28px 70px}
+html.console-mode .card{padding:25px}
+html.console-mode button,html.console-mode .btn{min-height:54px;padding:14px 20px;font-size:16px}
+html.console-mode input,html.console-mode select{min-height:48px;font-size:17px}
+html.console-mode :focus-visible{outline:3px solid #fff;outline-offset:4px}
+html.console-mode #consoleMode{border-color:var(--ok);color:var(--ok)}
+@media(max-width:999px){html.console-mode #nav{width:min(360px,90vw)}html.console-mode main{padding:24px 16px 60px}}
+</style>
 </head>
 <body>
 <style>
@@ -138,6 +152,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 </style>
 <header><div class="bar">
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<button id="consoleMode" class="icon" type="button" aria-pressed="false">Console Mode: OFF</button>
 <a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke-width="2"><path d="M16 1 30 9v14L16 31 2 23V9z"/><path d="M9 22V11l7 7 7-7v11"/></svg>MACRO BR</a>
 <button class="icon" id="bSearch" aria-label="Search">Search</button>
 <button class="icon" id="bBell" aria-label="Release notifications">News<span class="badge" id="badge" hidden></span></button>
@@ -157,7 +172,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 .hero h1{font-size:clamp(42px,9vw,84px);background:linear-gradient(180deg,#fff,#7d848e);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.08em}
 .hero p{max-width:560px;margin:0 auto 24px;font-size:17px}.hero .row{justify-content:center}
 </style>
-<div class="hero"><span class="tag">Version 2.2</span><h1>MACRO BR</h1><p>Aim practice, crosshair settings and a configurable Double E macro for Roblox players. Free, with every script readable before you run it.</p>
+<div class="hero"><span class="tag">Version 2.3</span><h1>MACRO BR</h1><p>Aim practice, crosshair settings and a configurable Double E macro for Roblox players. Free, with every script readable before you run it.</p>
 <div class="row"><a class="btn primary" href="#downloads">Free downloads</a><a class="btn" href="#aim">Train your aim</a></div></div>
 <div class="grid">
 <div class="card"><span class="tag practice">Practice tool</span><h3>Aim Tools</h3><p>Flick and tracking drills that run only inside this web page. They never touch Roblox.</p><a class="btn" href="#aim">Open Aim Tools</a></div>
@@ -881,6 +896,7 @@ function jget(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}c
 try{localStorage.setItem('mbr-t','1');localStorage.removeItem('mbr-t')}catch{$('noStore').hidden=false}
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const RELEASES=[
+ {v:'2.3',d:'26 December 2026',n:['Optional TV-friendly Console Mode with D-pad / stick navigation and A/Cross select, B/Circle back','Controller navigation depends on browser Gamepad API support; console browser compatibility varies']},
  {v:'2.2',d:'26 December 2026',n:['Crosshair Gallery to save and reload designs','Keyboard Sound Tester with synthesized browser audio','FPS & Performance Dashboard for browser frame rate and frame time']},
  {v:'2.1',d:'26 December 2026',n:['Mouse Tester for clicks, movement and scroll wheel','Reaction Time Test with best and average results','Keybind Editor with presets, custom assignments, import and export']},
  {v:'2.0.1',d:'26 December 2026',n:['New Keyboard Tester','Crosshair Creator: shapes, outline thickness, random, copy configuration and full-screen preview']},
@@ -1255,6 +1271,69 @@ addEventListener('gamepaddisconnected',()=>{
  ctrlSignatureList='';
  if(location.hash.slice(1)==='controller')ctrlSetStatus('Controller disconnected. Connect another controller or rescan.');
 });
+
+
+/* MACRO BR 2.3: optional controller navigation for console browsers.
+   Requires a browser that exposes the standard Gamepad API. */
+const consoleModeButton=$('consoleMode');
+let consoleModeOn=false,consoleNavRaf=0,consolePrevButtons=[],consoleLastMove=0;
+function consoleFocusable(){
+ return [...document.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+  .filter(e=>!e.closest('[hidden]')&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');
+}
+function consoleSetMode(on){
+ consoleModeOn=!!on;
+ document.documentElement.classList.toggle('console-mode',consoleModeOn);
+ consoleModeButton.textContent='Console Mode: '+(consoleModeOn?'ON':'OFF');
+ consoleModeButton.setAttribute('aria-pressed',String(consoleModeOn));
+ try{localStorage.setItem('mbr-console-mode',consoleModeOn?'on':'off')}catch{}
+ if(consoleModeOn){consoleModeButton.focus();consoleNavStart();toast('Console mode enabled. Use D-pad / stick, A or Cross to select, B or Circle to go back.')}
+ else{consoleNavStop();toast('Console mode disabled.')}
+}
+function consolePress(gp,index){const b=gp.buttons[index];return !!(b&&(b.pressed||b.value>.6))}
+function consoleFocusMove(direction){
+ const items=consoleFocusable();if(!items.length)return;
+ let i=items.indexOf(document.activeElement);
+ if(i<0)i=items.indexOf(consoleModeButton);
+ if(i<0)i=0;
+ const step=(direction==='up'||direction==='left')?-1:1;
+ i=(i+step+items.length)%items.length;
+ items[i].focus({preventScroll:false});
+}
+function consoleGoBack(){
+ if(!$('pSearch').hidden||!$('pNews').hidden){shut();return}
+ if($('nav').classList.contains('open')){closeMenu();return}
+ if(location.hash&&location.hash!=='#home'){location.hash='#home';return}
+ consoleModeButton.focus();
+}
+function consoleNavTick(now){
+ if(!consoleModeOn)return;
+ let pads=[];try{pads=navigator.getGamepads?Array.from(navigator.getGamepads()).filter(Boolean):[]}catch{}
+ const gp=pads[0];
+ if(gp){
+  const edge=i=>consolePress(gp,i)&&!consolePrevButtons[i];
+  const axes=gp.axes||[],x=Number(axes[0]||0),y=Number(axes[1]||0);
+  let direction='';
+  if(edge(12)||y<-.65)direction='up';
+  else if(edge(13)||y>.65)direction='down';
+  else if(edge(14)||x<-.65)direction='left';
+  else if(edge(15)||x>.65)direction='right';
+  if(direction&&now-consoleLastMove>230){consoleFocusMove(direction);consoleLastMove=now}
+  if(edge(0)){const active=document.activeElement;if(active&&active!==document.body)active.click()}
+  if(edge(1))consoleGoBack();
+  consolePrevButtons=gp.buttons.map(b=>!!(b&&(b.pressed||b.value>.6)));
+ }else{consolePrevButtons=[]}
+ consoleNavRaf=requestAnimationFrame(consoleNavTick);
+}
+function consoleNavStart(){
+ if(consoleNavRaf)return;
+ if(!navigator.getGamepads){toast('This browser does not expose controller navigation.');return}
+ consolePrevButtons=[];consoleNavRaf=requestAnimationFrame(consoleNavTick);
+}
+function consoleNavStop(){if(consoleNavRaf)cancelAnimationFrame(consoleNavRaf);consoleNavRaf=0;consolePrevButtons=[]}
+consoleModeButton.addEventListener('click',()=>consoleSetMode(!consoleModeOn));
+try{consoleModeOn=localStorage.getItem('mbr-console-mode')==='on'}catch{}
+if(consoleModeOn){document.documentElement.classList.add('console-mode');consoleModeButton.textContent='Console Mode: ON';consoleModeButton.setAttribute('aria-pressed','true');consoleNavStart()}
 
 addEventListener('hashchange',route);showCfg();showX();drawLib();drawDash();apply();fbSync();
 if(!location.hash&&set.start!=='home'&&VIEWS.includes(set.start))history.replaceState(null,'','#'+set.start);
