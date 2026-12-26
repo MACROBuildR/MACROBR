@@ -367,7 +367,7 @@ const VIEWS=['home','keyboard','mouse','reaction','keybinds','library','aim','cr
 function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';if(view==='dashboard'&&window.drawDash)drawDash();
  VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===view));
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- closeMenu();scrollTo({top:0,behavior:'instant'});if(view==='aim')resize();else stop()}
+ closeMenu();scrollTo({top:0,behavior:'instant'});if(view==='aim')resize();else stop();if(view!=='reaction'&&typeof stopReaction==='function')stopReaction()}
 function closeMenu(){$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
 $('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
 $('nav').onclick=closeMenu;
