@@ -39,7 +39,7 @@ input[type=color]{width:52px;height:36px;padding:0;background:none;border:1px so
 #full .row{position:absolute;bottom:20px;left:0;right:0;justify-content:center}
 .btn:hover,button:hover{box-shadow:0 0 14px #c9ced633}
 </style>
-</head>
+<style>#galleryGrid .card{display:flex;flex-direction:column;gap:8px}.gallery-preview{height:110px;display:grid;place-items:center;background:radial-gradient(circle,#292d33,#0b0c0e 75%);border:1px solid var(--line);border-radius:8px}.gallery-preview canvas{width:100px;height:100px;image-rendering:pixelated}</style></head>
 <body>
 <style>
 header{position:sticky;top:0;z-index:20;background:rgba(8,9,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -114,7 +114,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <button class="icon" id="bBell" aria-label="Release notifications">News<span class="badge" id="badge" hidden></span></button>
 </div></header>
 <nav id="nav" aria-label="Main">
-<small>Platform</small><a href="#home">Home</a><a href="#library">Macro Library</a><a href="#macros">Macros &amp; Config</a><a href="#crosshairs">Crosshair Creator</a><a href="#keyboard">Keyboard Tester</a><a href="#mouse">Mouse Tester</a><a href="#reaction">Reaction Test</a><a href="#keybinds">Keybind Editor</a><a href="#aim">Aim Tools</a><a href="#downloads">Downloads</a>
+<small>Platform</small><a href="#home">Home</a><a href="#library">Macro Library</a><a href="#macros">Macros &amp; Config</a><a href="#crosshairs">Crosshair Creator</a><a href="#keyboard">Keyboard Tester</a><a href="#mouse">Mouse Tester</a><a href="#reaction">Reaction Test</a><a href="#keybinds">Keybind Editor</a><a href="#gallery">Crosshair Gallery</a><a href="#sound">Keyboard Sound</a><a href="#performance">Performance</a><a href="#aim">Aim Tools</a><a href="#downloads">Downloads</a>
 <small>Your space</small><a href="#dashboard">Dashboard</a><a href="#preferences">Settings</a>
 <small>Support</small><a href="#tutorials">Tutorials</a><a href="#faq">FAQ</a><a href="#safety">Safety</a><a href="#changelog">Changelog</a><a href="#feedback">Feedback</a>
 </nav>
@@ -139,6 +139,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <div class="card"><span class="tag practice">New</span><h3>Mouse Tester</h3><p>Check mouse buttons, movement, wheel and click counts.</p><a class="btn" href="#mouse">Test mouse</a></div>
 <div class="card"><span class="tag practice">New</span><h3>Reaction Time Test</h3><p>Measure your visual reaction time and track your best result.</p><a class="btn" href="#reaction">Test reaction</a></div>
 <div class="card"><span class="tag practice">New</span><h3>Keybind Editor</h3><p>Build and save keybind layouts for your favourite games.</p><a class="btn" href="#keybinds">Edit keybinds</a></div>
+<div class="card"><span class="tag practice">New</span><h3>Crosshair Gallery</h3><p>Save, preview and load your favourite crosshair designs.</p><a class="btn" href="#gallery">Open gallery</a></div>
+<div class="card"><span class="tag practice">New</span><h3>Keyboard Sound Tester</h3><p>Try browser-generated key sounds and tune the sound style.</p><a class="btn" href="#sound">Test sounds</a></div>
+<div class="card"><span class="tag practice">New</span><h3>FPS &amp; Performance</h3><p>Measure browser frame rate, frame time and smoothness.</p><a class="btn" href="#performance">View performance</a></div>
 </div>
 </section>
 
@@ -233,7 +236,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <div class="card" style="margin-top:14px"><h3>Saved layouts</h3><div id="bindSaved"><p>No saved layouts yet.</p></div></div>
 </section>
 
-<section class="view" id="v-library">
+<section class="view" id="v-gallery"><h2>Crosshair Gallery</h2><span class="tag practice">Saved locally</span><p>Save designs from your Crosshair Creator, preview them, and load them back into the editor. Gallery entries stay in this browser.</p><div class="row" style="margin-bottom:14px"><button class="primary" id="gallerySave">Save current crosshair</button><button id="galleryRefresh">Refresh gallery</button></div><div id="galleryGrid" class="grid"></div><p id="galleryEmpty">No saved crosshairs yet. Create one first, then save it here.</p></section>
+<section class="view" id="v-sound"><h2>Keyboard Sound Tester</h2><span class="tag practice">Browser audio</span><p>Play simple synthesized sounds when you press keys on this page. Audio is generated locally and no recordings are made.</p><div class="card"><label><input type="checkbox" id="soundEnabled"> Enable key sounds</label><label for="soundStyle">Sound style</label><select id="soundStyle"><option value="soft">Soft click</option><option value="mechanical">Mechanical tap</option><option value="beep">Digital beep</option></select><label for="soundVolume">Volume: <b id="soundVolumeText">35%</b></label><input type="range" id="soundVolume" min="0" max="100" value="35"><label for="soundPitch">Pitch: <b id="soundPitchText">440 Hz</b></label><input type="range" id="soundPitch" min="180" max="880" value="440"><div class="row" style="margin-top:14px"><button class="primary" id="soundPreview">Preview sound</button><button id="soundMute">Mute</button></div><p id="soundMessage" role="status">Turn on Enable key sounds, then press any key outside text fields.</p></div></section>
+<section class="view" id="v-performance"><h2>FPS &amp; Performance Dashboard</h2><span class="tag practice">Browser benchmark</span><p>This measures how smoothly this webpage is rendering. It cannot read Fortnite, Roblox, or another game's internal FPS.</p><div class="grid"><div class="card"><small>Current FPS</small><div id="perfFps" style="font:700 42px var(--head);color:var(--white)">—</div></div><div class="card"><small>Average frame time</small><div id="perfFrame" style="font:700 42px var(--head);color:var(--white)">— ms</div></div><div class="card"><small>Lowest observed FPS</small><div id="perfLow" style="font:700 42px var(--head);color:var(--white)">—</div></div><div class="card"><small>Frames measured</small><div id="perfFrames" style="font:700 42px var(--head);color:var(--white)">0</div></div></div><div class="card" style="margin-top:14px"><h3>Live frame-rate history</h3><canvas id="perfChart" width="900" height="180" style="width:100%;height:180px;background:#0b0c0e;border:1px solid var(--line);border-radius:8px"></canvas><div class="row" style="margin-top:12px"><button class="primary" id="perfStart">Start measuring</button><button id="perfStop">Stop</button><button id="perfReset">Reset</button></div><p id="perfStatus" role="status">Measurement is paused. Start to measure this page.</p></div></section><section class="view" id="v-library">
 <h2>Macro Library</h2><p>Everything you can use or download, with what it runs on.</p>
 <input type="search" id="libQ" placeholder="Search the library" aria-label="Search the library">
 <div class="row" id="libCats" style="margin:12px 0"></div><div class="grid" id="lib"></div><p id="libNone" hidden>Nothing matches. Clear the search or pick another category.</p>
@@ -363,11 +368,11 @@ function load(k,d){try{return Object.assign({},d,JSON.parse(localStorage.getItem
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 
 /* routing */
-const VIEWS=['home','keyboard','mouse','reaction','keybinds','library','aim','crosshairs','macros','downloads','dashboard','preferences','tutorials','faq','safety','changelog','feedback'];let view='home';
+const VIEWS=['home','keyboard','mouse','reaction','keybinds','gallery','sound','performance','library','aim','crosshairs','macros','downloads','dashboard','preferences','tutorials','faq','safety','changelog','feedback'];let view='home';
 function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';if(view==='dashboard'&&window.drawDash)drawDash();
  VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===view));
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- closeMenu();scrollTo({top:0,behavior:'instant'});if(view==='aim')resize();else stop();if(view!=='reaction'&&typeof stopReaction==='function')stopReaction()}
+ closeMenu();scrollTo({top:0,behavior:'instant'});if(view==='aim')resize();else stop();if(view!=='reaction'&&typeof stopReaction==='function')stopReaction();if(view==='performance')perfStart();else if(typeof perfStop==='function')perfStop()}
 function closeMenu(){$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
 $('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
 $('nav').onclick=closeMenu;
@@ -672,6 +677,7 @@ function jget(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}c
 try{localStorage.setItem('mbr-t','1');localStorage.removeItem('mbr-t')}catch{$('noStore').hidden=false}
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const RELEASES=[
+ {v:'2.2',d:'26 December 2026',n:['Crosshair Gallery to save and reload designs','Keyboard Sound Tester with synthesized browser audio','FPS & Performance Dashboard for browser frame rate and frame time']},
  {v:'2.1',d:'26 December 2026',n:['Mouse Tester for clicks, movement and scroll wheel','Reaction Time Test with best and average results','Keybind Editor with presets, custom assignments, import and export']},
  {v:'2.0.1',d:'26 December 2026',n:['New Keyboard Tester','Crosshair Creator: shapes, outline thickness, random, copy configuration and full-screen preview']},
  {v:'2.0',d:'26 December 2026',n:['Macro Library with search and categories','Dashboard with favourites and saved configurations','Hold-to-activate mode and overlay preferences','Settings, search, release notes, safety and feedback pages']},
@@ -694,6 +700,9 @@ const LIB=[
  {id:'mouse',t:'Mouse Tester',cat:'Testing',d:'Test mouse buttons, movement and scroll wheel.',c:['Web browser','Mouse or touchpad'],href:'#mouse',a:'Test'},
  {id:'reaction',t:'Reaction Time Test',cat:'Practice',d:'Measure visual reaction time and track your personal best.',c:['Web browser','Mouse or touch'],href:'#reaction',a:'Play'},
  {id:'keybinds',t:'Keybind Editor',cat:'Tools',d:'Create, save, import and export game control layouts.',c:['Web browser','Local save'],href:'#keybinds',a:'Edit'},
+ {id:'gallery',t:'Crosshair Gallery',cat:'Tools',d:'Save, preview and load crosshair designs.',c:['Web browser','Local save'],href:'#gallery',a:'Open'},
+ {id:'sound',t:'Keyboard Sound Tester',cat:'Testing',d:'Play synthesized key sounds in your browser.',c:['Web Audio','Local only'],href:'#sound',a:'Test'},
+ {id:'performance',t:'FPS & Performance Dashboard',cat:'Testing',d:'Measure browser frame rate and frame time.',c:['Web browser','Local benchmark'],href:'#performance',a:'Measure'},
  {id:'aim',t:'Aim trainer',cat:'Practice',d:'Flick and tracking drills with demonstrations.',c:['Web browser','Mouse or touch'],href:'#aim',a:'Practise'}];
 let favs=jget('mbr-favs',[]);if(!Array.isArray(favs))favs=[];let cat='All';
 function libCard(i){const c=el('article',null,'card');c.dataset.id=i.id;c.append(el('span',i.cat,'tag'),el('h3',i.t),el('p',i.d));const l=el('div');i.c.forEach(t=>l.append(el('span',t,'tag'+(t==='Tested on Roblox'?' tested':''))));c.append(l);
@@ -828,6 +837,24 @@ $('bindExport').onclick=()=>{const data={app:'MACRO BR keybinds',name:$('bindNam
 $('bindImport').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>20000)throw 0;const data=JSON.parse(await f.text());if(data.app!=='MACRO BR keybinds'||!Array.isArray(data.values)||data.values.length!==bindActions.length||!data.values.every(v=>typeof v==='string'&&v.length<=24))throw 0;bindValues=[...data.values];$('bindName').value=String(data.name||'Imported layout').slice(0,40);bindDraw();$('bindMessage').textContent='Imported layout. Press Save layout to store it.'}catch{$('bindMessage').textContent='Invalid MACRO BR keybinds JSON file.'}};
 bindDraw();bindRenderSaved();
 
+/* MACRO BR 2.2: Crosshair Gallery */
+const galleryItems=jget('mbr-crosshair-gallery',[]);
+function galleryDraw(){const grid=$('galleryGrid');grid.replaceChildren();$('galleryEmpty').hidden=galleryItems.length>0;galleryItems.forEach((item,index)=>{const card=el('div',null,'card'),preview=el('div',null,'gallery-preview'),cv=el('canvas');cv.width=cv.height=100;try{cross(cv.getContext('2d'),50,50,Math.min(1.4,46/extent(cleanX(item.config))),cleanX(item.config))}catch{}preview.append(cv);const title=el('b',item.name||'Crosshair '+(index+1)),meta=el('small',item.savedAt||'Saved on this device'),row=el('div',null,'row'),loadBtn=el('button','Load'),pngBtn=el('button','PNG'),delBtn=el('button','Delete');loadBtn.onclick=()=>{x=cleanX(item.config);showX();location.hash='#crosshairs';toast('Crosshair loaded')};pngBtn.onclick=()=>{const old=x;x=cleanX(item.config);savePng();x=old;showX()};delBtn.onclick=()=>{galleryItems.splice(index,1);store('mbr-crosshair-gallery',galleryItems);galleryDraw()};row.append(loadBtn,pngBtn,delBtn);card.append(preview,title,meta,row);grid.append(card)})}
+$('gallerySave').onclick=()=>{const name=prompt('Name this crosshair:','My crosshair');if(name===null)return;galleryItems.unshift({name:name.trim().slice(0,32)||'My crosshair',config:cleanX(x),savedAt:new Date().toLocaleDateString()});if(galleryItems.length>40)galleryItems.length=40;store('mbr-crosshair-gallery',galleryItems);galleryDraw();toast('Crosshair saved')};$('galleryRefresh').onclick=galleryDraw;galleryDraw();
+
+/* MACRO BR 2.2: Keyboard Sound Tester */
+let soundContext=null;
+function playKeySound(){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx){$('soundMessage').textContent='Web Audio is not supported in this browser.';return}try{soundContext=soundContext||new Ctx();if(soundContext.state==='suspended')soundContext.resume();const now=soundContext.currentTime,osc=soundContext.createOscillator(),gain=soundContext.createGain(),style=$('soundStyle').value,base=+$('soundPitch').value,vol=+$('soundVolume').value/100;osc.type=style==='beep'?'sine':style==='mechanical'?'square':'triangle';osc.frequency.setValueAtTime(style==='mechanical'?base*.72:base,now);if(style==='soft'||style==='mechanical')osc.frequency.exponentialRampToValueAtTime(Math.max(80,base*.45),now+(style==='soft'?.055:.025));gain.gain.setValueAtTime(Math.max(.0001,vol*.12),now);gain.gain.exponentialRampToValueAtTime(.0001,now+(style==='beep'?.12:.045));osc.connect(gain);gain.connect(soundContext.destination);osc.start(now);osc.stop(now+(style==='beep'?.13:.05))}catch{$('soundMessage').textContent='Could not play audio. Check browser audio permissions.'}}
+$('soundEnabled').onchange=()=>{$('soundMessage').textContent=$('soundEnabled').checked?'Key sounds enabled on this page.':'Key sounds are disabled.'};$('soundVolume').oninput=()=>{$('soundVolumeText').textContent=$('soundVolume').value+'%'};$('soundPitch').oninput=()=>{$('soundPitchText').textContent=$('soundPitch').value+' Hz'};$('soundPreview').onclick=playKeySound;$('soundMute').onclick=()=>{$('soundEnabled').checked=false;$('soundMessage').textContent='Muted.'};document.addEventListener('keydown',e=>{if(view==='sound'&&$('soundEnabled').checked&&!e.repeat&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))playKeySound()});
+
+/* MACRO BR 2.2: Browser FPS Dashboard */
+let perfActive=false,perfRaf=0,perfLast=0,perfWindow=[],perfHistory=[],perfFramesTotal=0,perfLowest=Infinity;const perfCanvas=$('perfChart'),perfCtx=perfCanvas.getContext('2d');
+function perfDraw(){const w=perfCanvas.width,h=perfCanvas.height;perfCtx.clearRect(0,0,w,h);perfCtx.strokeStyle='#343a42';for(let i=1;i<4;i++){perfCtx.beginPath();perfCtx.moveTo(0,h*i/4);perfCtx.lineTo(w,h*i/4);perfCtx.stroke()}if(perfHistory.length<2)return;const max=Math.max(60,...perfHistory);perfCtx.strokeStyle='#c9ced6';perfCtx.lineWidth=2;perfCtx.beginPath();perfHistory.forEach((v,i)=>{const px=i/(perfHistory.length-1)*w,py=h-v/max*h;i?perfCtx.lineTo(px,py):perfCtx.moveTo(px,py)});perfCtx.stroke()}
+function perfTick(t){if(!perfActive)return;if(perfLast){const dt=t-perfLast;if(dt>0&&dt<1000){perfWindow.push(dt);perfFramesTotal++;if(perfWindow.length>=30){const avg=perfWindow.reduce((a,b)=>a+b,0)/perfWindow.length,fps=Math.round(1000/avg);perfHistory.push(fps);if(perfHistory.length>60)perfHistory.shift();perfLowest=Math.min(perfLowest,fps);$('perfFps').textContent=fps;$('perfFrame').textContent=avg.toFixed(1)+' ms';$('perfLow').textContent=perfLowest;$('perfFrames').textContent=perfFramesTotal;perfWindow=[];perfDraw()}}}perfLast=t;perfRaf=requestAnimationFrame(perfTick)}
+function perfStart(){if(perfActive)return;perfActive=true;perfLast=0;$('perfStatus').textContent='Measuring this browser tab…';perfRaf=requestAnimationFrame(perfTick)}
+function perfStop(){perfActive=false;if(perfRaf)cancelAnimationFrame(perfRaf);perfRaf=0;perfLast=0;if($('perfStatus'))$('perfStatus').textContent='Measurement paused.'}
+function perfReset(){perfStop();perfWindow=[];perfHistory=[];perfFramesTotal=0;perfLowest=Infinity;$('perfFps').textContent='—';$('perfFrame').textContent='— ms';$('perfLow').textContent='—';$('perfFrames').textContent='0';perfDraw()}
+$('perfStart').onclick=perfStart;$('perfStop').onclick=perfStop;$('perfReset').onclick=perfReset;
 /* settings + notifications */
 const SDEF={theme:'obsidian',accent:'#c9ced6',motion:true,compact:false,news:true,start:'home'};let set=load('mbr-settings',SDEF);
 const seen=()=>jget('mbr-seen','');
