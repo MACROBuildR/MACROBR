@@ -219,7 +219,20 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 
 <div class="card x-desktop-only"><h3>Windows desktop overlay</h3><ol><li>Install AutoHotkey v2 from <a href="https://www.autohotkey.com/" target="_blank" rel="noopener">autohotkey.com</a>.</li><li>Download the overlay and extract the ZIP.</li><li>Double-click the <code>.ahk</code> file, then click into your game.</li><li><b>F7</b> hides or shows it. <b>F9</b> closes it.</li></ol><p>Use windowed or borderless mode if it does not appear. If it sits slightly off centre, edit <code>OFFSET_X</code> or <code>OFFSET_Y</code> in the script.</p>
 <div class="row"><button class="primary" id="xOver">Download game overlay</button><button id="xCopy">Copy script</button></div><pre id="xCode"></pre></div>
-</div></section>
+</div>
+<div class="card" id="xPngReady" hidden style="margin-top:14px">
+ <h3>Your crosshair PNG</h3>
+ <p>On iPad or iPhone, press and hold the image below, then choose <b>Save to Photos</b>. You can also open the PNG separately or use the Share button.</p>
+ <div style="display:grid;place-items:center;background:#0b0c0e;border:1px solid var(--line);border-radius:12px;padding:20px;min-height:180px">
+  <img id="xPngPreview" alt="Your custom MACRO BR crosshair PNG" style="display:block;max-width:100%;width:240px;height:240px;object-fit:contain;image-rendering:pixelated;-webkit-touch-callout:default;user-select:none">
+ </div>
+ <div class="row" style="margin-top:12px">
+  <button class="primary" id="xSharePng" type="button">Share PNG</button>
+  <a class="btn" id="xPngOpen" target="_blank" rel="noopener">Open PNG separately</a>
+ </div>
+ <p class="ctrl-help" id="xPngHelp" role="status">The image is ready. Press and hold it to save it to Photos.</p>
+</div>
+</section>
 
 <section class="view" id="v-keyboard">
 <h2>Keyboard Tester</h2><p>Press any key and it lights up. On a phone, tap the keys or use the typing box. Nothing you type is saved or sent.</p>
@@ -700,24 +713,39 @@ function showX(){for(const[id,k]of[['xLen','len'],['xTh','th'],['xGap','gap'],['
  const g=$('xprev').getContext('2d');g.clearRect(0,0,300,300);cross(g,150,150,Math.min(3,148/extent(x)));if(window.drawFull)drawFull();store('mbr-cross',x);const t=overlay(x);$('xCode').textContent=t||'Turn on the dot or add line length.';$('xOver').disabled=$('xCopy').disabled=!t}
 for(const[id,k]of[['xLen','len'],['xTh','th'],['xGap','gap'],['xOp','op'],['xOt','ot'],['xDot','dot'],['xOut','out']])$(id).addEventListener('input',e=>{x[k]=e.target.type==='checkbox'?e.target.checked:+e.target.value;showX()});
 $('xReset').onclick=()=>{x={...XDEF};showX();toast('Crosshair reset')};
+let xPngBlob=null,xPngUrl=null;
+const xIsTouchDevice=()=>('ontouchstart' in window)||(navigator.maxTouchPoints||0)>0||window.matchMedia('(pointer:coarse)').matches;
 function savePng(){
  const c=document.createElement('canvas'),n=Math.max(100,extent(x)*2);
  c.width=c.height=n;cross(c.getContext('2d'),n/2,n/2);
- c.toBlob(async b=>{
+ c.toBlob(b=>{
   if(!b){toast('Could not create the PNG');return}
   const name='MACRO-BR-crosshair.png';
-  if(typeof File!=='undefined'&&navigator.share&&navigator.canShare){
-   try{
-    const file=new File([b],name,{type:'image/png'});
-    if(navigator.canShare({files:[file]})){
-     await navigator.share({files:[file],title:'MACRO BR crosshair'});
-     toast('Crosshair ready to share');return;
-    }
-   }catch(e){if(e.name==='AbortError')return;toast('Share unavailable here; trying image download')}
+  if(xPngUrl)URL.revokeObjectURL(xPngUrl);
+  xPngBlob=b;xPngUrl=URL.createObjectURL(b);
+  if(xIsTouchDevice()){
+   $('xPngPreview').src=xPngUrl;
+   $('xPngOpen').href=xPngUrl;
+   $('xPngReady').hidden=false;
+   $('xPngHelp').textContent='Press and hold the crosshair image, then choose Save to Photos. Or tap Share PNG.';
+   $('xPngReady').scrollIntoView({behavior:'smooth',block:'center'});
+   toast('PNG ready — press and hold the image to save it');
+  }else{
+   save(name,b);
   }
-  save(name,b);
  },'image/png');
 }
+$('xSharePng').onclick=async()=>{
+ if(!xPngBlob){toast('Create your PNG first');return}
+ if(typeof File==='undefined'||!navigator.share){$('xPngHelp').textContent='Sharing is not available in this browser. Press and hold the image, then choose Save to Photos.';return}
+ try{
+  const file=new File([xPngBlob],'MACRO-BR-crosshair.png',{type:'image/png'});
+  await navigator.share({files:[file],title:'MACRO BR crosshair'});
+  toast('Share menu opened');
+ }catch(e){
+  if(e.name!=='AbortError')$('xPngHelp').textContent='Share is unavailable here. Press and hold the image above, then choose Save to Photos.';
+ }
+};
 $('xSave').onclick=savePng;
 
 /* game overlay */
