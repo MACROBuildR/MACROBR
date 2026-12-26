@@ -82,6 +82,24 @@ html.console-mode :focus-visible{outline:3px solid #fff;outline-offset:4px}
 html.console-mode #consoleMode{border-color:var(--ok);color:var(--ok)}
 @media(max-width:999px){html.console-mode #nav{width:min(360px,90vw)}html.console-mode main{padding:24px 16px 60px}}
 </style>
+
+<style id="nav-organized">
+/* MACRO BR 2.5 — cleaner grouped navigation */
+#nav.nav-organized{gap:5px;padding:16px 11px 22px}
+#nav.nav-organized .nav-home{display:flex;align-items:center;gap:10px;margin:0 2px 8px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(120deg,var(--panel2),var(--panel));font:700 13px var(--head);letter-spacing:.08em;color:var(--white)}
+#nav.nav-organized .nav-home span{font-size:18px;color:var(--silver)}
+#nav.nav-organized .nav-group{margin:0 2px 5px;padding:0;border:1px solid transparent;background:transparent;border-radius:9px}
+#nav.nav-organized .nav-group[open]{background:#0d0f11;border-color:var(--line);padding-bottom:6px}
+#nav.nav-organized .nav-group summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:11px 12px;color:var(--silver);font:700 11px var(--head);letter-spacing:.13em;text-transform:uppercase}
+#nav.nav-organized .nav-group summary::-webkit-details-marker{display:none}
+#nav.nav-organized .nav-group summary span{color:var(--mute);font-size:13px;transition:transform .2s}
+#nav.nav-organized .nav-group[open] summary span{transform:rotate(180deg)}
+#nav.nav-organized .nav-group a{display:block;margin:1px 7px;padding:8px 12px 8px 15px;border:0;border-left:2px solid transparent;border-radius:0 6px 6px 0;color:var(--mute);font:500 12px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+#nav.nav-organized .nav-group a:hover,#nav.nav-organized .nav-group a[aria-current]{border-left-color:var(--silver);background:var(--panel2);color:var(--white)}
+#nav.nav-organized .nav-home[aria-current]{border-color:var(--silver);color:var(--white)}
+#nav.nav-organized a:focus-visible,#nav.nav-organized summary:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
+@media(max-width:999px){#nav.nav-organized{padding:14px 12px 24px}#nav.nav-organized .nav-group summary{padding:13px 12px}#nav.nav-organized .nav-group a{padding:10px 12px 10px 16px;font-size:13px}}
+</style>
 </head>
 <body>
 <style>
@@ -157,10 +175,13 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <button class="icon" id="bSearch" aria-label="Search">Search</button>
 <button class="icon" id="bBell" aria-label="Release notifications">News<span class="badge" id="badge" hidden></span></button>
 </div></header>
-<nav id="nav" aria-label="Main">
-<small>Platform</small><a href="#home">Home</a><small>Creator tools</small><a href="#youtube">YouTube Studio</a><a href="#library">Macro Library</a><a href="#macros">Macros &amp; Config</a><a href="#crosshairs">Crosshair Creator</a><a href="#keyboard">Keyboard Tester</a><a href="#mouse">Mouse Tester</a><a href="#controller">Controller Tester</a><a href="#reaction">Reaction Test</a><a href="#keybinds">Keybind Editor</a><a href="#gallery">Crosshair Gallery</a><a href="#sound">Keyboard Sound</a><a href="#performance">Performance</a><a href="#robloxboost">Roblox FPS Optimizer</a><a href="#aim">Aim Tools</a><a href="#downloads">Downloads</a>
-<small>Your space</small><a href="#dashboard">Dashboard</a><a href="#preferences">Settings</a>
-<small>Support</small><a href="#tutorials">Tutorials</a><a href="#faq">FAQ</a><a href="#safety">Safety</a><a href="#changelog">Changelog</a><a href="#feedback">Feedback</a>
+<nav id="nav" class="nav-organized" aria-label="Main">
+<a class="nav-home" href="#home"><span>⌂</span> Home</a>
+<details class="nav-group" open><summary>Roblox &amp; Gaming <span>▾</span></summary><a href="#aim">Aim Trainer</a><a href="#crosshairs">Crosshair Creator</a><a href="#gallery">Crosshair Gallery</a><a href="#keyboard">Keyboard Tester</a><a href="#mouse">Mouse Tester</a><a href="#controller">Controller Tester</a><a href="#reaction">Reaction Time</a><a href="#keybinds">Keybind Editor</a><a href="#robloxboost">Roblox FPS Optimizer</a><a href="#performance">Performance Monitor</a><a href="#sound">Keyboard Sounds</a></details>
+<details class="nav-group"><summary>Macros &amp; Downloads <span>▾</span></summary><a href="#macros">Macro Configurator</a><a href="#library">Macro Library</a><a href="#downloads">Downloads</a></details>
+<details class="nav-group"><summary>YouTube Creator <span>▾</span></summary><a href="#youtube">YouTube Studio</a></details>
+<details class="nav-group"><summary>Your Workspace <span>▾</span></summary><a href="#dashboard">Dashboard</a><a href="#preferences">Settings</a></details>
+<details class="nav-group"><summary>Help &amp; Updates <span>▾</span></summary><a href="#tutorials">Tutorials</a><a href="#faq">FAQ</a><a href="#safety">Safety</a><a href="#changelog">Changelog</a><a href="#feedback">Feedback</a></details>
 </nav>
 <div class="panel" id="pSearch" hidden role="dialog" aria-label="Search"><div class="card"><div class="row" style="flex-wrap:nowrap"><input type="search" id="q" placeholder="Search MACRO BR"><button data-close>Close</button></div><div id="qr"></div></div></div>
 <div class="panel" id="pNews" hidden role="dialog" aria-label="Release notifications"><div class="card"><div class="row"><h3 style="margin:0 auto 0 0">New releases</h3><button data-close>Close</button></div><div id="news"></div><p>Release notes appear here when you open the site. It cannot send alerts while closed.</p><a class="btn" href="#changelog" data-close>Full changelog</a></div></div>
@@ -172,7 +193,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 .hero h1{font-size:clamp(42px,9vw,84px);background:linear-gradient(180deg,#fff,#7d848e);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.08em}
 .hero p{max-width:560px;margin:0 auto 24px;font-size:17px}.hero .row{justify-content:center}
 </style>
-<div class="hero"><span class="tag">Version 2.4</span><h1>MACRO BR</h1><p>Aim practice, crosshair settings and a configurable Double E macro for Roblox players. Free, with every script readable before you run it.</p>
+<div class="hero"><span class="tag">Version 2.5</span><h1>MACRO BR</h1><p>Aim practice, crosshair settings and a configurable Double E macro for Roblox players. Free, with every script readable before you run it.</p>
 <div class="row"><a class="btn primary" href="#downloads">Free downloads</a><a class="btn" href="#aim">Train your aim</a></div></div>
 <div class="grid">
 <div class="card"><span class="tag practice">Practice tool</span><h3>Aim Tools</h3><p>Flick and tracking drills that run only inside this web page. They never touch Roblox.</p><a class="btn" href="#aim">Open Aim Tools</a></div>
