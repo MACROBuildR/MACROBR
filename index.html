@@ -15,6 +15,30 @@ a{color:var(--white)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
 </style>
+<style>
+/* Keyboard Tester */
+.kstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.kstats div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--mute);min-width:0}
+.kstats b{display:block;font:700 22px var(--head);color:var(--white);overflow-wrap:anywhere}
+.kscroll{overflow-x:auto;padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#1b1e22,#0c0d0f);transition:box-shadow .2s,border-color .2s}
+.kscroll.multi{border-color:var(--accent);box-shadow:0 0 26px #c9ced655}
+.kboard{display:flex;gap:10px;min-width:700px}.kboard.withpad{min-width:880px}
+.kmain{flex:15}.knav{flex:3}.kpad{flex:4}
+.krow{display:flex;gap:4px;margin-bottom:4px}.krow.fn{margin-bottom:12px}
+.vk{flex:var(--w,1) 1 0;min-width:0;min-height:42px!important;padding:2px!important;border-radius:6px;background:linear-gradient(180deg,#2a2e34,#1b1e22);border:1px solid #454b54;border-bottom-width:4px;color:var(--silver);font:600 12px var(--head);text-transform:none;letter-spacing:0;display:grid;place-items:center;overflow:hidden;user-select:none;touch-action:manipulation;transition:.08s}
+.vk.seen{border-color:#8d949e;color:var(--white)}
+.vk.down{background:linear-gradient(180deg,#fff,#c9ced6);color:#000;border-color:#fff;transform:translateY(2px);box-shadow:0 0 16px #fff9}
+.gap{flex:var(--w,1) 1 0;visibility:hidden}
+/* Crosshair Creator */
+.stage{display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;padding:14px;background:radial-gradient(circle,#2a2e34,#0b0c0e 75%);box-shadow:0 0 30px #c9ced61a;margin-bottom:16px}
+#v-crosshairs #xprev{width:min(300px,100%);height:auto;image-rendering:pixelated;background:none}
+input[type=color]{width:52px;height:36px;padding:0;background:none;border:1px solid var(--line);border-radius:8px}
+#full{position:fixed;inset:0;z-index:60;background:#0b0c0e;display:grid;place-items:center}
+#full[hidden]{display:none}
+#full canvas{image-rendering:pixelated}
+#full .row{position:absolute;bottom:20px;left:0;right:0;justify-content:center}
+.btn:hover,button:hover{box-shadow:0 0 14px #c9ced633}
+</style>
 </head>
 <body>
 <style>
@@ -90,7 +114,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <button class="icon" id="bBell" aria-label="Release notifications">News<span class="badge" id="badge" hidden></span></button>
 </div></header>
 <nav id="nav" aria-label="Main">
-<small>Platform</small><a href="#home">Home</a><a href="#library">Macro Library</a><a href="#macros">Macros &amp; Config</a><a href="#crosshairs">Crosshairs</a><a href="#aim">Aim Tools</a><a href="#downloads">Downloads</a>
+<small>Platform</small><a href="#home">Home</a><a href="#library">Macro Library</a><a href="#macros">Macros &amp; Config</a><a href="#crosshairs">Crosshair Creator</a><a href="#keyboard">Keyboard Tester</a><a href="#aim">Aim Tools</a><a href="#downloads">Downloads</a>
 <small>Your space</small><a href="#dashboard">Dashboard</a><a href="#preferences">Settings</a>
 <small>Support</small><a href="#tutorials">Tutorials</a><a href="#faq">FAQ</a><a href="#safety">Safety</a><a href="#changelog">Changelog</a><a href="#feedback">Feedback</a>
 </nav>
@@ -110,6 +134,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <div class="card"><span class="tag practice">Practice tool</span><h3>Aim Tools</h3><p>Flick and tracking drills that run only inside this web page. They never touch Roblox.</p><a class="btn" href="#aim">Open Aim Tools</a></div>
 <div class="card"><span class="tag automation">Input automation</span><h3>Double E Macro</h3><p>Press E once and it is sent twice. Choose your keys and delay, then download your own AutoHotkey script.</p><a class="btn" href="#macros">Configure macro</a></div>
 <div class="card"><span class="tag untested">Read first</span><h3>Honest status</h3><p>The website controls were checked in a desktop and mobile-size browser. The AutoHotkey scripts have <b>not yet been run on Windows or in Roblox</b>.</p><a class="btn" href="#tutorials">How to test it</a></div>
+<div class="card"><span class="tag practice">New</span><h3>Keyboard Tester</h3><p>Check which keys register, including several at once.</p><a class="btn" href="#keyboard">Test keyboard</a></div>
+<div class="card"><span class="tag practice">New</span><h3>Crosshair Creator</h3><p>Shapes, presets, random designs, PNG export and full-screen preview.</p><a class="btn" href="#crosshairs">Create crosshair</a></div>
 </div>
 </section>
 
@@ -140,22 +166,36 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 </section>
 
 <section class="view" id="v-crosshairs">
-<h2>Game Crosshairs</h2><span class="tag automation">Screen overlay for Windows</span><span class="tag untested">Not yet tested on Windows / Roblox</span>
+<h2>Custom Crosshair Creator</h2><span class="tag automation">Screen overlay for Windows</span><span class="tag untested">Not yet tested on Windows / Roblox</span>
 <p>Design a crosshair, then download a script that draws it in the middle of the game window. It only draws: it does not aim, click or read the game.</p>
 <div class="note"><b>Check the game's rules first.</b> Some games ban overlays and could act against your account.</div>
-<div class="grid"><div class="card"><h3>Design</h3><label>Presets</label><div class="row"><button data-p="classic">Classic</button><button data-p="dot">Dot</button><button data-p="small">Small</button><button data-p="big">Big</button></div><canvas id="xprev" width="140" height="140"></canvas>
-<label>Colour</label><div class="row" id="colors"></div>
-<label for="xLen">Line length</label><input type="range" id="xLen" min="0" max="30" value="10">
+<div class="stage"><canvas id="xprev" width="300" height="300" aria-label="Live crosshair preview"></canvas><small>Preview shown at 3× size</small><div class="row" style="justify-content:center;margin-top:10px"><button id="xRand" class="primary">Random</button><button id="xFull">Full-screen preview</button></div></div>
+<div class="grid"><div class="card"><h3>Design</h3><label for="xShape">Shape</label><select id="xShape"><option value="cross">Cross</option><option value="t">T shape</option><option value="x">X shape</option><option value="circle">Circle</option><option value="square">Square</option><option value="dot">Dot only</option></select><label>Presets</label><div class="row"><button data-p="classic">Classic</button><button data-p="dot">Dot</button><button data-p="small">Small</button><button data-p="big">Big</button><button data-p="circle">Circle</button><button data-p="tee">T shape</button></div>
+<label>Colour</label><div class="row" id="colors"></div><label for="xColor">Custom colour</label><input type="color" id="xColor">
+<label for="xLen">Size</label><input type="range" id="xLen" min="0" max="30" value="10">
 <label for="xTh">Thickness</label><input type="range" id="xTh" min="1" max="8" value="2">
 <label for="xGap">Centre gap</label><input type="range" id="xGap" min="0" max="20" value="4">
 <label for="xOp">Opacity (%)</label><input type="range" id="xOp" min="20" max="100" value="100">
 <label><input type="checkbox" id="xDot" checked> Centre dot</label><label><input type="checkbox" id="xOut" checked> Black outline</label>
-<div class="row" style="margin-top:12px"><button id="xSave" class="primary">Download PNG</button><button id="xReset">Reset</button></div>
+<label for="xOt">Outline thickness</label><input type="range" id="xOt" min="1" max="4" value="1">
+<div class="row" style="margin-top:12px"><button id="xSave" class="primary">Download PNG</button><button id="xConf">Copy configuration</button><button id="xReset">Reset</button></div><pre id="xConfOut" hidden></pre>
+<label for="xIn">Paste a configuration to load it</label><input type="text" id="xIn"><div class="row" style="margin-top:8px"><button id="xPaste">Apply configuration</button></div>
 </div>
 
 <div class="card"><h3>Use it in a game</h3><ol><li>Install AutoHotkey v2 from <a href="https://www.autohotkey.com/" target="_blank" rel="noopener">autohotkey.com</a>.</li><li>Download the overlay and extract the ZIP.</li><li>Double-click the <code>.ahk</code> file, then click into your game.</li><li><b>F7</b> hides or shows it. <b>F9</b> closes it.</li></ol><p>Use windowed or borderless mode if it does not appear. If it sits slightly off centre, edit <code>OFFSET_X</code> or <code>OFFSET_Y</code> in the script.</p>
 <div class="row"><button class="primary" id="xOver">Download game overlay</button><button id="xCopy">Copy script</button></div><pre id="xCode"></pre></div>
 </div></section>
+
+<section class="view" id="v-keyboard">
+<h2>Keyboard Tester</h2><p>Press any key and it lights up. On a phone, tap the keys or use the typing box. Nothing you type is saved or sent.</p>
+<div class="row"><label style="margin:0">Layout <select id="kLayout" style="width:auto"><option value="us">QWERTY (US)</option><option value="it">QWERTY (Italian)</option><option value="uk">QWERTY (UK)</option><option value="fr">AZERTY (French)</option><option value="de">QWERTZ (German)</option></select></label>
+<label style="margin:0"><input type="checkbox" id="kPad"> Number pad</label><label style="margin:0"><input type="checkbox" id="kCap" checked> Block browser shortcuts</label><button id="kReset">Reset</button></div>
+<div class="kstats"><div>Total presses<b id="kTotal">0</b></div><div>Last key<b id="kLast">–</b></div><div>Held now<b id="kHeld">None</b></div><div>Keys tested<b id="kSeen">0</b></div><div>Most at once<b id="kMax">0</b></div></div>
+<p id="kMulti" role="status" style="min-height:1.6em;color:var(--white);font-weight:600"></p>
+<div class="kscroll" id="kWrap"><div class="kboard" id="kBoard"></div></div>
+<label for="kType">Phone typing box</label><input type="text" id="kType" placeholder="Tap here to use your phone keyboard" autocomplete="off" autocapitalize="off">
+<p>Some keys are handled by your computer before the browser sees them, such as Fn, and some shortcuts like Ctrl+W or Alt+Tab cannot be blocked. A key that never lights up is not proof that it is broken.</p>
+</section>
 
 <section class="view" id="v-library">
 <h2>Macro Library</h2><p>Everything you can use or download, with what it runs on.</p>
@@ -166,6 +206,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <section class="view" id="v-dashboard">
 <h2>Dashboard</h2><p>No account needed. Favourites and configurations are saved <b>in this browser only</b>. Export a backup to move them to another device.</p>
 <p id="noStore" class="note" hidden>This browser is blocking storage, so nothing will be kept after you close the page.</p>
+<div class="row" style="margin-bottom:16px"><a class="btn" href="#keyboard">Keyboard Tester</a><a class="btn" href="#crosshairs">Crosshair Creator</a></div>
 <div class="grid"><div class="card"><h3>Favourites</h3><div id="favs"></div></div>
 <div class="card"><h3>Saved configurations</h3><label for="cName">Name for your current macro and crosshair settings</label><input type="text" id="cName" maxlength="40" placeholder="My setup"><div class="row" style="margin-top:10px"><button class="primary" id="cSave">Save current</button><button id="cExport">Export backup</button><label class="btn" style="margin:0;color:var(--white)">Import backup<input type="file" id="cImport" accept=".json" hidden></label></div><div id="saved"></div></div></div>
 </section>
@@ -278,6 +319,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 </main>
 <footer>MACRO BR 2.0 is an independent project. Not affiliated with or endorsed by Roblox Corporation.</footer>
 <div id="toast" role="status"></div>
+<div id="full" hidden role="dialog" aria-label="Full-screen crosshair preview"><canvas id="fullCv"></canvas><div class="row"><button id="fZoom">Zoom 4×</button><button id="fClose">Close (Esc)</button></div></div>
 <script>
 const $=id=>document.getElementById(id);
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2600)}
@@ -285,7 +327,7 @@ function load(k,d){try{return Object.assign({},d,JSON.parse(localStorage.getItem
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 
 /* routing */
-const VIEWS=['home','library','aim','crosshairs','macros','downloads','dashboard','preferences','tutorials','faq','safety','changelog','feedback'];let view='home';
+const VIEWS=['home','keyboard','library','aim','crosshairs','macros','downloads','dashboard','preferences','tutorials','faq','safety','changelog','feedback'];let view='home';
 function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';if(view==='dashboard'&&window.drawDash)drawDash();
  VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===view));
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -433,29 +475,37 @@ addEventListener('keydown',e=>{const k=keyName(e);
  if(k===cfg.tog){e.preventDefault();if(valid())setOn(!on)}else if(k===cfg.exit){e.preventDefault();setOn(false)}else if(k===cfg.trig){e.preventDefault();fire()}});
 
 /* crosshair */
-const XDEF={color:'#6ee7a0',len:10,th:2,gap:4,op:100,dot:true,out:true};function cleanX(v){v={...XDEF,...(v&&typeof v==='object'?v:{})};const n=(a,l,h,d)=>Number.isInteger(a)&&a>=l&&a<=h?a:d;
- return{color:/^#[0-9a-f]{6}$/i.test(v.color)?v.color:XDEF.color,len:n(v.len,0,30,10),th:n(v.th,1,8,2),gap:n(v.gap,0,20,4),op:n(v.op,20,100,100),dot:!!v.dot,out:!!v.out}}
+const XDEF={color:'#6ee7a0',len:10,th:2,gap:4,op:100,dot:true,out:true,shape:'cross',ot:1};function cleanX(v){v={...XDEF,...(v&&typeof v==='object'?v:{})};const n=(a,l,h,d)=>Number.isInteger(a)&&a>=l&&a<=h?a:d;
+ return{color:/^#[0-9a-f]{6}$/i.test(v.color)?v.color:XDEF.color,len:n(v.len,0,30,10),th:n(v.th,1,8,2),gap:n(v.gap,0,20,4),op:n(v.op,20,100,100),dot:!!v.dot,out:!!v.out,shape:['cross','t','x','circle','square','dot'].includes(v.shape)?v.shape:'cross',ot:n(v.ot,1,4,1)}}
 let x=cleanX(load('mbr-cross',XDEF));
 const COLORS={Green:'#6ee7a0',White:'#ffffff',Silver:'#c9ced6',Red:'#ff4d4d',Yellow:'#ffe14d',Cyan:'#4de8ff'};
 for(const[n,c]of Object.entries(COLORS)){const b=document.createElement('button');b.className='swatch';b.style.background=c;b.dataset.c=c;b.setAttribute('aria-label',n);b.onclick=()=>{x.color=c;showX()};$('colors').append(b)}
-function cross(g,px,py){g.save();g.globalAlpha=x.op/100;const{len,th,gap}=x,r=[];
- if(len){r.push([px-th/2,py-gap-len,th,len],[px-th/2,py+gap,th,len],[px-gap-len,py-th/2,len,th],[px+gap,py-th/2,len,th])}
- if(x.dot)r.push([px-th/2,py-th/2,th,th]);
- if(x.out){g.fillStyle='#000';for(const[a,b,w,h]of r)g.fillRect(a-1,b-1,w+2,h+2)}
- g.fillStyle=x.color;for(const q of r)g.fillRect(...q);g.restore()}
-function showX(){for(const[id,k]of[['xLen','len'],['xTh','th'],['xGap','gap'],['xOp','op']])$(id).value=x[k];$('xDot').checked=x.dot;$('xOut').checked=x.out;
+/* ---------- Crosshair Creator: one pixel-rectangle model for preview, PNG and overlay ---------- */
+const SHAPES=['cross','t','x','circle','square','dot'];
+function geometry(c){const th=c.th,h=Math.floor(th/2),R=c.gap+c.len,rc=[];
+ if(c.len&&(c.shape==='cross'||c.shape==='t')){rc.push([-h,c.gap,th,c.len],[-R,-h,c.len,th],[c.gap,-h,c.len,th]);if(c.shape==='cross')rc.push([-h,-R,th,c.len])}
+ if(c.len&&c.shape==='square'){const r=Math.max(R,th);rc.push([-r,-r,r*2,th],[-r,r-th,r*2,th],[-r,-r+th,th,r*2-th*2],[r-th,-r+th,th,r*2-th*2])}
+ if(c.shape==='x'&&c.len)for(let i=c.gap;i<R;i++){const a=Math.round(i*.707);for(const[sx,sy]of[[1,1],[1,-1],[-1,1],[-1,-1]])rc.push([sx*a-h,sy*a-h,th,th])}
+ if((c.shape==='circle'&&R>0)||c.shape==='dot'){const ro=c.shape==='dot'?Math.max(1,th/2+c.len/5):R+th/2,ri=c.shape==='dot'?0:Math.max(0,R-th/2),m=Math.ceil(ro);
+  for(let y=-m;y<m;y++){let s=null;for(let x=-m;x<=m;x++){const d=Math.hypot(x+.5,y+.5),on=x<m&&d<=ro&&d>=ri;if(on&&s===null)s=x;if(!on&&s!==null){rc.push([s,y,x-s,1]);s=null}}}}
+ if(c.dot&&c.shape!=='dot')rc.push([-h,-h,th,th]);
+ return[...new Map(rc.map(r=>[r.join(),r])).values()]}
+const extent=c=>Math.max(1,...geometry(c).flatMap(([a,b,w,h])=>[-a,-b,a+w,b+h]))+(c.out?c.ot:0)+1;
+function cross(g,px,py,scale=1,cfgX=x){const rc=geometry(cfgX);if(!rc.length)return;const m=extent(cfgX),o=document.createElement('canvas');o.width=o.height=m*2;const q=o.getContext('2d');
+ if(cfgX.out){q.fillStyle='#000';for(const[a,b,w,h]of rc)q.fillRect(m+a-cfgX.ot,m+b-cfgX.ot,w+cfgX.ot*2,h+cfgX.ot*2)}
+ q.fillStyle=cfgX.color;for(const[a,b,w,h]of rc)q.fillRect(m+a,m+b,w,h);
+ g.save();g.imageSmoothingEnabled=false;g.globalAlpha=cfgX.op/100;g.drawImage(o,Math.round(px)-m*scale,Math.round(py)-m*scale,m*2*scale,m*2*scale);g.restore()}
+function showX(){for(const[id,k]of[['xLen','len'],['xTh','th'],['xGap','gap'],['xOp','op'],['xOt','ot'],['xShape','shape'],['xColor','color']])$(id).value=x[k];$('xOt').disabled=!x.out;$('xDot').checked=x.dot;$('xOut').checked=x.out;
  document.querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===x.color));
- const g=$('xprev').getContext('2d');g.clearRect(0,0,140,140);cross(g,70,70);store('mbr-cross',x);const t=overlay(x);$('xCode').textContent=t||'Turn on the dot or add line length.';$('xOver').disabled=$('xCopy').disabled=!t}
-for(const[id,k]of[['xLen','len'],['xTh','th'],['xGap','gap'],['xOp','op'],['xDot','dot'],['xOut','out']])$(id).addEventListener('input',e=>{x[k]=e.target.type==='checkbox'?e.target.checked:+e.target.value;showX()});
+ const g=$('xprev').getContext('2d');g.clearRect(0,0,300,300);cross(g,150,150,Math.min(3,148/extent(x)));if(window.drawFull)drawFull();store('mbr-cross',x);const t=overlay(x);$('xCode').textContent=t||'Turn on the dot or add line length.';$('xOver').disabled=$('xCopy').disabled=!t}
+for(const[id,k]of[['xLen','len'],['xTh','th'],['xGap','gap'],['xOp','op'],['xOt','ot'],['xDot','dot'],['xOut','out']])$(id).addEventListener('input',e=>{x[k]=e.target.type==='checkbox'?e.target.checked:+e.target.value;showX()});
 $('xReset').onclick=()=>{x={...XDEF};showX();toast('Crosshair reset')};
-function savePng(){const c=document.createElement('canvas');c.width=c.height=100;cross(c.getContext('2d'),50,50);c.toBlob(b=>save('MACRO-BR-crosshair.png',b))}
+function savePng(){const c=document.createElement('canvas'),n=Math.max(100,extent(x)*2);c.width=c.height=n;cross(c.getContext('2d'),n/2,n/2);c.toBlob(b=>save('MACRO-BR-crosshair.png',b))}
 $('xSave').onclick=savePng;
 
 /* game overlay */
-function overlay(c){const h=Math.floor(c.th/2),m=c.gap+c.len+c.th+2,rc=[];
- if(c.len)rc.push([m-h,m-c.gap-c.len,c.th,c.len],[m-h,m+c.gap,c.th,c.len],[m-c.gap-c.len,m-h,c.len,c.th],[m+c.gap,m-h,c.len,c.th]);
- if(c.dot)rc.push([m-h,m-h,c.th,c.th]);
- if(!rc.length)return'';
+function overlay(c){const g=geometry(c);if(!g.length)return'';const m=extent(c),rc=g.map(([a,b,w,h])=>`[${a+m}, ${b+m}, ${w}, ${h}]`);
+ const lines=[];for(let i=0;i<rc.length;i+=6)lines.push(rc.slice(i,i+6).join(', '));
  return `; MACRO BR - crosshair overlay (AutoHotkey v2)
 ; Draws a click-through crosshair. It does not aim, click or read the game.
 ; Status: NOT yet tested on Windows. Check game rules before use.
@@ -468,12 +518,12 @@ OUTLINE  := ${c.out}
 OFFSET_X := 0
 OFFSET_Y := 0
 HALF     := ${m}
-RECTS    := [${rc.map(q=>'['+q.join(', ')+']').join(', ')}]
+RECTS    := [${lines.join(',\n    ')}]
 
 visible := true
 lastPos := ""
 
-back := MakeLayer("000000", OUTLINE ? 1 : 0, "")
+back := MakeLayer("000000", OUTLINE ? ${c.ot} : 0, "")
 front := MakeLayer(COLOR, 0, " +Owner" back.Hwnd)
 if !OUTLINE
     WinSetTransparent(0, back)
@@ -531,7 +581,7 @@ const overReadme='MACRO BR - crosshair overlay\r\n\r\n1. Install AutoHotkey v2 f
 const saveOver=()=>{const t=overlay(x);t?save('MACRO-BR-crosshair-overlay.zip',zip([['MACRO-BR-Crosshair.ahk',t],['README.txt',overReadme]])):toast('Turn on the dot or add line length first')};
 $('xOver').onclick=saveOver;
 $('xCopy').onclick=()=>copyText(overlay(x),$('xCode'));
-const PRE={classic:{len:10,th:2,gap:4,dot:true},dot:{len:0,th:4,gap:0,dot:true},small:{len:5,th:2,gap:2,dot:false},big:{len:18,th:4,gap:6,dot:false}};
+const PRE={classic:{shape:'cross',len:10,th:2,gap:4,dot:true},dot:{shape:'dot',len:5,th:4,gap:0,dot:false},small:{shape:'cross',len:5,th:2,gap:2,dot:false},big:{shape:'cross',len:18,th:4,gap:6,dot:false},circle:{shape:'circle',len:6,th:2,gap:4,dot:true},tee:{shape:'t',len:10,th:2,gap:4,dot:true}};
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{Object.assign(x,PRE[b.dataset.p]);showX()});
 
 /* arena */
@@ -586,6 +636,7 @@ function jget(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}c
 try{localStorage.setItem('mbr-t','1');localStorage.removeItem('mbr-t')}catch{$('noStore').hidden=false}
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const RELEASES=[
+ {v:'2.0.1',d:'26 December 2026',n:['New Keyboard Tester','Crosshair Creator: shapes, outline thickness, random, copy configuration and full-screen preview']},
  {v:'2.0',d:'26 December 2026',n:['Macro Library with search and categories','Dashboard with favourites and saved configurations','Hold-to-activate mode and overlay preferences','Settings, search, release notes, safety and feedback pages']},
  {v:'1.2',d:'25 December 2026',n:['Game crosshair overlay and presets','New Crosshairs page']},
  {v:'1.1',d:'24 December 2026',n:['E is the default Double E trigger']},
@@ -602,6 +653,7 @@ const LIB=[
  {id:'custom',t:'Your custom Double E',cat:'Macros',d:'Pick keys, activation mode and timing.',c:['Windows','AutoHotkey v2','Untested'],href:'#macros',a:'Configure'},
  {id:'over',t:'Game crosshair overlay',cat:'Overlays',d:'Draws your crosshair over the game.',c:['Windows','AutoHotkey v2','Windowed/borderless','Untested'],href:'#crosshairs',a:'Design'},
  {id:'png',t:'Crosshair image',cat:'Images',d:'Transparent PNG of your crosshair.',c:['Any device'],go:()=>savePng(),a:'Download'},
+ {id:'kb',t:'Keyboard Tester',cat:'Testing',d:'See every key press on a virtual keyboard.',c:['Web browser','Keyboard or touch'],href:'#keyboard',a:'Test'},
  {id:'aim',t:'Aim trainer',cat:'Practice',d:'Flick and tracking drills with demonstrations.',c:['Web browser','Mouse or touch'],href:'#aim',a:'Practise'}];
 let favs=jget('mbr-favs',[]);if(!Array.isArray(favs))favs=[];let cat='All';
 function libCard(i){const c=el('article',null,'card');c.dataset.id=i.id;c.append(el('span',i.cat,'tag'),el('h3',i.t),el('p',i.d));const l=el('div');i.c.forEach(t=>l.append(el('span',t,'tag'+(t==='Untested'?' untested':''))));c.append(l);
@@ -629,6 +681,67 @@ $('cExport').onclick=()=>save('MACRO-BR-backup.json',new Blob([JSON.stringify({a
 $('cImport').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{if(file.size>200000)throw 0;const j=JSON.parse(await file.text());if(j.app!=='MACRO BR')throw 0;
  const inc=cleanSaved(j.saved);saved=cleanSaved([...inc,...saved.filter(v=>!inc.some(n=>n.name===v.name))]);favs=[...new Set([...favs,...(Array.isArray(j.favs)?j.favs:[])])].filter(id=>LIB.some(i=>i.id===id));store('mbr-saved',saved);store('mbr-favs',favs);drawDash();drawLib();toast('Backup imported')}catch{toast('That is not a MACRO BR backup file')}};
 
+/* ---------- Crosshair Creator controls ---------- */
+const pick=a=>a[Math.floor(Math.random()*a.length)],between=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+$('xColor').oninput=e=>{x.color=e.target.value;showX()};
+$('xShape').onchange=e=>{x.shape=e.target.value;if(x.shape!=='dot'&&!x.len)x.len=8;showX()};
+$('xRand').onclick=()=>{x=cleanX({shape:pick(SHAPES),color:pick(Object.values(COLORS)),len:between(3,16),th:between(1,4),gap:between(0,8),op:between(70,100),dot:Math.random()<.4,out:Math.random()<.7,ot:between(1,2)});showX();toast('Random crosshair')};
+$('xConf').onclick=()=>{const t=JSON.stringify({app:'MACRO BR crosshair',...x});$('xConfOut').textContent=t;$('xConfOut').hidden=false;copyText(t,$('xConfOut'))};
+$('xPaste').onclick=()=>{try{const j=JSON.parse($('xIn').value);if(j.app!=='MACRO BR crosshair')throw 0;x=cleanX(j);showX();$('xIn').value='';toast('Configuration applied')}catch{toast('That is not a MACRO BR crosshair configuration')}};
+let zoom=1;
+function drawFull(){if($('full').hidden)return;const c=$('fullCv'),s=extent(x)*2*zoom+4;c.width=c.height=s;c.style.width=c.style.height=s+'px';cross(c.getContext('2d'),s/2,s/2,zoom);$('fZoom').textContent=zoom===1?'Zoom 4×':'Actual size'}
+function closeFull(){if($('full').hidden)return;$('full').hidden=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+$('xFull').onclick=()=>{$('full').hidden=false;drawFull();try{$('full').requestFullscreen?.().catch(()=>{})}catch{}};
+$('fClose').onclick=closeFull;$('fZoom').onclick=()=>{zoom=zoom===1?4:1;drawFull()};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)$('full').hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeFull()});
+
+/* ---------- Keyboard Tester ---------- */
+const BASE={Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/',IntlBackslash:'\\'};
+const LAYOUTS={us:{},
+ it:{Backquote:'\\',Minus:"'",Equal:'ì',BracketLeft:'è',BracketRight:'+',Semicolon:'ò',Quote:'à',Backslash:'ù',Slash:'-',IntlBackslash:'<'},
+ uk:{Backslash:'#',Quote:"'",IntlBackslash:'\\'},
+ fr:{Backquote:'²',Digit1:'&',Digit2:'é',Digit3:'"',Digit4:"'",Digit5:'(',Digit6:'-',Digit7:'è',Digit8:'_',Digit9:'ç',Digit0:'à',Minus:')',KeyQ:'A',KeyW:'Z',KeyA:'Q',KeyZ:'W',Semicolon:'M',KeyM:',',Comma:';',Period:':',Slash:'!',BracketLeft:'^',BracketRight:'$',Quote:'ù',Backslash:'*',IntlBackslash:'<'},
+ de:{Backquote:'^',Minus:'ß',Equal:'´',KeyY:'Z',KeyZ:'Y',BracketLeft:'ü',BracketRight:'+',Semicolon:'ö',Quote:'ä',Backslash:'#',Slash:'-',IntlBackslash:'<'}};
+const NAMES={Escape:'Esc',Backspace:'⌫ Back',Tab:'Tab',CapsLock:'Caps',Enter:'Enter',ShiftLeft:'Shift',ShiftRight:'Shift',ControlLeft:'Ctrl',ControlRight:'Ctrl',MetaLeft:'Win',MetaRight:'Win',AltLeft:'Alt',AltRight:'Alt',ContextMenu:'Menu',Space:'Space',PrintScreen:'PrtSc',ScrollLock:'ScrLk',Pause:'Pause',Insert:'Ins',Home:'Home',PageUp:'PgUp',Delete:'Del',End:'End',PageDown:'PgDn',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',NumLock:'Num',NumpadDivide:'/',NumpadMultiply:'*',NumpadSubtract:'-',NumpadAdd:'+',NumpadEnter:'Ent',NumpadDecimal:'.'};
+let layout=jget('mbr-kb-layout','us');if(!LAYOUTS[layout])layout='us';
+const kLabel=c=>LAYOUTS[layout][c]||NAMES[c]||BASE[c]||(c.startsWith('Key')?c[3]:c.startsWith('Digit')?c[5]:c.startsWith('Numpad')?c.slice(6):c);
+const keys=s=>s.split(' ').map(t=>{const[c,w]=t.split(':');return[c,+w||1]});
+const letters=s=>[...s].map(c=>'Key'+c).join(' ');
+function rows(){const iso=layout!=='us';return{
+ main:['Escape _:1 F1 F2 F3 F4 _:.5 F5 F6 F7 F8 _:.5 F9 F10 F11 F12',
+ 'Backquote Digit1 Digit2 Digit3 Digit4 Digit5 Digit6 Digit7 Digit8 Digit9 Digit0 Minus Equal Backspace:2',
+ 'Tab:1.5 '+letters('QWERTYUIOP')+' BracketLeft BracketRight '+(iso?'_:1.5':'Backslash:1.5'),
+ 'CapsLock:1.75 '+letters('ASDFGHJKL')+' Semicolon Quote '+(iso?'Backslash Enter:1.25':'Enter:2.25'),
+ (iso?'ShiftLeft:1.25 IntlBackslash ':'ShiftLeft:2.25 ')+letters('ZXCVBNM')+' Comma Period Slash ShiftRight:2.75',
+ 'ControlLeft:1.25 MetaLeft:1.25 AltLeft:1.25 Space:6.25 AltRight:1.25 MetaRight:1.25 ContextMenu:1.25 ControlRight:1.25'],
+ nav:['PrintScreen ScrollLock Pause','Insert Home PageUp','Delete End PageDown','_ _ _','_ ArrowUp _','ArrowLeft ArrowDown ArrowRight'],
+ pad:['_:4','NumLock NumpadDivide NumpadMultiply NumpadSubtract','Numpad7 Numpad8 Numpad9 NumpadAdd','Numpad4 Numpad5 Numpad6 _','Numpad1 Numpad2 Numpad3 NumpadEnter','Numpad0:2 NumpadDecimal _']}}
+const held=new Set,tested=new Set;let total=0,most=0,lastKey='';
+function paint(){const list=[...held];
+ document.querySelectorAll('.vk').forEach(k=>{k.classList.toggle('down',held.has(k.dataset.code));k.classList.toggle('seen',tested.has(k.dataset.code))});
+ $('kTotal').textContent=total;$('kSeen').textContent=tested.size;$('kMax').textContent=most;$('kLast').textContent=lastKey?kLabel(lastKey):'–';
+ $('kHeld').textContent=list.length?list.map(kLabel).join(' + '):'None';
+ $('kMulti').textContent=list.length>1?`${list.length} keys held together`:'';$('kWrap').classList.toggle('multi',list.length>1)}
+function press(code){if(held.has(code))return;held.add(code);tested.add(code);total++;lastKey=code;most=Math.max(most,held.size);paint()}
+function release(code){held.delete(code);paint()}
+function buildBoard(){const r=rows(),pad=$('kPad').checked;$('kBoard').classList.toggle('withpad',pad);
+ $('kBoard').replaceChildren(...['main','nav',...(pad?['pad']:[])].map(part=>{const box=el('div',null,'k'+part);
+  r[part].forEach((line,n)=>{const row=el('div',null,'krow'+(n===0?' fn':''));for(const[c,w]of keys(line)){let k;if(c==='_')k=el('span',null,'gap');else{k=el('button',kLabel(c),'vk');k.dataset.code=c;k.tabIndex=-1;k.setAttribute('aria-label',c);
+     k.onpointerdown=e=>{e.preventDefault();press(c);const up=()=>{release(c);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointerup',up);addEventListener('pointercancel',up)}}
+    k.style.setProperty('--w',w);if(c==='_')k.style.minHeight='42px';row.append(k)}box.append(row)});return box}));paint()}
+const typing=e=>/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='checkbox';
+addEventListener('keydown',e=>{if(view!=='keyboard'||!e.code||typing(e)||!$('pSearch').hidden)return;if($('kCap').checked)e.preventDefault();if(!e.repeat)press(e.code)});
+addEventListener('keyup',e=>{if(view!=='keyboard'||!e.code||typing(e))return;if($('kCap').checked)e.preventDefault();
+ if(e.code==='PrintScreen'&&!held.has(e.code))press(e.code);release(e.code);if(e.key==='Meta'){held.clear();paint()}});
+const drop=()=>{held.clear();paint()};addEventListener('blur',drop);addEventListener('hashchange',drop);document.addEventListener('visibilitychange',drop);
+$('kType').addEventListener('input',e=>{const ch=(e.data||e.target.value.slice(-1)).slice(-1).toLowerCase();if(!ch)return;
+ const code=ch===' '?'Space':[...document.querySelectorAll('.vk')].map(k=>k.dataset.code).find(c=>!c.startsWith('Numpad')&&kLabel(c).toLowerCase()===ch);if(code){press(code);setTimeout(()=>release(code),140)}});
+$('kLayout').value=layout;$('kLayout').onchange=e=>{layout=e.target.value;store('mbr-kb-layout',layout);held.clear();buildBoard();e.target.blur()};
+$('kPad').onchange=e=>{buildBoard();e.target.blur()};
+$('kReset').onclick=e=>{held.clear();tested.clear();total=most=0;lastKey='';$('kType').value='';paint();e.currentTarget.blur()};
+buildBoard();
+
 /* settings + notifications */
 const SDEF={theme:'obsidian',accent:'#c9ced6',motion:true,compact:false,news:true,start:'home'};let set=load('mbr-settings',SDEF);
 const seen=()=>jget('mbr-seen','');
@@ -646,7 +759,7 @@ for(const p of['pSearch','pNews'])$(p).addEventListener('click',e=>{if(e.target.
 function openSearch(){closeMenu();shut();$('pSearch').hidden=false;$('q').value='';find();$('q').focus()}
 $('bSearch').onclick=openSearch;
 $('bBell').onclick=()=>{closeMenu();shut();$('pNews').hidden=false;store('mbr-seen',RELEASES[0].v);badge()};
-addEventListener('keydown',e=>{if(e.key==='Escape')shut();else if(e.key==='/'&&!binding&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();openSearch()}});
+addEventListener('keydown',e=>{if(e.key==='Escape')shut();else if(e.key==='/'&&view!=='keyboard'&&!binding&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();openSearch()}});
 function find(){const q=$('q').value.trim().toLowerCase();
  const idx=[...[...document.querySelectorAll('#nav a')].map(a=>({t:a.textContent,k:'Page',h:a.getAttribute('href')})),...LIB.map(i=>({t:i.t,k:'Library',h:'#library',more:i.d,lib:i.t})),
   ...[...document.querySelectorAll('#v-tutorials details,#v-faq details')].map(d=>({t:d.querySelector('summary').textContent,k:'Help',h:'#'+d.closest('section').id.slice(2),more:d.textContent,det:d})),
