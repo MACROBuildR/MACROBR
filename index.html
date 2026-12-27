@@ -84,7 +84,7 @@ html.console-mode #consoleMode{border-color:var(--ok);color:var(--ok)}
 </style>
 
 <style id="nav-organized">
-/* MACRO BR 2.5 — cleaner grouped navigation */
+/* MACRO BR 2.6 — cleaner grouped navigation */
 #nav.nav-organized{gap:5px;padding:16px 11px 22px}
 #nav.nav-organized .nav-home{display:flex;align-items:center;gap:10px;margin:0 2px 8px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(120deg,var(--panel2),var(--panel));font:700 13px var(--head);letter-spacing:.08em;color:var(--white)}
 #nav.nav-organized .nav-home span{font-size:18px;color:var(--silver)}
@@ -99,6 +99,71 @@ html.console-mode #consoleMode{border-color:var(--ok);color:var(--ok)}
 #nav.nav-organized .nav-home[aria-current]{border-color:var(--silver);color:var(--white)}
 #nav.nav-organized a:focus-visible,#nav.nav-organized summary:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
 @media(max-width:999px){#nav.nav-organized{padding:14px 12px 24px}#nav.nav-organized .nav-group summary{padding:13px 12px}#nav.nav-organized .nav-group a{padding:10px 12px 10px 16px;font-size:13px}}
+</style>
+
+<style id="visual-refresh-26">
+/* MACRO BR 2.6 — visual system refresh */
+:root{--line:#30353d;--panel:#121519;--panel2:#191e24;--silver:#d1d6de;--mute:#929ba7}
+body{background-color:#080a0d;background-image:radial-gradient(ellipse 65% 35% at 75% -8%,#29313b55,transparent),radial-gradient(ellipse 45% 30% at 5% 35%,#171d2550,transparent)}
+header{background:rgba(7,9,12,.9);border-bottom-color:#252b33}
+.logo{letter-spacing:.16em}
+#nav.nav-organized{background:linear-gradient(180deg,#11151a,#0c0f13);border-right-color:#252b33}
+main{max-width:1240px;padding-top:30px;padding-bottom:76px}
+.view>h2,.view>h1{letter-spacing:.035em}
+.card{background:linear-gradient(145deg,#1a1f25 0%,#111418 78%);border-color:#2b3139;border-radius:14px;box-shadow:0 8px 24px #00000012}
+.card:hover{border-color:#68717d;transform:translateY(-2px)}
+button,.btn{border-radius:9px;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #d1d6de;outline-offset:3px}
+.view:not(#v-home){max-width:1120px;margin:0 auto}
+#v-home{max-width:1160px;margin:0 auto}
+.home-hero{position:relative;isolation:isolate;overflow:hidden;min-height:390px;margin:4px 0 38px;padding:48px clamp(22px,5vw,58px) 24px;border:1px solid #353c46;border-radius:20px;background:linear-gradient(112deg,#171c22 0%,#101419 54%,#0c1015 100%);box-shadow:0 24px 70px #0005}
+.home-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 40%,#cbd3df08),repeating-linear-gradient(135deg,transparent 0 22px,#ffffff05 23px 24px)}
+.hero-copy{position:relative;z-index:2;max-width:650px}
+.hero-kicker,.section-kicker{display:flex;align-items:center;gap:9px;color:#aab3bf;font:700 10px var(--head);letter-spacing:.2em}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#aeb8c5;box-shadow:0 0 12px #dce5f080}
+.hero-version{margin-left:5px;padding:4px 7px;border:1px solid #414a56;border-radius:4px;color:#cbd2dc;font-size:9px;letter-spacing:.1em}
+.home-hero h1{margin:25px 0 14px;font:700 clamp(36px,6vw,66px)/.98 var(--head);letter-spacing:.035em;color:#f4f6f8}
+.home-hero h1 span{color:#8994a2}
+.home-hero p{max-width:500px;margin:0;color:#a4adb9;font-size:15px;line-height:1.8}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.hero-actions .btn{padding:12px 17px}
+.hero-mark{position:absolute;right:7%;top:50%;width:260px;height:260px;transform:translateY(-50%);display:grid;place-items:center;opacity:.82}
+.hero-ring{position:absolute;border:1px solid #aab6c52c;border-radius:50%}.ring-one{inset:5px}.ring-two{inset:30px;border-style:dashed;animation:heroSpin 42s linear infinite}
+.hero-core{display:grid;place-items:center;width:112px;height:112px;border:1px solid #aab6c555;border-radius:28px;background:linear-gradient(145deg,#333c48,#11161c);box-shadow:0 0 50px #aab6c51c,inset 0 1px #ffffff20;color:#f2f5f8;font:700 37px var(--head);letter-spacing:-.08em;transform:rotate(-8deg)}
+.hero-core span{font:600 10px Inter,sans-serif;letter-spacing:.12em;color:#aab4c0}
+.hero-orbit{position:absolute;width:7px;height:7px;border-radius:50%;background:#e1e6ed;box-shadow:0 0 16px #fff}.orbit-a{top:24px;right:64px}.orbit-b{bottom:36px;left:30px;width:5px;height:5px}
+.hero-foot{display:flex;gap:22px;position:absolute;left:clamp(22px,5vw,58px);bottom:22px;color:#697482;font:700 9px var(--head);letter-spacing:.16em}
+.home-section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 16px}
+.home-section-head h2,.home-bottom h2{margin:6px 0 4px;font:700 clamp(23px,3vw,30px) var(--head);letter-spacing:.02em}
+.home-section-head p,.home-bottom p{margin:0;color:var(--mute);font-size:13px}
+.subtle-link{color:#b9c2ce;text-decoration:none;font:600 12px var(--head);white-space:nowrap}.subtle-link:hover{color:white}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:42px}
+.quick-card{position:relative;display:flex;flex-direction:column;min-height:180px;padding:18px;text-decoration:none;border:1px solid #303741;border-radius:13px;background:linear-gradient(145deg,#1a2027,#11151a);transition:.2s;overflow:hidden}
+.quick-card:after{content:"";position:absolute;width:130px;height:130px;right:-65px;top:-65px;border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 16px #ffffff05,0 0 0 32px #ffffff03}
+.quick-card:hover{transform:translateY(-4px);border-color:#7b8796;background:linear-gradient(145deg,#232b35,#13181e)}
+.quick-featured{background:linear-gradient(145deg,#28313c,#151a20);border-color:#596575}
+.quick-icon{display:grid;place-items:center;width:34px;height:34px;margin-bottom:14px;border:1px solid #566170;border-radius:9px;color:#e3e8ef;font-size:19px}
+.quick-label{color:#929eac;font:700 9px var(--head);letter-spacing:.18em}
+.quick-card strong{margin:5px 0 4px;color:#f2f5f8;font:700 16px var(--head)}
+.quick-card small{max-width:190px;color:#929ba7;font-size:11px;line-height:1.6}
+.quick-arrow{position:absolute;right:16px;bottom:15px;color:#d1d6de}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.category-card{min-width:0;padding:22px;border:1px solid #2c333c;border-radius:14px;background:linear-gradient(145deg,#171c22,#101419)}
+.category-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.category-symbol{display:grid;place-items:center;width:38px;height:38px;border:1px solid #46515e;border-radius:10px;color:#e0e5ec;font-size:20px;background:#ffffff05}
+.category-count{color:#7f8a98;font:700 9px var(--head);letter-spacing:.15em}
+.category-card h3{margin:0 0 5px;font-size:20px}
+.category-card>p{margin:0 0 16px;color:#929ba7;font-size:12px}
+.category-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px}
+.category-links a{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #ffffff0c;color:#b9c2cd;text-decoration:none;font-size:11px;transition:color .15s}
+.category-links a span{color:#687482}.category-links a:hover{color:#fff}.category-links a:hover span{color:#fff}
+.home-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:28px;padding:22px 24px;border:1px solid #343c46;border-radius:14px;background:linear-gradient(100deg,#1b222b,#11161b)}
+.home-bottom .btn{white-space:nowrap}
+@keyframes heroSpin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.hero-mark{right:3%;width:210px;height:210px;opacity:.45}.hero-copy{max-width:600px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){main{padding-top:18px}.home-hero{min-height:420px;padding:32px 22px 65px;margin-bottom:30px}.hero-mark{right:-40px;top:58%;width:190px;height:190px;opacity:.22}.hero-core{width:90px;height:90px;font-size:30px}.home-hero h1{font-size:clamp(35px,11vw,52px)}.home-hero p{font-size:13px;max-width:360px}.hero-foot{left:22px;bottom:20px;gap:12px;font-size:8px}.home-section-head{align-items:start}.quick-grid{gap:9px}.quick-card{min-height:165px;padding:14px}.quick-card strong{font-size:14px}.category-grid{grid-template-columns:1fr}.category-card{padding:18px}.home-bottom{align-items:flex-start;flex-direction:column;padding:19px}.home-bottom .btn{width:100%;text-align:center}.subtle-link{font-size:11px}}
+@media(max-width:360px){.quick-grid{grid-template-columns:1fr}.category-links{grid-template-columns:1fr}.hero-actions .btn{width:100%;text-align:center}.home-section-head{flex-direction:column;gap:8px}}
+@media(prefers-reduced-motion:reduce){.ring-two{animation:none}}
 </style>
 </head>
 <body>
@@ -188,26 +253,31 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <main>
 
 <section class="view on" id="v-home">
-<style>
-.hero{text-align:center;padding:48px 0 40px}
-.hero h1{font-size:clamp(42px,9vw,84px);background:linear-gradient(180deg,#fff,#7d848e);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.08em}
-.hero p{max-width:560px;margin:0 auto 24px;font-size:17px}.hero .row{justify-content:center}
-</style>
-<div class="hero"><span class="tag">Version 2.5</span><h1>MACRO BR</h1><p>Aim practice, crosshair settings and a configurable Double E macro for Roblox players. Free, with every script readable before you run it.</p>
-<div class="row"><a class="btn primary" href="#downloads">Free downloads</a><a class="btn" href="#aim">Train your aim</a></div></div>
-<div class="grid">
-<div class="card"><span class="tag practice">Practice tool</span><h3>Aim Tools</h3><p>Flick and tracking drills that run only inside this web page. They never touch Roblox.</p><a class="btn" href="#aim">Open Aim Tools</a></div>
-<div class="card"><span class="tag automation">Input automation</span><h3>Double E Macro</h3><p>Press E once and it is sent twice. Choose your keys and delay, then download your own AutoHotkey script.</p><a class="btn" href="#macros">Configure macro</a></div>
-<div class="card"><span class="tag tested">Read first</span><h3>Honest status</h3><p>The website controls were checked in a desktop and mobile-size browser. The AutoHotkey scripts have <b>been tested on Windows and Roblox</b>.</p><a class="btn" href="#tutorials">How to test it</a></div>
-<div class="card"><span class="tag practice">New</span><h3>Keyboard Tester</h3><p>Check which keys register, including several at once.</p><a class="btn" href="#keyboard">Test keyboard</a></div>
-<div class="card"><span class="tag practice">New</span><h3>Crosshair Creator</h3><p>Shapes, presets, random designs, PNG export and full-screen preview.</p><a class="btn" href="#crosshairs">Create crosshair</a></div>
-<div class="card"><span class="tag practice">New</span><h3>Mouse Tester</h3><p>Check mouse buttons, movement, wheel and click counts.</p><a class="btn" href="#mouse">Test mouse</a></div>
-<div class="card"><span class="tag practice">New</span><h3>Reaction Time Test</h3><p>Measure your visual reaction time and track your best result.</p><a class="btn" href="#reaction">Test reaction</a></div>
-<div class="card"><span class="tag practice">New</span><h3>Keybind Editor</h3><p>Build and save keybind layouts for your favourite games.</p><a class="btn" href="#keybinds">Edit keybinds</a></div>
-<div class="card"><span class="tag practice">New</span><h3>Crosshair Gallery</h3><p>Save, preview and load your favourite crosshair designs.</p><a class="btn" href="#gallery">Open gallery</a></div>
-<div class="card"><span class="tag practice">New</span><h3>Keyboard Sound Tester</h3><p>Try browser-generated key sounds and tune the sound style.</p><a class="btn" href="#sound">Test sounds</a></div>
-<div class="card"><span class="tag practice">New</span><h3>FPS &amp; Performance</h3><p>Measure browser frame rate, frame time and smoothness.</p><a class="btn" href="#performance">View performance</a></div>
+<div class="home-hero">
+ <div class="hero-copy">
+  <div class="hero-kicker"><span class="live-dot"></span> GAMING TOOLKIT <span class="hero-version">VERSION 2.6</span></div>
+  <h1>PLAY SMARTER.<br><span>BUILD YOUR SETUP.</span></h1>
+  <p>Free browser tools for Roblox players, gamers and content creators. Test, customize and organize your setup in one place.</p>
+  <div class="hero-actions"><a class="btn primary" href="#aim">Explore tools <span aria-hidden="true">↗</span></a><a class="btn" href="#youtube">Open YouTube Studio</a></div>
+ </div>
+ <div class="hero-mark" aria-hidden="true"><div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div><div class="hero-core">MB<span> / 26</span></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div></div>
+ <div class="hero-foot"><span>01 / PRACTICE</span><span>02 / CUSTOMIZE</span><span>03 / CREATE</span></div>
 </div>
+<div class="home-section-head"><div><span class="section-kicker">START HERE</span><h2>Quick launch</h2><p>Your most-used tools, one click away.</p></div><a href="#dashboard" class="subtle-link">Open dashboard ↗</a></div>
+<div class="quick-grid">
+ <a class="quick-card quick-featured" href="#crosshairs"><span class="quick-icon">✳</span><span class="quick-label">CUSTOMIZE</span><strong>Crosshair Creator</strong><small>Design, preview and export your crosshair.</small><span class="quick-arrow">↗</span></a>
+ <a class="quick-card" href="#keyboard"><span class="quick-icon">⌨</span><span class="quick-label">TEST</span><strong>Keyboard Tester</strong><small>Check keys and simultaneous inputs.</small><span class="quick-arrow">↗</span></a>
+ <a class="quick-card" href="#mouse"><span class="quick-icon">⌁</span><span class="quick-label">TEST</span><strong>Mouse Tester</strong><small>Check clicks, buttons and movement.</small><span class="quick-arrow">↗</span></a>
+ <a class="quick-card" href="#aim"><span class="quick-icon">◎</span><span class="quick-label">PRACTICE</span><strong>Aim Trainer</strong><small>Practice flicks and tracking in browser.</small><span class="quick-arrow">↗</span></a>
+</div>
+<div class="home-section-head"><div><span class="section-kicker">THE TOOLBOX</span><h2>Explore by category</h2><p>Everything has its place. Pick a category to get started.</p></div></div>
+<div class="category-grid">
+ <article class="category-card"><div class="category-top"><span class="category-symbol">◉</span><span class="category-count">10 TOOLS</span></div><h3>Roblox &amp; Gaming</h3><p>Practice, test your devices and save your game setups.</p><div class="category-links"><a href="#aim">Aim Tools <span>↗</span></a><a href="#crosshairs">Crosshair Creator <span>↗</span></a><a href="#gallery">Crosshair Gallery <span>↗</span></a><a href="#keybinds">Keybind Editor <span>↗</span></a><a href="#keyboard">Keyboard Tester <span>↗</span></a><a href="#mouse">Mouse Tester <span>↗</span></a><a href="#controller">Controller Tester <span>↗</span></a><a href="#reaction">Reaction Test <span>↗</span></a><a href="#performance">Performance Monitor <span>↗</span></a><a href="#robloxboost">Roblox FPS Optimizer <span>↗</span></a></div></article>
+ <article class="category-card"><div class="category-top"><span class="category-symbol">⌘</span><span class="category-count">3 TOOLS</span></div><h3>Macros &amp; Downloads</h3><p>Manage your available configurations and downloads.</p><div class="category-links"><a href="#macros">Macro Configurator <span>↗</span></a><a href="#library">Macro Library <span>↗</span></a><a href="#downloads">Downloads <span>↗</span></a></div></article>
+ <article class="category-card"><div class="category-top"><span class="category-symbol">▣</span><span class="category-count">1 WORKSPACE</span></div><h3>YouTube Creator</h3><p>Make assets and organize your gaming content workflow.</p><div class="category-links"><a href="#youtube">Open YouTube Studio <span>↗</span></a></div></article>
+ <article class="category-card"><div class="category-top"><span class="category-symbol">⚙</span><span class="category-count">YOUR SPACE</span></div><h3>Workspace &amp; Help</h3><p>Your saved preferences, guides and site information.</p><div class="category-links"><a href="#dashboard">Dashboard <span>↗</span></a><a href="#preferences">Settings <span>↗</span></a><a href="#tutorials">Tutorials <span>↗</span></a><a href="#faq">FAQ <span>↗</span></a><a href="#safety">Safety <span>↗</span></a><a href="#changelog">Changelog <span>↗</span></a><a href="#feedback">Feedback <span>↗</span></a></div></article>
+</div>
+<div class="home-bottom"><div><span class="section-kicker">MADE FOR YOUR SETUP</span><h2>One toolkit. Less clutter.</h2><p>Use the menu to jump between tools. Your local settings stay in this browser.</p></div><a class="btn" href="#preferences">Personalize MACRO BR ↗</a></div>
 </section>
 
 <section class="view" id="v-aim">
