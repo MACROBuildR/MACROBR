@@ -165,6 +165,51 @@ button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,sele
 @media(max-width:360px){.quick-grid{grid-template-columns:1fr}.category-links{grid-template-columns:1fr}.hero-actions .btn{width:100%;text-align:center}.home-section-head{flex-direction:column;gap:8px}}
 @media(prefers-reduced-motion:reduce){.ring-two{animation:none}}
 </style>
+<style id="command-deck-27">
+/* MACRO BR 2.7 — command deck + premium interface */
+:root{--silver:#dbe1e9;--line:#343c47}
+body{background-image:radial-gradient(ellipse 70% 45% at 50% -12%,#35415055,transparent),radial-gradient(ellipse 40% 35% at 100% 40%,#202a3550,transparent),linear-gradient(180deg,#090c10,#080a0d 55%,#0a0c10)}
+header{background:rgba(7,10,14,.82);backdrop-filter:blur(18px);box-shadow:0 8px 30px #0003}
+.bar{max-width:1440px;padding-top:14px;padding-bottom:14px}
+.logo svg{filter:drop-shadow(0 0 8px #cbd5e155)}
+#consoleMode,.icon{border-color:#394451;background:#121820}
+#consoleMode:hover,.icon:hover{border-color:#9aa8b9;background:#202a35}
+#nav.nav-organized{background:linear-gradient(180deg,#111720,#0b0f14);box-shadow:12px 0 35px #0002}
+.home-hero{min-height:430px;border-color:#465363;background:radial-gradient(ellipse at 80% 50%,#5261742c,transparent 48%),linear-gradient(115deg,#1c2530,#10151c 62%,#0b1016);box-shadow:0 28px 90px #0007,inset 0 1px #ffffff12}
+.home-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 0 55%,#dce6f008 55.2%,transparent 55.5%),linear-gradient(0deg,transparent 96%,#ffffff12 96.2%,transparent 96.5%)}
+.hero-mark{filter:drop-shadow(0 12px 28px #0008)}
+.hero-core{border-radius:32px;background:linear-gradient(145deg,#657487,#1b2531 58%,#0d1218);box-shadow:0 0 65px #9eafc52a,inset 0 1px #ffffff55}
+.command-deck{margin:-10px 0 40px;padding:22px 24px 18px;border:1px solid #3b4654;border-radius:16px;background:linear-gradient(115deg,#171f29,#10161e 65%,#131a22);box-shadow:0 18px 48px #0005,inset 0 1px #ffffff0b}
+.deck-top{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.deck-top h2{font:700 clamp(20px,3vw,27px) var(--head);margin:7px 0 3px}
+.deck-top p{margin:0;color:#929eac;font-size:12px}
+.deck-search{display:flex;align-items:center;gap:12px;min-width:min(390px,48%);padding:12px 14px;background:#090e14;border:1px solid #3a4654;color:#b9c4d1;text-align:left;text-transform:none;letter-spacing:0}
+.deck-search>span:first-child{font-size:22px;color:#dce4ee}
+.deck-search>span:nth-child(2){flex:1;font:500 12px Inter,sans-serif}
+.deck-search kbd{padding:4px 6px;border:1px solid #46515f;border-radius:5px;color:#9eabba;font:600 9px Inter,sans-serif;white-space:nowrap}
+.deck-bottom{display:flex;align-items:center;gap:0;margin-top:22px;padding-top:17px;border-top:1px solid #ffffff12}
+.deck-stat{display:flex;flex-direction:column;gap:2px;padding:0 24px;border-right:1px solid #ffffff14}
+.deck-stat:first-child{padding-left:0}
+.deck-stat strong{font:700 21px var(--head);color:#edf2f8}
+.deck-stat span,.deck-recent>span{font:700 8px var(--head);letter-spacing:.15em;color:#8492a2}
+.deck-recent{margin-left:auto;min-width:0;padding-left:22px}
+.deck-recent>span{display:block;margin-bottom:7px}
+#recentTools{display:flex;gap:7px;flex-wrap:wrap}
+#recentTools a{padding:5px 8px;border:1px solid #3a4654;border-radius:5px;background:#ffffff05;color:#c4ceda;text-decoration:none;font-size:10px}
+#recentTools a:hover{border-color:#a8b5c5;color:#fff}
+.quick-card{background:linear-gradient(145deg,#1c2530,#10161d);border-color:#354150;box-shadow:0 8px 26px #0003}
+.quick-card:hover{border-color:#9aa9bb;box-shadow:0 14px 34px #0005}
+.quick-featured{background:linear-gradient(145deg,#354354,#151d27);border-color:#66778b}
+.category-card{background:linear-gradient(145deg,#19212b,#10151c);border-color:#303b49;box-shadow:0 10px 30px #0002}
+.category-card:hover{border-color:#647387}
+.home-bottom{background:linear-gradient(100deg,#202b38,#111820);border-color:#3b4858}
+.card{background:linear-gradient(145deg,#1b232d,#11161d 78%);border-color:#303b48}
+.card:hover{border-color:#647386;box-shadow:0 12px 32px #0004}
+button,.btn{border-color:#465363}
+.primary{background:linear-gradient(180deg,#f4f7fb,#aebbc9);color:#0a0d11;border-color:#f4f7fb}
+@media(max-width:760px){.deck-top{align-items:stretch;flex-direction:column}.deck-search{min-width:0;width:100%}.deck-bottom{flex-wrap:wrap;row-gap:16px}.deck-stat{padding:0 13px}.deck-stat:first-child{padding-left:0}.deck-recent{width:100%;margin:0;padding:12px 0 0;border-top:1px solid #ffffff12}}
+@media(max-width:430px){.command-deck{padding:18px 15px}.deck-stat strong{font-size:18px}.deck-stat span{font-size:7px}.deck-search kbd{display:none}}
+</style>
 </head>
 <body>
 <style>
@@ -255,14 +300,18 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <section class="view on" id="v-home">
 <div class="home-hero">
  <div class="hero-copy">
-  <div class="hero-kicker"><span class="live-dot"></span> GAMING TOOLKIT <span class="hero-version">VERSION 2.6</span></div>
+  <div class="hero-kicker"><span class="live-dot"></span> GAMING TOOLKIT <span class="hero-version">VERSION 2.7</span></div>
   <h1>PLAY SMARTER.<br><span>BUILD YOUR SETUP.</span></h1>
   <p>Free browser tools for Roblox players, gamers and content creators. Test, customize and organize your setup in one place.</p>
   <div class="hero-actions"><a class="btn primary" href="#aim">Explore tools <span aria-hidden="true">↗</span></a><a class="btn" href="#youtube">Open YouTube Studio</a></div>
  </div>
- <div class="hero-mark" aria-hidden="true"><div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div><div class="hero-core">MB<span> / 26</span></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div></div>
+ <div class="hero-mark" aria-hidden="true"><div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div><div class="hero-core">MB<span> / 27</span></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div></div>
  <div class="hero-foot"><span>01 / PRACTICE</span><span>02 / CUSTOMIZE</span><span>03 / CREATE</span></div>
 </div>
+<section class="command-deck" aria-label="MACRO BR command deck">
+ <div class="deck-top"><div><span class="section-kicker">COMMAND DECK / READY</span><h2>What are we building today?</h2><p>Jump straight into a tool or search the entire workspace.</p></div><button class="deck-search" type="button" onclick="openSearch()"><span>⌕</span><span>Search tools, pages and guides</span><kbd>CTRL K</kbd></button></div>
+ <div class="deck-bottom"><div class="deck-stat"><strong>23+</strong><span>BROWSER TOOLS</span></div><div class="deck-stat"><strong>04</strong><span>TOOL CATEGORIES</span></div><div class="deck-stat"><strong>01</strong><span>GAMING WORKSPACE</span></div><div class="deck-recent"><span>RECENTLY OPENED</span><div id="recentTools"><a href="#aim">Aim Trainer</a><a href="#crosshairs">Crosshair Creator</a><a href="#keyboard">Keyboard Tester</a></div></div></div>
+</section>
 <div class="home-section-head"><div><span class="section-kicker">START HERE</span><h2>Quick launch</h2><p>Your most-used tools, one click away.</p></div><a href="#dashboard" class="subtle-link">Open dashboard ↗</a></div>
 <div class="quick-grid">
  <a class="quick-card quick-featured" href="#crosshairs"><span class="quick-icon">✳</span><span class="quick-label">CUSTOMIZE</span><strong>Crosshair Creator</strong><small>Design, preview and export your crosshair.</small><span class="quick-arrow">↗</span></a>
@@ -696,7 +745,7 @@ function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 
 /* routing */
 const VIEWS=['home','youtube','keyboard','mouse','controller','reaction','keybinds','gallery','sound','performance','robloxboost','library','aim','crosshairs','macros','downloads','dashboard','preferences','tutorials','faq','safety','changelog','feedback'];let view='home';
-function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';if(view==='dashboard'&&window.drawDash)drawDash();
+function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';rememberRecent(view);if(view==='dashboard'&&window.drawDash)drawDash();
  VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===view));
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  closeMenu();scrollTo({top:0,behavior:'instant'});if(view==='aim')resize();else stop();if(view!=='reaction'&&typeof stopReaction==='function')stopReaction();if(view==='performance')perfStart();else if(typeof perfStop==='function')perfStop();if(view==='controller')controllerStart();else controllerStop()}
@@ -1241,9 +1290,27 @@ const shut=()=>{$('pSearch').hidden=$('pNews').hidden=true};
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',shut));
 for(const p of['pSearch','pNews'])$(p).addEventListener('click',e=>{if(e.target.id===p)shut()});
 function openSearch(){closeMenu();shut();$('pSearch').hidden=false;$('q').value='';find();$('q').focus()}
+/* MACRO BR 2.7: command deck shortcuts + recently opened tools */
+const recentKey='mbr-recent-tools';
+function renderRecent(){
+ const box=$('recentTools');if(!box)return;
+ let items=[];try{items=JSON.parse(localStorage.getItem(recentKey)||'[]')}catch{}
+ const labels={aim:'Aim Trainer',crosshairs:'Crosshair Creator',keyboard:'Keyboard Tester',mouse:'Mouse Tester',controller:'Controller Tester',reaction:'Reaction Test',gallery:'Crosshair Gallery',youtube:'YouTube Studio',performance:'Performance Monitor',robloxboost:'Roblox FPS Optimizer',keybinds:'Keybind Editor'};
+ if(!items.length)items=['aim','crosshairs','keyboard'];
+ box.replaceChildren(...items.slice(0,3).map(id=>{const a=document.createElement('a');a.href='#'+id;a.textContent=labels[id]||id;return a}));
+}
+function rememberRecent(id){
+ if(!id||id==='home')return;
+ let items=[];try{items=JSON.parse(localStorage.getItem(recentKey)||'[]')}catch{}
+ items=[id,...items.filter(x=>x!==id)].slice(0,3);
+ try{localStorage.setItem(recentKey,JSON.stringify(items))}catch{}
+ renderRecent();
+}
+renderRecent();
+
 $('bSearch').onclick=openSearch;
 $('bBell').onclick=()=>{closeMenu();shut();$('pNews').hidden=false;store('mbr-seen',RELEASES[0].v);badge()};
-addEventListener('keydown',e=>{if(e.key==='Escape')shut();else if(e.key==='/'&&view!=='keyboard'&&!binding&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();openSearch()}});
+addEventListener('keydown',e=>{if(e.key==='Escape')shut();else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}else if(e.key==='/'&&view!=='keyboard'&&!binding&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();openSearch()}});
 function find(){const q=$('q').value.trim().toLowerCase();
  const idx=[...[...document.querySelectorAll('#nav a')].map(a=>({t:a.textContent,k:'Page',h:a.getAttribute('href')})),...LIB.map(i=>({t:i.t,k:'Library',h:'#library',more:i.d,lib:i.t})),
   ...[...document.querySelectorAll('#v-tutorials details,#v-faq details')].map(d=>({t:d.querySelector('summary').textContent,k:'Help',h:'#'+d.closest('section').id.slice(2),more:d.textContent,det:d})),
