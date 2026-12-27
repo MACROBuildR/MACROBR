@@ -492,7 +492,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <style>
 .arena{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b0c0e}
 #arena{display:block;width:100%;height:min(460px,65vh);touch-action:none;cursor:none}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}\n.aim-drills{flex-wrap:wrap;margin:12px 0}.aim-drills button{flex:1 1 130px}.aim-drills button.primary{background:linear-gradient(180deg,#e92b45,#9d1028)!important;border-color:#ff5364!important}\n@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.aim-drills button{flex:1 1 42%}}
 .stats div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;font-size:12px;color:var(--mute)}
 .stats b{display:block;font:700 22px var(--head);color:var(--white)}
 .swatch{width:34px;height:34px;padding:0;border-radius:50%}.swatch[aria-pressed=true]{outline:2px solid var(--white);outline-offset:2px}
@@ -500,7 +500,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 </style>
 <h2>Aim Tools</h2><span class="tag practice">Practice tools — not game cheats</span>
 <p>Everything on this page runs in your browser. It cannot read, aim or click inside Roblox.</p>
-<div class="row"><button id="bFlick" class="primary">Start flick drill</button><button id="bTrack">Start tracking drill</button><button id="bDemoF">Watch flick demo</button><button id="bDemoT">Watch tracking demo</button><button id="bStop">Stop</button></div>
+<div class="row aim-drills"><button id="bFlick" class="primary">Flick Shot</button><button id="bTrack">Tracking</button><button id="bPrecision">Precision</button><button id="bSwitch">Target Switch</button><button id="bGridshot">Gridshot</button><button id="bReaction">Reaction Test</button><button id="bDemoF">Flick Demo</button><button id="bDemoT">Tracking Demo</button><button id="bStop">Stop</button></div>
 <div class="stats"><div>Time<b id="sTime">30</b></div><div>Hits<b id="sHit">0</b></div><div id="accBox">Accuracy<b id="sAcc">–</b></div><div>Avg reaction<b id="sRt">–</b></div></div>
 <div class="arena"><canvas id="arena" aria-label="Aim practice arena"></canvas></div>
 <p id="amsg" aria-live="polite">Pick a drill. Each lasts 30 seconds.</p>
@@ -1193,10 +1193,10 @@ const PRE={classic:{shape:'cross',len:10,th:2,gap:4,dot:true},dot:{shape:'dot',l
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{Object.assign(x,PRE[b.dataset.p]);showX()});
 
 /* arena */
-const cv=$('arena'),g=cv.getContext('2d');let W=0,H=0,mode=null,raf,t0,last,st,tg,cur={x:0,y:0},demo;
+const cv=$('arena'),g=cv.getContext('2d');let W=0,H=0,mode=null,raf,t0,last,st,tg,cur={x:0,y:0},demo,readyAt=0;
 function resize(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);if(!mode){cur={x:W/2,y:H/2};draw()}}
 addEventListener('resize',()=>{if(view==='aim')resize()});
-const R=()=>+$('size').value,rand=(a,b)=>a+Math.random()*Math.max(0,b-a);
+const R=()=>Math.max(5,+$('size').value*(mode==='precision'?.48:mode==='switch'?.72:1)),rand=(a,b)=>a+Math.random()*Math.max(0,b-a);
 function spawn(){tg={x:rand(R(),W-R()),y:rand(R(),H-R()),born:performance.now(),vx:(Math.random()<.5?-1:1)*rand(110,190),vy:rand(-140,140)}}
 function draw(){g.clearRect(0,0,W,H);g.strokeStyle='#1c1f24';for(let i=0;i<W;i+=40){g.beginPath();g.moveTo(i,0);g.lineTo(i,H);g.stroke()}for(let i=0;i<H;i+=40){g.beginPath();g.moveTo(0,i);g.lineTo(W,i);g.stroke()}
  if(tg&&mode){const on=Math.hypot(cur.x-tg.x,cur.y-tg.y)<=R();g.beginPath();g.arc(tg.x,tg.y,R(),0,7);g.fillStyle=mode.includes('track')&&on?'#f3f5f7':'#8d949e';g.fill();g.lineWidth=3;g.strokeStyle='#e8ebef';g.stroke();g.lineWidth=1}
@@ -1205,23 +1205,23 @@ function stats(left){$('sTime').textContent=Math.ceil(left);$('sHit').textConten
  $('accBox').firstChild.textContent=track?'On target':'Accuracy';
  $('sAcc').textContent=track?(st.total?Math.round(st.on/st.total*100)+'%':'–'):(st.hit+st.miss?Math.round(st.hit/(st.hit+st.miss)*100)+'%':'–');
  $('sRt').textContent=st.hit?Math.round(st.rt/st.hit)+' ms':'–'}
-function start(m,isDemo){stop();resize();mode=m;demo=isDemo;st={hit:0,miss:0,rt:0,on:0,total:0};t0=last=performance.now();cur={x:W/2,y:H/2};spawn();
- $('amsg').textContent=isDemo?(m==='flick'?'Demo: a fast move to the target, a short settle, then click.':'Demo: the crosshair follows smoothly and stays near the centre of the target.'):(m==='flick'?'Click or tap each target.':'Keep the crosshair on the moving target. On touch screens, drag.');
+function start(m,isDemo){stop();resize();mode=m;demo=isDemo;st={hit:0,miss:0,rt:0,on:0,total:0};t0=last=performance.now();cur={x:W/2,y:H/2};readyAt=m==='reaction'?t0+rand(900,2400):0;if(m!=='reaction')spawn();
+ $('amsg').textContent=isDemo?(m==='flick'?'Demo: a fast move to the target, a short settle, then click.':'Demo: the crosshair follows smoothly and stays near the centre of the target.'):(m==='track'?'Keep the crosshair on the moving target. On touch screens, drag.':m==='reaction'?'Wait for the target to appear, then click as quickly as you can. Clicking early counts as a miss.':m==='precision'?'Small targets: take your time and aim carefully.':m==='switch'?'Hit each new target as it jumps to a different position.':'Hit as many targets as possible before time runs out.');
  cv.scrollIntoView({block:'nearest'});raf=requestAnimationFrame(loop)}
 function loop(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;const left=(demo?12:30)-(now-t0)/1000;
  if(left<=0){const msg=demo?'Demo finished.':mode==='track'?`Finished: ${$('sAcc').textContent} on target.`:`Finished: ${st.hit} hits, ${$('sAcc').textContent} accuracy.`;stats(0);stop();$('amsg').textContent=msg;return}
- if(mode==='track'){tg.x+=tg.vx*dt;tg.y+=tg.vy*dt;const r=R();if(tg.x<r||tg.x>W-r){tg.vx*=-1;tg.x=Math.max(r,Math.min(W-r,tg.x))}if(tg.y<r||tg.y>H-r){tg.vy*=-1;tg.y=Math.max(r,Math.min(H-r,tg.y))}}
+ if(mode==='reaction'&&!tg&&now>=readyAt)spawn();\n if(mode==='track'&&tg){tg.x+=tg.vx*dt;tg.y+=tg.vy*dt;const r=R();if(tg.x<r||tg.x>W-r){tg.vx*=-1;tg.x=Math.max(r,Math.min(W-r,tg.x))}if(tg.y<r||tg.y>H-r){tg.vy*=-1;tg.y=Math.max(r,Math.min(H-r,tg.y))}}
  if(demo){const k=1-Math.exp(-dt*(mode==='flick'?11:9));cur.x+=(tg.x-cur.x)*k;cur.y+=(tg.y-cur.y)*k;if(mode==='flick'&&now-tg.born>550)hit(now)}
- if(mode==='track'){st.total+=dt;if(Math.hypot(cur.x-tg.x,cur.y-tg.y)<=R())st.on+=dt}
+ if(mode==='track'&&tg){st.total+=dt;if(Math.hypot(cur.x-tg.x,cur.y-tg.y)<=R())st.on+=dt}
  stats(left);draw();raf=requestAnimationFrame(loop)}
-function hit(now){st.hit++;st.rt+=now-tg.born;spawn()}
+function hit(now){st.hit++;st.rt+=now-tg.born;if(mode==='reaction')readyAt=now+rand(700,1900);if(mode==='reaction')tg=null;else spawn()}
 function stop(){cancelAnimationFrame(raf);const was=mode;mode=null;demo=false;tg=null;if(document.pointerLockElement)document.exitPointerLock();if(W)draw();return was}
 const locked=()=>document.pointerLockElement===cv;
 function point(e){const r=cv.getBoundingClientRect();cur={x:e.clientX-r.left,y:e.clientY-r.top}}
 cv.addEventListener('pointermove',e=>{if(demo)return;if(locked()){const s=+$('sens').value;cur.x=Math.max(0,Math.min(W,cur.x+e.movementX*s));cur.y=Math.max(0,Math.min(H,cur.y+e.movementY*s))}else point(e);if(!mode)draw()});
 cv.addEventListener('pointerdown',e=>{if(demo)return;if($('lock').checked&&e.pointerType==='mouse'&&!locked()){const fail=()=>toast('Mouse lock unavailable: aiming directly');try{cv.requestPointerLock()?.catch(fail)}catch{fail()}return}
- if(!locked())point(e);if(mode!=='flick')return;if(Math.hypot(cur.x-tg.x,cur.y-tg.y)<=R())hit(performance.now());else st.miss++});
-$('bFlick').onclick=()=>start('flick');$('bTrack').onclick=()=>start('track');$('bDemoF').onclick=()=>start('flick',true);$('bDemoT').onclick=()=>start('track',true);
+ if(!locked())point(e);if(!['flick','precision','switch','gridshot','reaction'].includes(mode))return;if(!tg){st.miss++;return}if(Math.hypot(cur.x-tg.x,cur.y-tg.y)<=R())hit(performance.now());else st.miss++});
+$('bFlick').onclick=()=>start('flick');$('bTrack').onclick=()=>start('track');$('bPrecision').onclick=()=>start('precision');$('bSwitch').onclick=()=>start('switch');$('bGridshot').onclick=()=>start('gridshot');$('bReaction').onclick=()=>start('reaction');$('bDemoF').onclick=()=>start('flick',true);$('bDemoT').onclick=()=>start('track',true);
 $('bStop').onclick=()=>{if(stop())$('amsg').textContent='Stopped.'};
 for(const id of['sens','size'])$(id).addEventListener('input',e=>$(id+'V').textContent=id==='sens'?(+e.target.value).toFixed(2):e.target.value);
 
