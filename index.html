@@ -1210,7 +1210,8 @@ function start(m,isDemo){stop();resize();mode=m;demo=isDemo;st={hit:0,miss:0,rt:
  cv.scrollIntoView({block:'nearest'});raf=requestAnimationFrame(loop)}
 function loop(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;const left=(demo?12:30)-(now-t0)/1000;
  if(left<=0){const msg=demo?'Demo finished.':mode==='track'?`Finished: ${$('sAcc').textContent} on target.`:`Finished: ${st.hit} hits, ${$('sAcc').textContent} accuracy.`;stats(0);stop();$('amsg').textContent=msg;return}
- if(mode==='reaction'&&!tg&&now>=readyAt)spawn();\n if(mode==='track'&&tg){tg.x+=tg.vx*dt;tg.y+=tg.vy*dt;const r=R();if(tg.x<r||tg.x>W-r){tg.vx*=-1;tg.x=Math.max(r,Math.min(W-r,tg.x))}if(tg.y<r||tg.y>H-r){tg.vy*=-1;tg.y=Math.max(r,Math.min(H-r,tg.y))}}
+ if(mode==='reaction'&&!tg&&now>=readyAt)spawn();
+ if(mode==='track'&&tg){tg.x+=tg.vx*dt;tg.y+=tg.vy*dt;const r=R();if(tg.x<r||tg.x>W-r){tg.vx*=-1;tg.x=Math.max(r,Math.min(W-r,tg.x))}if(tg.y<r||tg.y>H-r){tg.vy*=-1;tg.y=Math.max(r,Math.min(H-r,tg.y))}}
  if(demo){const k=1-Math.exp(-dt*(mode==='flick'?11:9));cur.x+=(tg.x-cur.x)*k;cur.y+=(tg.y-cur.y)*k;if(mode==='flick'&&now-tg.born>550)hit(now)}
  if(mode==='track'&&tg){st.total+=dt;if(Math.hypot(cur.x-tg.x,cur.y-tg.y)<=R())st.on+=dt}
  stats(left);draw();raf=requestAnimationFrame(loop)}
