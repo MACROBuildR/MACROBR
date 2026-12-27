@@ -210,6 +210,53 @@ button,.btn{border-color:#465363}
 @media(max-width:760px){.deck-top{align-items:stretch;flex-direction:column}.deck-search{min-width:0;width:100%}.deck-bottom{flex-wrap:wrap;row-gap:16px}.deck-stat{padding:0 13px}.deck-stat:first-child{padding-left:0}.deck-recent{width:100%;margin:0;padding:12px 0 0;border-top:1px solid #ffffff12}}
 @media(max-width:430px){.command-deck{padding:18px 15px}.deck-stat strong{font-size:18px}.deck-stat span{font-size:7px}.deck-search kbd{display:none}}
 </style>
+<style id="macro-nebula-28">
+/* MACRO BR 2.8 — NEBULA interface */
+:root{--line:#303a46;--panel:#111820;--panel2:#19222d;--silver:#d8e0ea;--mute:#95a2b1;--nebula:#aebed0}
+html{scrollbar-color:#596675 #090d12;scrollbar-width:thin}
+body{isolation:isolate;background-color:#070a0e;background-image:radial-gradient(ellipse 55% 35% at 50% -8%,#66798d30,transparent 72%),radial-gradient(ellipse 34% 28% at 100% 40%,#34465a22,transparent 70%),linear-gradient(180deg,#080c11,#080a0e 60%,#0a0e13)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.17;background-image:linear-gradient(#91a4b81a 1px,transparent 1px),linear-gradient(90deg,#91a4b81a 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 78%)}
+header{background:linear-gradient(180deg,#080c11ed,#080c11d9);border-bottom:1px solid #34404d;backdrop-filter:blur(22px)}
+.bar{min-height:66px}
+.logo{gap:10px;text-shadow:0 0 22px #c5d3e022}
+.logo svg{stroke:#dbe5f0;filter:drop-shadow(0 0 8px #c6d6e655)}
+#consoleMode,.icon{border:1px solid #3a4857;background:linear-gradient(180deg,#18212b,#10161e);transition:transform .18s,border-color .18s,background .18s}
+#consoleMode:hover,.icon:hover{transform:translateY(-2px);border-color:#b5c4d4;background:#202c39}
+#nav.nav-organized{background:linear-gradient(180deg,#111923f5,#0a0f15f5);border-right:1px solid #34404d;backdrop-filter:blur(18px)}
+#nav.nav-organized .nav-group[open]{background:linear-gradient(145deg,#121b25,#0d131a);border-color:#283543}
+#nav.nav-organized .nav-group a:hover,#nav.nav-organized .nav-group a[aria-current]{border-left-color:#dce7f2;background:linear-gradient(90deg,#a9bbcf18,transparent);color:#f4f7fa}
+main{max-width:1320px}
+.home-hero{position:relative;overflow:hidden;border:1px solid #58697b;background:radial-gradient(ellipse at 80% 45%,#9aafc41b,transparent 42%),linear-gradient(115deg,#202d3b,#101923 58%,#0a1119);box-shadow:0 28px 85px #0008,inset 0 1px #ffffff18}
+.home-hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 0 48%,#c7d5e20a 48.2%,transparent 48.5%),repeating-linear-gradient(0deg,transparent 0 35px,#ffffff07 36px,transparent 37px);mask-image:linear-gradient(90deg,#000,transparent)}
+.home-hero h1{font-size:clamp(38px,5vw,66px);letter-spacing:.045em;text-shadow:0 6px 28px #0007}
+.home-hero h1 span{color:#c4d1df;text-shadow:0 0 32px #c3d5e633}
+.hero-core{border:1px solid #c2d0df88;background:linear-gradient(145deg,#8c9eaf,#293849 55%,#111923);box-shadow:0 0 90px #b4c8dc35,inset 0 1px #fff9}
+.hero-ring{border-color:#c4d3e333}
+.hero-orbit{background:#d9e5f0;box-shadow:0 0 20px #d9e5f0}
+.hero-kicker{letter-spacing:.2em}
+.live-dot{box-shadow:0 0 12px #a8e9c2}
+.command-deck,.category-card,.quick-card,.home-bottom{border-color:#354454;box-shadow:0 16px 48px #0005,inset 0 1px #ffffff0b}
+.command-deck{background:linear-gradient(120deg,#1a2633,#101821 65%,#141e29)}
+.quick-card,.category-card{background:linear-gradient(145deg,#1a2531,#10161e 76%);transition:transform .2s,border-color .2s,box-shadow .2s}
+.quick-card:hover,.category-card:hover{transform:translateY(-4px);border-color:#a1b2c5;box-shadow:0 22px 48px #0007,0 0 24px #aebed015}
+.card{background:linear-gradient(145deg,#19232e,#10161d 80%);border-color:#344150;box-shadow:0 12px 34px #0003}
+.card:hover{border-color:#718398}
+button,.btn{transition:transform .16s,box-shadow .16s,border-color .16s,background .16s}
+button:active,.btn:active{transform:translateY(1px) scale(.985)}
+.primary{background:linear-gradient(135deg,#edf3fa,#aebdce);color:#101720;border:1px solid #f4f7fa;box-shadow:0 8px 25px #c4d4e51f}
+.primary:hover{background:linear-gradient(135deg,#fff,#c7d4e2);box-shadow:0 10px 30px #c4d4e533}
+input,select,textarea{border-color:#3b4a59!important;background-color:#0c131b!important}
+input:focus,select:focus,textarea:focus{outline:1px solid #aabbd0!important;box-shadow:0 0 0 3px #aabbd01c!important}
+.view.on{animation:nebula-enter .32s ease both}
+@keyframes nebula-enter{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+#macroProgress{position:fixed;top:0;left:0;width:0;height:2px;z-index:120;background:linear-gradient(90deg,#71869d,#edf4fc);box-shadow:0 0 12px #b7cbe2aa;pointer-events:none}
+#macroClock{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #344353;border-radius:7px;background:#111923;color:#cbd6e2;font:700 10px var(--head);letter-spacing:.12em;white-space:nowrap}
+#macroClock i{width:6px;height:6px;border-radius:50%;background:#8ce0b1;box-shadow:0 0 10px #8ce0b1;display:inline-block}
+#macroTop{position:fixed;right:22px;bottom:22px;z-index:80;width:44px;height:44px;border:1px solid #718398;border-radius:10px;background:linear-gradient(145deg,#263646,#111923);color:#edf4fb;font-size:20px;box-shadow:0 10px 30px #0008;opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}
+#macroTop.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+@media(max-width:760px){#macroClock{display:none}.home-hero h1{font-size:clamp(34px,9vw,48px)}#macroTop{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}.quick-card,.category-card,button,.btn{transition:none}}
+</style>
 </head>
 <body>
 <style>
@@ -281,7 +328,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <header><div class="bar">
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 <button id="consoleMode" class="icon" type="button" aria-pressed="false">Console Mode: OFF</button>
-<a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke-width="2"><path d="M16 1 30 9v14L16 31 2 23V9z"/><path d="M9 22V11l7 7 7-7v11"/></svg>MACRO BR</a>
+<a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke-width="2"><path d="M16 1 30 9v14L16 31 2 23V9z"/><path d="M9 22V11l7 7 7-7v11"/></svg>MACRO BR</a><div id="macroClock" aria-label="Website status"><i></i><span>SYSTEM ONLINE</span><span id="macroTime">--:--:--</span></div>
 <button class="icon" id="bSearch" aria-label="Search">Search</button>
 <button class="icon" id="bBell" aria-label="Release notifications">News<span class="badge" id="badge" hidden></span></button>
 </div></header>
@@ -300,12 +347,12 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <section class="view on" id="v-home">
 <div class="home-hero">
  <div class="hero-copy">
-  <div class="hero-kicker"><span class="live-dot"></span> GAMING TOOLKIT <span class="hero-version">VERSION 2.7</span></div>
+  <div class="hero-kicker"><span class="live-dot"></span> GAMING TOOLKIT <span class="hero-version">VERSION 2.8</span></div>
   <h1>PLAY SMARTER.<br><span>BUILD YOUR SETUP.</span></h1>
   <p>Free browser tools for Roblox players, gamers and content creators. Test, customize and organize your setup in one place.</p>
   <div class="hero-actions"><a class="btn primary" href="#aim">Explore tools <span aria-hidden="true">↗</span></a><a class="btn" href="#youtube">Open YouTube Studio</a></div>
  </div>
- <div class="hero-mark" aria-hidden="true"><div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div><div class="hero-core">MB<span> / 27</span></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div></div>
+ <div class="hero-mark" aria-hidden="true"><div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div><div class="hero-core">MB<span> / 28</span></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div></div>
  <div class="hero-foot"><span>01 / PRACTICE</span><span>02 / CUSTOMIZE</span><span>03 / CREATE</span></div>
 </div>
 <section class="command-deck" aria-label="MACRO BR command deck">
@@ -1308,6 +1355,22 @@ function rememberRecent(id){
 }
 renderRecent();
 
+/* MACRO BR 2.8 NEBULA: live status, reading progress and quick return */
+const macroClock=$('macroTime');
+function updateMacroClock(){if(macroClock)macroClock.textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+updateMacroClock();setInterval(updateMacroClock,1000);
+const macroProgress=$('macroProgress'),macroTop=$('macroTop');
+function updateMacroScroll(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ const pct=max>0?Math.min(100,scrollY/max*100):0;
+ if(macroProgress)macroProgress.style.width=pct+'%';
+ if(macroTop)macroTop.classList.toggle('visible',scrollY>420);
+}
+addEventListener('scroll',updateMacroScroll,{passive:true});
+addEventListener('resize',updateMacroScroll,{passive:true});
+if(macroTop)macroTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+updateMacroScroll();
+
 $('bSearch').onclick=openSearch;
 $('bBell').onclick=()=>{closeMenu();shut();$('pNews').hidden=false;store('mbr-seen',RELEASES[0].v);badge()};
 addEventListener('keydown',e=>{if(e.key==='Escape')shut();else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}else if(e.key==='/'&&view!=='keyboard'&&!binding&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();openSearch()}});
@@ -1607,5 +1670,5 @@ if(!location.hash&&set.start!=='home'&&VIEWS.includes(set.start))history.replace
 route();
 
 </script>
-</body>
+<div id="macroProgress" aria-hidden="true"></div><button id="macroTop" type="button" aria-label="Back to top" title="Back to top">↑</button>\n</body>
 </html>
