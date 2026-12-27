@@ -312,6 +312,66 @@ body:after{background:linear-gradient(180deg,#08060910 0%,#08060918 42%,#080609a
 #nav.nav-organized{background:linear-gradient(180deg,rgba(12,8,11,.94),rgba(7,6,8,.96))!important}
 header{background:rgba(8,6,9,.78)!important}
 </style>
+<style id="macrobr-reference-layout">
+:root{--side:260px}
+header{height:64px!important;margin-left:260px!important;width:calc(100% - 260px)!important;position:sticky!important;top:0!important;z-index:30!important}
+header .bar{height:64px;min-height:64px;padding:0 26px!important;display:flex;justify-content:flex-end!important;gap:18px!important}
+header .logo,#consoleMode,#bBell,#menu{display:none!important}
+#macroClock{order:3;margin-left:12px}
+#bSearch{order:1;margin-right:auto!important;width:min(450px,48vw);height:42px;text-align:left!important;border-radius:24px!important;background:#080609d9!important;border:1px solid #46232c!important;color:#a99ba0!important}
+#nav{top:0!important;width:260px!important;padding:118px 12px 20px!important;background:linear-gradient(180deg,#0b080bfa,#080609f7)!important;border-right:1px solid #56202b!important}
+#nav:before{content:"♛  MACRO BR";position:absolute;top:22px;left:25px;right:18px;height:65px;color:#f1e8e9;font:800 26px 'Chakra Petch',sans-serif;letter-spacing:.03em;text-shadow:0 0 18px #d51e3440}
+#nav:after{content:"PLAY  •  IMPROVE  •  DOMINATE";position:absolute;top:76px;left:47px;color:#b7a5aa;font:700 8px Inter,sans-serif;letter-spacing:.18em}
+#nav.nav-organized{gap:3px!important}
+#nav.nav-organized .nav-home{background:linear-gradient(90deg,#9e172b55,#210910)!important;border:1px solid #b92b40!important;box-shadow:0 0 18px #d21c3328;color:white!important}
+#nav.nav-organized .nav-group{border:0!important;background:transparent!important;margin-bottom:2px!important}
+#nav.nav-organized .nav-group[open]{background:transparent!important}
+#nav.nav-organized .nav-group summary{padding:8px 8px!important;color:#c6b7bb!important;font-size:10px!important}
+#nav.nav-organized .nav-group a{padding:6px 10px 6px 16px!important;font-size:12px!important;color:#d0c8ca!important}
+main{max-width:none!important;width:auto!important;margin-left:260px!important;margin-right:0!important;padding:0 30px 42px!important}
+#v-home{max-width:none!important;margin:0!important}
+.ref-hero{height:365px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:0 -30px 16px;padding:22px 20px 34px;background:linear-gradient(180deg,#08060912,#08060944 70%,#08060999);overflow:hidden}
+.ref-brand{display:flex;align-items:center;gap:18px;position:relative;z-index:1}
+.ref-brand>div{display:flex;flex-direction:column;align-items:flex-start}
+.ref-crown{font-size:55px;color:#eee5e6;text-shadow:0 0 18px #fff5}
+.ref-brand b{font:italic 900 clamp(48px,6vw,86px)/.95 'Chakra Petch',sans-serif;letter-spacing:-.04em;color:#e8e6e7;text-shadow:0 5px 15px #000}
+.ref-brand b i{color:#ed243d}
+.ref-brand small{font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.32em;color:#f0e5e8;margin-top:14px}
+.ref-tagline{position:relative;z-index:1;margin:22px 0 28px;color:#f5dfe3;font:700 12px Inter,sans-serif;letter-spacing:.2em}
+.ref-actions{display:flex;gap:16px;position:relative;z-index:1}
+.ref-actions .btn{min-width:180px;padding:13px 18px;border-radius:10px!important;background:#0a0709dc!important;border:1px solid #76303b!important;color:#fff!important}
+.ref-actions .primary{background:linear-gradient(90deg,#9e1028,#e21e36)!important;border-color:#ff5364!important;box-shadow:0 0 20px #e31a3b55!important}
+.ref-quick,.ref-panel{border:1px solid #56232e;border-radius:14px;background:linear-gradient(140deg,#100b0edb,#090709e8);box-shadow:0 12px 36px #0009;backdrop-filter:blur(12px)}
+.ref-quick{padding:14px 20px 18px;margin-bottom:18px}
+.ref-section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px}
+.ref-section-title>div{display:flex;flex-direction:column}
+.ref-section-title b{font:700 16px Inter,sans-serif;color:#f3ecee}
+.ref-section-title small{font:12px Inter,sans-serif;color:#9d8e93;margin-top:2px}
+.ref-section-title>a{font:600 11px Inter,sans-serif;color:#e2d7da;text-decoration:none}
+.ref-quick-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.ref-quick-grid>a{height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;border:1px solid #503039;border-radius:12px;background:linear-gradient(145deg,#171115,#0b090b);color:#eee9eb;transition:.18s}
+.ref-quick-grid>a:hover{border-color:#d33a50;transform:translateY(-3px);box-shadow:0 0 20px #c91a3328}
+.ref-quick-grid>a>span{font-size:27px;color:#d7d2d4;line-height:1}
+.ref-quick-grid>a .yt-icon{display:grid;place-items:center;width:35px;height:24px;border-radius:7px;background:#e21d31;color:white;font-size:15px}
+.ref-quick-grid>a>b{font:600 13px/1.25 Inter,sans-serif}
+.ref-lower{display:grid;grid-template-columns:1fr 1.35fr;gap:18px}
+.ref-panel{padding:15px 18px;min-width:0}
+.ref-activity>a{display:flex;align-items:center;gap:12px;padding:9px 4px;color:#eee9eb;text-decoration:none;border-top:1px solid #ffffff10;font:500 12px Inter,sans-serif}
+.ref-activity>a>span{width:28px;font-size:22px;text-align:center;color:#d9d2d5}
+.ref-activity>a .yt-icon{font-size:13px;color:#fff;background:#e21d31;border-radius:6px;padding:3px}
+.ref-activity>a small{margin-left:auto;color:#95878c;font-size:10px}
+.ref-update{display:flex;align-items:center;gap:14px;padding:8px;border:1px solid #51232d;border-radius:11px;background:linear-gradient(120deg,#1c1015,#0c090b);color:#eee;text-decoration:none}
+.ref-update-art{flex:0 0 150px;height:104px;display:grid;place-items:center;border-radius:8px;background:radial-gradient(circle at 25% 20%,#a51c32,#260b13 68%,#080609);font:italic 800 28px 'Chakra Petch',sans-serif}
+.ref-update-art i{color:#f02b43}
+.ref-update>div:nth-child(2){min-width:0}
+.ref-update>div:nth-child(2)>b{font:700 13px Inter,sans-serif}
+.ref-update p{margin:6px 0;color:#b2a3a8;font-size:11px;line-height:1.5}
+.ref-update small{color:#a99aa0;font-size:10px}
+.ref-read{margin-left:auto;white-space:nowrap;padding:8px 12px;border:1px solid #9c2638;border-radius:8px;color:#fff;font-size:10px}
+@media(max-width:1050px){.ref-quick-grid{grid-template-columns:repeat(3,1fr)}.ref-lower{grid-template-columns:1fr}.ref-hero{height:320px}}
+@media(max-width:999px){header{margin-left:0!important;width:100%!important}#nav{top:0!important;padding-top:100px!important}main{margin-left:0!important;padding:0 16px 35px!important}.ref-hero{margin:0 -16px 14px;height:300px}.ref-brand b{font-size:clamp(38px,9vw,65px)}.ref-brand small{font-size:8px;letter-spacing:.18em}}
+@media(max-width:600px){.ref-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ref-quick-grid>a{height:100px}.ref-quick{padding:12px}.ref-update{flex-wrap:wrap}.ref-update-art{flex-basis:100%;height:80px}.ref-read{margin-left:0}.ref-actions{gap:8px}.ref-actions .btn{min-width:0;flex:1;font-size:11px}.ref-tagline{font-size:9px;letter-spacing:.1em}}
+</style>
 </head>
 <body>
 <style>
@@ -400,35 +460,32 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <main>
 
 <section class="view on" id="v-home">
-<div class="home-hero">
- <div class="hero-copy">
-  <div class="hero-kicker"><span class="live-dot"></span> GAMING TOOLKIT <span class="hero-version">VERSION 2.8</span></div>
-  <h1>PLAY SMARTER.<br><span>BUILD YOUR SETUP.</span></h1>
-  <p>Free browser tools for Roblox players, gamers and content creators. Test, customize and organize your setup in one place.</p>
-  <div class="hero-actions"><a class="btn primary" href="#aim">Explore tools <span aria-hidden="true">↗</span></a><a class="btn" href="#youtube">Open YouTube Studio</a></div>
+<div class="ref-hero">
+ <div class="ref-brand"><span class="ref-crown">♛</span><div><b>MACRO <i>BR</i></b><small>THE ULTIMATE GAMING TOOLBOX</small></div></div>
+ <p class="ref-tagline">• MORE FPS&nbsp; • BETTER AIM&nbsp; • MAX PERFORMANCE •</p>
+ <div class="ref-actions"><a class="btn primary" href="#aim">Explore Tools&nbsp; →</a><a class="btn" href="#tutorials">Watch Tutorial&nbsp; ▶</a></div>
+</div>
+<section class="ref-quick">
+ <div class="ref-section-title"><div><b>ϟ&nbsp; Quick Launch</b><small>Get started with our most popular tools</small></div><a href="#dashboard">View All&nbsp; →</a></div>
+ <div class="ref-quick-grid">
+  <a href="#crosshairs"><span>⊕</span><b>Crosshair<br>Creator</b></a>
+  <a href="#aim"><span>🎮</span><b>Aim<br>Trainer</b></a>
+  <a href="#performance"><span>◴</span><b>Performance<br>Monitor</b></a>
+  <a href="#youtube"><span class="yt-icon">▶</span><b>YouTube<br>Studio</b></a>
+  <a href="#macros"><span>⬇</span><b>Macro<br>Configurator</b></a>
+  <a href="#preferences"><span>⚙</span><b>Settings</b></a>
  </div>
- <div class="hero-mark" aria-hidden="true"><div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div><div class="hero-core">MB<span> / 28</span></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div></div>
- <div class="hero-foot"><span>01 / PRACTICE</span><span>02 / CUSTOMIZE</span><span>03 / CREATE</span></div>
-</div>
-<section class="command-deck" aria-label="MACRO BR command deck">
- <div class="deck-top"><div><span class="section-kicker">COMMAND DECK / READY</span><h2>What are we building today?</h2><p>Jump straight into a tool or search the entire workspace.</p></div><button class="deck-search" type="button" onclick="openSearch()"><span>⌕</span><span>Search tools, pages and guides</span><kbd>CTRL K</kbd></button></div>
- <div class="deck-bottom"><div class="deck-stat"><strong>23+</strong><span>BROWSER TOOLS</span></div><div class="deck-stat"><strong>04</strong><span>TOOL CATEGORIES</span></div><div class="deck-stat"><strong>01</strong><span>GAMING WORKSPACE</span></div><div class="deck-recent"><span>RECENTLY OPENED</span><div id="recentTools"><a href="#aim">Aim Trainer</a><a href="#crosshairs">Crosshair Creator</a><a href="#keyboard">Keyboard Tester</a></div></div></div>
 </section>
-<div class="home-section-head"><div><span class="section-kicker">START HERE</span><h2>Quick launch</h2><p>Your most-used tools, one click away.</p></div><a href="#dashboard" class="subtle-link">Open dashboard ↗</a></div>
-<div class="quick-grid">
- <a class="quick-card quick-featured" href="#crosshairs"><span class="quick-icon">✳</span><span class="quick-label">CUSTOMIZE</span><strong>Crosshair Creator</strong><small>Design, preview and export your crosshair.</small><span class="quick-arrow">↗</span></a>
- <a class="quick-card" href="#keyboard"><span class="quick-icon">⌨</span><span class="quick-label">TEST</span><strong>Keyboard Tester</strong><small>Check keys and simultaneous inputs.</small><span class="quick-arrow">↗</span></a>
- <a class="quick-card" href="#mouse"><span class="quick-icon">⌁</span><span class="quick-label">TEST</span><strong>Mouse Tester</strong><small>Check clicks, buttons and movement.</small><span class="quick-arrow">↗</span></a>
- <a class="quick-card" href="#aim"><span class="quick-icon">◎</span><span class="quick-label">PRACTICE</span><strong>Aim Trainer</strong><small>Practice flicks and tracking in browser.</small><span class="quick-arrow">↗</span></a>
+<div class="ref-lower">
+ <section class="ref-panel">
+  <div class="ref-section-title"><div><b>◷&nbsp; Your Activity</b><small>Recently opened tools</small></div></div>
+  <div class="ref-activity" id="refActivity"><a href="#crosshairs"><span>⊕</span>Crosshair Creator<small>Recently</small></a><a href="#youtube"><span class="yt-icon">▶</span>YouTube Studio<small>Recently</small></a><a href="#performance"><span>◴</span>Performance Monitor<small>Recently</small></a></div>
+ </section>
+ <section class="ref-panel">
+  <div class="ref-section-title"><div><b>⚑&nbsp; Latest Updates</b><small>What's new in MACRO BR</small></div><a href="#changelog">View All&nbsp; →</a></div>
+  <a class="ref-update" href="#changelog"><div class="ref-update-art"><strong>v2.8 <i>BR</i></strong></div><div><b>MACRO BR v2.8 – NEBULA EDITION</b><p>A massive update with a new design, better performance and more features!</p><small>▦ &nbsp;Dec 29, 2026</small></div><span class="ref-read">Read More&nbsp; →</span></a>
+ </section>
 </div>
-<div class="home-section-head"><div><span class="section-kicker">THE TOOLBOX</span><h2>Explore by category</h2><p>Everything has its place. Pick a category to get started.</p></div></div>
-<div class="category-grid">
- <article class="category-card"><div class="category-top"><span class="category-symbol">◉</span><span class="category-count">10 TOOLS</span></div><h3>Roblox &amp; Gaming</h3><p>Practice, test your devices and save your game setups.</p><div class="category-links"><a href="#aim">Aim Tools <span>↗</span></a><a href="#crosshairs">Crosshair Creator <span>↗</span></a><a href="#gallery">Crosshair Gallery <span>↗</span></a><a href="#keybinds">Keybind Editor <span>↗</span></a><a href="#keyboard">Keyboard Tester <span>↗</span></a><a href="#mouse">Mouse Tester <span>↗</span></a><a href="#controller">Controller Tester <span>↗</span></a><a href="#reaction">Reaction Test <span>↗</span></a><a href="#performance">Performance Monitor <span>↗</span></a><a href="#robloxboost">Roblox FPS Optimizer <span>↗</span></a></div></article>
- <article class="category-card"><div class="category-top"><span class="category-symbol">⌘</span><span class="category-count">3 TOOLS</span></div><h3>Macros &amp; Downloads</h3><p>Manage your available configurations and downloads.</p><div class="category-links"><a href="#macros">Macro Configurator <span>↗</span></a><a href="#library">Macro Library <span>↗</span></a><a href="#downloads">Downloads <span>↗</span></a></div></article>
- <article class="category-card"><div class="category-top"><span class="category-symbol">▣</span><span class="category-count">1 WORKSPACE</span></div><h3>YouTube Creator</h3><p>Make assets and organize your gaming content workflow.</p><div class="category-links"><a href="#youtube">Open YouTube Studio <span>↗</span></a></div></article>
- <article class="category-card"><div class="category-top"><span class="category-symbol">⚙</span><span class="category-count">YOUR SPACE</span></div><h3>Workspace &amp; Help</h3><p>Your saved preferences, guides and site information.</p><div class="category-links"><a href="#dashboard">Dashboard <span>↗</span></a><a href="#preferences">Settings <span>↗</span></a><a href="#tutorials">Tutorials <span>↗</span></a><a href="#faq">FAQ <span>↗</span></a><a href="#safety">Safety <span>↗</span></a><a href="#changelog">Changelog <span>↗</span></a><a href="#feedback">Feedback <span>↗</span></a></div></article>
-</div>
-<div class="home-bottom"><div><span class="section-kicker">MADE FOR YOUR SETUP</span><h2>One toolkit. Less clutter.</h2><p>Use the menu to jump between tools. Your local settings stay in this browser.</p></div><a class="btn" href="#preferences">Personalize MACRO BR ↗</a></div>
 </section>
 
 <section class="view" id="v-aim">
