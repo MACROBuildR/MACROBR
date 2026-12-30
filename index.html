@@ -413,6 +413,102 @@ main,footer{margin-left:0!important}
 @media(max-width:999px){#nav.nav-organized{top:58px!important;max-height:calc(100dvh - 58px)}#navBackdrop.nav-backdrop{top:58px}}
 @media(max-width:480px){#menu.menu-trigger{min-width:40px;width:42px;padding:8px;gap:0}#menu.menu-trigger b{display:none}header .bar{gap:7px}}
 </style>
+
+<style id="macro-nebula-theme">
+/* MACRO BR — NEBULA THEME */
+:root{
+ --bg:#070611;--panel:#100d20;--panel2:#19132d;--line:#392957;
+ --silver:#e2dcf5;--white:#fbf8ff;--mute:#a69bbd;
+ --accent:#b98cff;--side:232px;
+}
+html{background:#070611}
+body{
+ isolation:isolate;color:#e2dcf5;
+ background:
+  radial-gradient(ellipse 72% 42% at 50% -8%,#59318b88,transparent 72%),
+  radial-gradient(ellipse 48% 42% at 4% 38%,#25216a66,transparent 72%),
+  radial-gradient(ellipse 50% 38% at 96% 62%,#6b246455,transparent 72%),
+  radial-gradient(ellipse 55% 38% at 48% 108%,#193e7055,transparent 72%),
+  linear-gradient(180deg,#090615 0%,#080714 52%,#070611 100%);
+ background-attachment:fixed;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.52;
+ background-image:
+  radial-gradient(1px 1px at 8% 16%,#fff 99%,transparent),
+  radial-gradient(1px 1px at 22% 72%,#d9c7ff 99%,transparent),
+  radial-gradient(2px 2px at 38% 28%,#fff 99%,transparent),
+  radial-gradient(1px 1px at 57% 83%,#c7b5ff 99%,transparent),
+  radial-gradient(1px 1px at 73% 19%,#fff 99%,transparent),
+  radial-gradient(2px 2px at 88% 56%,#e5d5ff 99%,transparent),
+  radial-gradient(1px 1px at 94% 9%,#fff 99%,transparent);
+ background-size:310px 260px,370px 330px,430px 390px,350px 310px,390px 360px,470px 420px,290px 280px;
+}
+header{background:rgba(8,6,20,.82);border-bottom-color:#392957;backdrop-filter:blur(18px)}
+#nav.nav-organized{background:linear-gradient(180deg,#17102b,#0b0918)!important;border-right-color:#493268!important}
+#nav.nav-organized .nav-group[open]{background:#120d22;border-color:#382653}
+#nav.nav-organized .nav-group a:hover,#nav.nav-organized .nav-group a[aria-current]{border-left-color:#c39bff;background:#24183b;color:#fff}
+#nav.nav-organized .nav-home{background:linear-gradient(120deg,#25183c,#120d22);border-color:#4c356c}
+.logo svg{filter:drop-shadow(0 0 9px #bd8cff88)}
+.home-hero{
+ border-color:#65458b;
+ background:
+  radial-gradient(ellipse at 76% 45%,#8a4dbb55,transparent 48%),
+  radial-gradient(ellipse at 16% 100%,#263f8b66,transparent 58%),
+  linear-gradient(115deg,#211532 0%,#130f26 58%,#0c0b1b 100%);
+ box-shadow:0 28px 90px #0009,inset 0 1px #ffffff18,0 0 40px #6d3b9b18;
+}
+.home-hero:before{background:linear-gradient(90deg,transparent 35%,#d9c7ff0a),repeating-linear-gradient(135deg,transparent 0 22px,#ffffff06 23px 24px)}
+.home-hero:after{background:radial-gradient(ellipse at 80% 45%,#b783ff18,transparent 48%)}
+.hero-kicker,.section-kicker{color:#c4addf}
+.live-dot{background:#c99aff;box-shadow:0 0 13px #c99aff}
+.hero-version{border-color:#67478d;color:#decaff}
+.home-hero h1 span{color:#c08cff}
+.home-hero p{color:#c0b5d2}
+.hero-core{border-color:#a77bdc77;background:linear-gradient(145deg,#67468c,#231b3b 58%,#100e20);box-shadow:0 0 65px #b47aff35,inset 0 1px #ffffff55}
+.hero-ring{border-color:#c7a5f04a}
+.hero-orbit{background:#e6d6ff;box-shadow:0 0 18px #c99aff}
+.command-deck{border-color:#563b76;background:linear-gradient(115deg,#211632,#120f22 65%,#17102a);box-shadow:0 18px 48px #0007,inset 0 1px #ffffff10}
+.card,.yt-card,.category-card,.quick-card,.show-card{
+ border-color:#3b2c55;
+ background:linear-gradient(145deg,#1d1630 0%,#100d1e 78%);
+ box-shadow:0 10px 28px #0004,inset 0 1px #ffffff08;
+}
+.card:hover,.quick-card:hover{border-color:#a77bdc;box-shadow:0 14px 36px #0006,0 0 22px #9c62d51c}
+.quick-featured{background:linear-gradient(145deg,#39224e,#171126);border-color:#76509c}
+.quick-icon,.category-symbol{border-color:#68488b;color:#e6d4ff;background:#c18cff0b}
+.quick-label,.category-count{color:#bda4dc}
+.quick-card strong{color:#fbf8ff}
+.quick-card small,.category-card>p{color:#b0a3c5}
+.category-links a{color:#d0c2e5;border-bottom-color:#ffffff12}
+button,.btn,#menu.menu-trigger{
+ border-color:#60427f;
+ background:linear-gradient(145deg,#2c1d43,#171126);
+ color:#f6efff;
+}
+button:hover,.btn:hover,#menu.menu-trigger:hover{border-color:#c39bff;box-shadow:0 0 18px #a96bdf35}
+.primary{background:linear-gradient(135deg,#d5b5ff,#9462d1)!important;color:#120b20!important;border-color:#e0caff!important;box-shadow:0 5px 20px #a36be933}
+input[type=text],input[type=search],input[type=number],textarea,select,pre,code{
+ background:#0c0918;color:#f5efff;border-color:#403052;
+}
+input[type=range],input[type=checkbox]{accent-color:#b98cff}
+:focus-visible{outline-color:#d1aaff!important}
+.stage,.gallery-preview{background:radial-gradient(circle,#35234e,#0b0917 75%);border-color:#493263}
+.kscroll{background:linear-gradient(180deg,#251a38,#0c0917);border-color:#493263}
+.vk{background:linear-gradient(180deg,#38294d,#1a1328);border-color:#57416f;color:#e2dcf5}
+.vk.down{background:linear-gradient(180deg,#f2e8ff,#b98cff);color:#160d25;border-color:#f2e8ff;box-shadow:0 0 18px #c69aff99}
+#arena,.arena{background:#0b0818;border-color:#493263}
+.news-card{border-color:#56304f;background:linear-gradient(145deg,#28152c,#100d1e)}
+.news-card strong{color:#fbf5ff}.news-card i{color:#d59bff}
+footer{border-top-color:#392957;color:#a69bbd}
+#toast{background:#e8d7ff;color:#160d25}
+#navBackdrop.nav-backdrop{background:#080511b8}
+@media(prefers-reduced-motion:no-preference){
+ .home-hero{animation:nebulaGlow 12s ease-in-out infinite alternate}
+ @keyframes nebulaGlow{from{box-shadow:0 28px 90px #0009,inset 0 1px #ffffff18,0 0 28px #6d3b9b14}to{box-shadow:0 28px 90px #0009,inset 0 1px #ffffff18,0 0 52px #9a5bd52b}}
+}
+</style>
+
 </head>
 <body>
 <style>
