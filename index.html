@@ -393,6 +393,26 @@ main{max-width:none!important;width:auto!important;margin-left:260px!important;m
 @media(max-width:560px){.profile-card{flex-direction:column}.show-grid,.news-list{grid-template-columns:1fr}.setup-checks{grid-template-columns:1fr}.fn-tile{min-height:135px;padding:13px}}
 </style>
 
+
+<style id="all-options-menu">
+/* Always-available full site menu drawer */
+header .bar{position:relative}
+#menu.menu-trigger{display:inline-flex!important;align-items:center;justify-content:center;gap:9px;min-width:94px;min-height:40px;padding:9px 13px;border:1px solid #444b55;border-radius:9px;background:linear-gradient(145deg,#222831,#11151a);color:#f3f5f7;font:700 11px var(--head);letter-spacing:.13em;cursor:pointer;order:-1}
+#menu .menu-lines{width:17px;display:flex;flex-direction:column;gap:4px}
+#menu .menu-lines i{height:2px;width:17px;background:#e0e5ec;border-radius:2px;transition:transform .2s,opacity .2s}
+#menu[aria-expanded=true] .menu-lines i:first-child{transform:translateY(6px) rotate(45deg)}
+#menu[aria-expanded=true] .menu-lines i:nth-child(2){opacity:0}
+#menu[aria-expanded=true] .menu-lines i:last-child{transform:translateY(-6px) rotate(-45deg)}
+#nav.nav-organized{display:none!important;position:fixed!important;top:64px!important;left:0!important;bottom:0!important;width:min(330px,88vw)!important;max-height:calc(100dvh - 64px);overflow-y:auto!important;z-index:81!important;padding:16px 13px 28px!important;background:linear-gradient(180deg,#151a20,#0b0e12)!important;border-right:1px solid #3a424d!important;box-shadow:24px 0 70px #000b!important}
+#nav.nav-organized.open{display:flex!important;animation:macroMenuIn .22s ease-out}
+#nav.nav-organized .nav-group{width:100%}
+#navBackdrop.nav-backdrop{position:fixed;inset:64px 0 0;z-index:80;border:0;border-radius:0;background:#0009;backdrop-filter:blur(2px);padding:0}
+#navBackdrop[hidden]{display:none!important}
+main,footer{margin-left:0!important}
+@keyframes macroMenuIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:999px){#nav.nav-organized{top:58px!important;max-height:calc(100dvh - 58px)}#navBackdrop.nav-backdrop{top:58px}}
+@media(max-width:480px){#menu.menu-trigger{min-width:40px;width:42px;padding:8px;gap:0}#menu.menu-trigger b{display:none}header .bar{gap:7px}}
+</style>
 </head>
 <body>
 <style>
@@ -462,7 +482,7 @@ input[type=text],input[type=search],textarea{width:100%;background:#0c0d0f;color
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--white);background:var(--panel2)}
 </style>
 <header><div class="bar">
-<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<button id="menu" class="menu-trigger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open all website options"><span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span><b>MENU</b></button>
 <button id="consoleMode" class="icon" type="button" aria-pressed="false">Console Mode: OFF</button>
 <a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke-width="2"><path d="M16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2Z"/><path d="M20 4a12 12 0 0 0 0 24A14 14 0 0 1 20 4Z"/></svg>macrobr</a><div id="macroClock" aria-label="Website status"><i></i><span>SYSTEM ONLINE</span><span id="macroTime">--:--:--</span></div>
 <button class="icon" id="bSearch" aria-label="Search">Search</button>
@@ -478,6 +498,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <details class="nav-group"><summary>Your Workspace <span>▾</span></summary><a href="#dashboard">Dashboard</a><a href="#preferences">Settings</a></details>
 <details class="nav-group"><summary>Help &amp; Updates <span>▾</span></summary><a href="#tutorials">Tutorials</a><a href="#faq">FAQ</a><a href="#safety">Safety</a><a href="#changelog">Changelog</a><a href="#feedback">Feedback</a></details>
 </nav>
+<button id="navBackdrop" class="nav-backdrop" type="button" aria-label="Close menu" hidden></button>
 <div class="panel" id="pSearch" hidden role="dialog" aria-label="Search"><div class="card"><div class="row" style="flex-wrap:nowrap"><input type="search" id="q" placeholder="Search MACRO BR"><button data-close>Close</button></div><div id="qr"></div></div></div>
 <div class="panel" id="pNews" hidden role="dialog" aria-label="Release notifications"><div class="card"><div class="row"><h3 style="margin:0 auto 0 0">New releases</h3><button data-close>Close</button></div><div id="news"></div><p>Release notes appear here when you open the site. It cannot send alerts while closed.</p><a class="btn" href="#changelog" data-close>Full changelog</a></div></div>
 <main>
@@ -973,8 +994,10 @@ function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';
  VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===view));
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  closeMenu();scrollTo({top:0,behavior:'instant'});if(view==='aim')resize();else stop();if(view!=='reaction'&&typeof stopReaction==='function')stopReaction();if(view==='performance')perfStart();else if(typeof perfStop==='function')perfStop();if(view==='controller')controllerStart();else controllerStop()}
-function closeMenu(){$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
-$('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
+function closeMenu(){$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false');if($('navBackdrop'))$('navBackdrop').hidden=true;document.body.classList.remove('menu-open')}
+$('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o);if($('navBackdrop'))$('navBackdrop').hidden=!o;document.body.classList.toggle('menu-open',o)};
+$('navBackdrop').onclick=closeMenu;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 $('nav').onclick=closeMenu;
 
 /* files */
