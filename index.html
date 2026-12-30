@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MACRO BR — Roblox Aim Tools and Macros</title>
-<meta name="claude:search" content="MACRO BR is a gaming tools website for Roblox players, with a browser aim trainer, crosshair and sensitivity settings, and a configurable Double E AutoHotkey macro with free downloads. Dark black, charcoal and silver esports look.">
+<title>MACRO BR — Competitive Gaming Tools</title>
+<meta name="claude:search" content="MACRO BR is an independent competitive gaming toolkit for Fortnite and Roblox, with browser-based training, settings profiles, crosshair design, performance guides and creator tools.">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#08090a;--panel:#131518;--panel2:#1b1e22;--line:#2a2e34;--silver:#c9ced6;--white:#f3f5f7;--mute:#8d949e;--ok:#6ee7a0;--warn:#f2c14e;--bad:#ff6b6b;--head:'Chakra Petch',system-ui,sans-serif}
@@ -372,6 +372,27 @@ main{max-width:none!important;width:auto!important;margin-left:260px!important;m
 @media(max-width:999px){header{margin-left:0!important;width:100%!important}#nav{top:0!important;padding-top:100px!important}main{margin-left:0!important;padding:0 16px 35px!important}.ref-hero{margin:0 -16px 14px;height:300px}.ref-brand b{font-size:clamp(38px,9vw,65px)}.ref-brand small{font-size:8px;letter-spacing:.18em}}
 @media(max-width:600px){.ref-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ref-quick-grid>a{height:100px}.ref-quick{padding:12px}.ref-update{flex-wrap:wrap}.ref-update-art{flex-basis:100%;height:80px}.ref-read{margin-left:0}.ref-actions{gap:8px}.ref-actions .btn{min-width:0;flex:1;font-size:11px}.ref-tagline{font-size:9px;letter-spacing:.1em}}
 </style>
+
+<style id="fortnite-expansion">
+:root{--fn-red:#d52d43;--fn-red2:#7e1729}
+.fn-hero{position:relative;overflow:hidden;padding:clamp(25px,5vw,52px);margin:0 0 18px;border:1px solid #643040;border-radius:17px;background:radial-gradient(ellipse at 78% 25%,#8c263c66,transparent 38%),linear-gradient(120deg,#1c1118,#101319 58%,#090d12);box-shadow:0 20px 55px #0006}
+.fn-hero:after{content:"";position:absolute;right:-65px;top:-130px;width:330px;height:330px;border:1px solid #e65a7044;border-radius:50%;box-shadow:0 0 0 24px #e65a7008,0 0 0 50px #e65a7006}
+.fn-kicker,.fn-tile>b,.news-card>b{font:700 9px var(--head);letter-spacing:.18em;color:#df8b9a}
+.fn-hero h2{font-size:clamp(38px,7vw,68px);margin:20px 0 10px;position:relative;z-index:1}.fn-hero h2 em{font-style:normal;color:#df5268}
+.fn-hero p{max-width:540px;color:#c0aeb5;position:relative;z-index:1}.fn-actions{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.fn-hero small{color:#8f7e85;font-size:10px}
+.fn-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.fn-tile{min-height:150px;padding:17px;border:1px solid #3b3037;border-radius:12px;background:linear-gradient(145deg,#211820,#11151b);text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:.2s}.fn-tile:hover{border-color:#bd5268;transform:translateY(-3px)}.fn-tile strong{font:700 17px var(--head);color:#f3f3f5}.fn-tile span{font-size:11px;color:#9c9ba3;line-height:1.55}
+.fn-note{margin-top:16px;padding:15px 18px;border-left:3px solid #ba3d55;background:#18151a;border-radius:0 9px 9px 0}.fn-note p{margin:4px 0 0;color:#a9a1a7;font-size:12px}
+#v-sensitivity .card label,#v-profile .card label{display:block;margin:10px 0;color:#b7bec8;font-size:12px}#v-sensitivity input,#v-profile input,#v-profile textarea{margin-top:5px}
+#sensResult{margin-top:14px;white-space:pre-line;line-height:1.8}
+.profile-card{display:flex;gap:22px;align-items:flex-start}.profile-mark{width:100px;height:100px;flex:0 0 100px;display:grid;place-items:center;border:1px solid #884052;border-radius:18px;background:linear-gradient(145deg,#4b1b2b,#11151c);font:700 28px var(--head);color:#fff}.profile-fields{flex:1;min-width:0}
+.lb-list{display:grid;gap:8px}.lb-row{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#0e1217}.lb-row span{color:#a8b1bd;font-size:12px}.lb-row b{color:#f1f3f6;font:700 13px var(--head)}
+.show-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:15px}.show-card{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.show-card h3,.show-card p{margin-left:15px;margin-right:15px}.show-card p{font-size:12px;color:var(--mute);margin-bottom:17px}.show-art{height:150px;display:flex;align-items:center;justify-content:center;flex-direction:column;font:700 48px var(--head);color:#fff;text-shadow:0 4px 20px #000}.show-art span{font:700 9px var(--head);letter-spacing:.2em}.show-red{background:radial-gradient(circle at 70% 30%,#9c354d,#26131e 60%,#0e1117)}.show-steel{background:linear-gradient(135deg,#35414f,#101820)}.show-night{background:radial-gradient(circle at 50% 10%,#4b4c5b,#151820 65%)}
+.setup-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.setup-checks label{font-size:12px;color:#c1c7cf}
+.news-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.news-card{display:flex;flex-direction:column;gap:9px;padding:19px;border:1px solid #3b3037;border-radius:12px;background:linear-gradient(145deg,#211820,#11151b);text-decoration:none}.news-card strong{font:700 20px var(--head);color:#f2f3f6}.news-card span{font-size:12px;color:#a9a4ab;flex:1}.news-card i{font-style:normal;color:#e06b80;font-size:11px}
+@media(max-width:850px){.fn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.show-grid,.news-list{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.profile-card{flex-direction:column}.show-grid,.news-list{grid-template-columns:1fr}.setup-checks{grid-template-columns:1fr}.fn-tile{min-height:135px;padding:13px}}
+</style>
+
 </head>
 <body>
 <style>
@@ -451,6 +472,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <a class="nav-home" href="#home"><span>⌂</span> Home</a>
 <details class="nav-group" open><summary>Roblox &amp; Gaming <span>▾</span></summary><a href="#aim">Aim Trainer</a><a href="#crosshairs">Crosshair Creator</a><a href="#gallery">Crosshair Gallery</a><a href="#keyboard">Keyboard Tester</a><a href="#mouse">Mouse Tester</a><a href="#controller">Controller Tester</a><a href="#reaction">Reaction Time</a><a href="#keybinds">Keybind Editor</a><a href="#robloxboost">Roblox FPS Optimizer</a><a href="#performance">Performance Monitor</a><a href="#sound">Keyboard Sounds</a></details>
 <details class="nav-group"><summary>Macros &amp; Downloads <span>▾</span></summary><a href="#macros">Macro Configurator</a><a href="#library">Macro Library</a><a href="#downloads">Downloads</a></details>
+<details class="nav-group" open><summary>Fortnite Competitive <span>▾</span></summary><a href="#fortnite">Fortnite Hub</a><a href="#sensitivity">Sensitivity Studio</a><a href="#leaderboard">Personal Leaderboard</a><a href="#news">Gaming News</a></details>
+<details class="nav-group"><summary>Community &amp; Profile <span>▾</span></summary><a href="#profile">Player Profile</a><a href="#showcase">Setup Showcase</a></details>
 <details class="nav-group"><summary>YouTube Creator <span>▾</span></summary><a href="#youtube">YouTube Studio</a></details>
 <details class="nav-group"><summary>Your Workspace <span>▾</span></summary><a href="#dashboard">Dashboard</a><a href="#preferences">Settings</a></details>
 <details class="nav-group"><summary>Help &amp; Updates <span>▾</span></summary><a href="#tutorials">Tutorials</a><a href="#faq">FAQ</a><a href="#safety">Safety</a><a href="#changelog">Changelog</a><a href="#feedback">Feedback</a></details>
@@ -468,12 +491,12 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <section class="ref-quick">
  <div class="ref-section-title"><div><b>ϟ&nbsp; Quick Launch</b><small>Get started with our most popular tools</small></div><a href="#dashboard">View All&nbsp; →</a></div>
  <div class="ref-quick-grid">
-  <a href="#crosshairs"><span>⊕</span><b>Crosshair<br>Creator</b></a>
+  <a href="#fortnite"><span>FN</span><b>Fortnite<br>Hub</b></a><a href="#crosshairs"><span>⊕</span><b>Crosshair<br>Creator</b></a>
   <a href="#aim"><span>🎮</span><b>Aim<br>Trainer</b></a>
   <a href="#performance"><span>◴</span><b>Performance<br>Monitor</b></a>
   <a href="#youtube"><span class="yt-icon">▶</span><b>YouTube<br>Studio</b></a>
   <a href="#macros"><span>⬇</span><b>Macro<br>Configurator</b></a>
-  <a href="#preferences"><span>⚙</span><b>Settings</b></a>
+  <a href="#preferences"><span>⚙</span><b>Settings</b></a><a href="#profile"><span>◉</span><b>Player<br>Profile</b></a>
  </div>
 </section>
 <div class="ref-lower">
@@ -892,8 +915,50 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 </div>
 </section>
 
+
+<section class="view" id="v-fortnite">
+ <div class="fn-hero"><span class="fn-kicker">MACRO BR / COMPETITIVE HUB</span><h2>FORTNITE<br><em>COMMAND CENTER</em></h2><p>Your Fortnite settings, practice tools and performance guides in one place.</p><div class="fn-actions"><a class="btn primary" href="#sensitivity">Build your settings</a><a class="btn" href="#aim">Start training</a></div><small>Independent community toolkit · Not affiliated with Epic Games</small></div>
+ <div class="fn-grid">
+  <a class="fn-tile" href="#keybinds"><b>01 / KEYBINDS</b><strong>Keybind Studio</strong><span>Build and save a Fortnite keyboard layout.</span></a>
+  <a class="fn-tile" href="#sensitivity"><b>02 / SETTINGS</b><strong>Sensitivity Studio</strong><span>Save mouse and controller profiles and compare values.</span></a>
+  <a class="fn-tile" href="#aim"><b>03 / TRAINING</b><strong>Aim Trainer</strong><span>Flick, tracking, precision and target-switch drills.</span></a>
+  <a class="fn-tile" href="#reaction"><b>04 / REFLEX</b><strong>Reaction Test</strong><span>Practice your reaction time and track your best.</span></a>
+  <a class="fn-tile" href="#crosshairs"><b>05 / CUSTOM</b><strong>Crosshair Studio</strong><span>Create and export a custom practice crosshair.</span></a>
+  <a class="fn-tile" href="#performance"><b>06 / PERFORMANCE</b><strong>Performance Monitor</strong><span>Check browser and device performance indicators.</span></a>
+  <a class="fn-tile" href="#sound"><b>07 / AUDIO</b><strong>Audio Studio</strong><span>Explore browser sound tools and audio setup tips.</span></a>
+  <a class="fn-tile" href="#news"><b>08 / UPDATES</b><strong>Fortnite News</strong><span>Open official Fortnite updates and service status.</span></a>
+ </div>
+ <div class="fn-note"><b>Fair-play note</b><p>MACRO BR provides practice and settings tools. It does not automate building, editing, aiming or other gameplay actions, and it does not promise extra in-game FPS.</p></div>
+</section>
+<section class="view" id="v-sensitivity">
+ <h2>Sensitivity Studio</h2><p>Save two settings profiles and compare their values. Fortnite settings are personal; this tool does not claim to convert them perfectly between games.</p>
+ <div class="grid">
+  <div class="card"><h3>Profile A</h3><label>Profile name<input id="sensAName" maxlength="32" value="My Fortnite setup"></label><label>Input type<select id="sensAType"><option>Mouse &amp; keyboard</option><option>Controller</option></select></label><label>DPI (mouse only)<input id="sensADpi" type="number" min="100" max="32000" value="800"></label><label>X sensitivity (%)<input id="sensAX" type="number" min="1" max="100" step=".1" value="8"></label><label>Y sensitivity (%)<input id="sensAY" type="number" min="1" max="100" step=".1" value="8"></label><label>Targeting / ADS (%)<input id="sensAAds" type="number" min="1" max="100" step=".1" value="40"></label><label>Scope sensitivity (%)<input id="sensAScope" type="number" min="1" max="100" step=".1" value="40"></label></div>
+  <div class="card"><h3>Profile B</h3><label>Profile name<input id="sensBName" maxlength="32" value="Alternative setup"></label><label>Input type<select id="sensBType"><option>Mouse &amp; keyboard</option><option>Controller</option></select></label><label>DPI (mouse only)<input id="sensBDpi" type="number" min="100" max="32000" value="1600"></label><label>X sensitivity (%)<input id="sensBX" type="number" min="1" max="100" step=".1" value="5"></label><label>Y sensitivity (%)<input id="sensBY" type="number" min="1" max="100" step=".1" value="5"></label><label>Targeting / ADS (%)<input id="sensBAds" type="number" min="1" max="100" step=".1" value="35"></label><label>Scope sensitivity (%)<input id="sensBScope" type="number" min="1" max="100" step=".1" value="35"></label></div>
+ </div>
+ <div class="row" style="margin-top:12px"><button class="primary" id="sensCompare">Compare profiles</button><button id="sensSave">Save profiles</button><button id="sensLoad">Load saved profiles</button></div><div class="card" id="sensResult" aria-live="polite">Enter your values, then compare the profiles.</div>
+</section>
+<section class="view" id="v-profile">
+ <h2>Player Profile</h2><p>Create a local MACRO BR player card. This profile stays in this browser; it is not an online account.</p>
+ <div class="card profile-card"><div class="profile-mark" id="profileMark">MBR</div><div class="profile-fields"><label>Display name<input id="profileName" maxlength="24" value="Player"></label><label>Main game<select id="profileGame"><option>Fortnite</option><option>Roblox</option><option>Both</option></select></label><label>Platform<select id="profilePlatform"><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Mobile</option></select></label><label>About<textarea id="profileAbout" maxlength="140" rows="3" placeholder="Write a short gaming bio…"></textarea></label><button class="primary" id="profileSave">Save player card</button><span id="profileStatus" role="status">Saved only on this device.</span></div></div>
+ </section>
+<section class="view" id="v-leaderboard">
+ <h2>Personal Leaderboard</h2><p>A private leaderboard stored in this browser. Scores are entered by you; MACRO BR does not verify matches or connect to Fortnite.</p>
+ <div class="card"><h3>Add a practice result</h3><div class="row"><label style="flex:1">Player<input id="lbName" maxlength="24" value="Player"></label><label style="flex:1">Drill<select id="lbDrill"><option>Aim training</option><option>Reaction test</option><option>Build practice</option><option>Other</option></select></label><label style="flex:1">Score / time<input id="lbScore" maxlength="20" placeholder="e.g. 245 ms"></label></div><button class="primary" id="lbAdd">Add result</button><button id="lbClear">Clear local results</button><p id="lbStatus" role="status"></p></div>
+ <div class="card"><h3>Your records</h3><div id="lbRows" class="lb-list">No results yet. Add your first practice result.</div></div>
+</section>
+<section class="view" id="v-showcase">
+ <h2>Setup Showcase</h2><p>Explore example gaming setups and use the checklist to plan your own desk.</p>
+ <div class="show-grid"><article class="show-card"><div class="show-art show-red">01 <span>COMPETITIVE</span></div><h3>Minimal KBM setup</h3><p>Keyboard, lightweight mouse, large mousepad and a stable monitor stand.</p></article><article class="show-card"><div class="show-art show-steel">02 <span>CONSOLE</span></div><h3>Console station</h3><p>Console, controller charging spot, headset and a tidy display area.</p></article><article class="show-card"><div class="show-art show-night">03 <span>LOW-CLUTTER</span></div><h3>Clean desk setup</h3><p>Simple cable management, comfortable lighting and only the gear you use.</p></article></div>
+ <div class="card"><h3>My setup checklist</h3><div class="setup-checks"><label><input type="checkbox" data-setup="display"> Display and stand arranged</label><label><input type="checkbox" data-setup="audio"> Headset and audio checked</label><label><input type="checkbox" data-setup="input"> Keyboard / controller ready</label><label><input type="checkbox" data-setup="network"> Network connection checked</label><label><input type="checkbox" data-setup="cables"> Cables safely organised</label></div><p id="setupProgress">0 / 5 complete</p></div>
+</section>
+<section class="view" id="v-news">
+ <h2>Gaming News &amp; Updates</h2><p>Official links for Fortnite announcements, service status and MACRO BR updates.</p>
+ <div class="news-list"><a class="news-card" href="https://www.fortnite.com/news" target="_blank" rel="noopener"><b>FORTNITE / OFFICIAL NEWS</b><strong>Fortnite News</strong><span>Patch notes, events and announcements from Epic Games.</span><i>Open official news ↗</i></a><a class="news-card" href="https://status.epicgames.com/" target="_blank" rel="noopener"><b>EPIC GAMES / STATUS</b><strong>Service Status</strong><span>Check whether Fortnite and Epic online services are reporting issues.</span><i>Open service status ↗</i></a><a class="news-card" href="#changelog"><b>MACRO BR / RELEASES</b><strong>Website Changelog</strong><span>See what has changed in this independent project.</span><i>View changelog →</i></a></div>
+</section>
+
 </main>
-<footer>MACRO BR 2.0 is an independent project. Not affiliated with or endorsed by Roblox Corporation.</footer>
+<footer>MACRO BR is an independent gaming toolkit. Not affiliated with or endorsed by Epic Games, Fortnite or Roblox Corporation.</footer>
 <div id="toast" role="status"></div>
 <div id="full" hidden role="dialog" aria-label="Full-screen crosshair preview"><canvas id="fullCv"></canvas><div class="row"><button id="fZoom">Zoom 4×</button><button id="fClose">Close (Esc)</button></div></div>
 <script>
@@ -903,7 +968,7 @@ function load(k,d){try{return Object.assign({},d,JSON.parse(localStorage.getItem
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 
 /* routing */
-const VIEWS=['home','youtube','keyboard','mouse','controller','reaction','keybinds','gallery','sound','performance','robloxboost','library','aim','crosshairs','macros','downloads','dashboard','preferences','tutorials','faq','safety','changelog','feedback'];let view='home';
+const VIEWS=['home','fortnite','sensitivity','profile','leaderboard','showcase','news','youtube','keyboard','mouse','controller','reaction','keybinds','gallery','sound','performance','robloxboost','library','aim','crosshairs','macros','downloads','dashboard','preferences','tutorials','faq','safety','changelog','feedback'];let view='home';
 function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';rememberRecent(view);if(view==='dashboard'&&window.drawDash)drawDash();
  VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===view));
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -1777,6 +1842,20 @@ $('ytDescMake').onclick=()=>{const summary=$('ytDescSummary').value.trim(),links
 $('ytDescCopy').onclick=()=>copyText($('ytDescOut').textContent,$('ytDescOut'));
 $('ytMontageMake').onclick=()=>{const a=$('ytMontageItems').value.split(/\n/).map(x=>x.trim()).filter(Boolean);$('ytMontageOut').textContent=a.length?a.map((x,i)=>(i+1)+'. '+x).join('\n'):'Add at least one clip or moment.'};
 $('ytMontageCopy').onclick=()=>copyText($('ytMontageOut').textContent,$('ytMontageOut'));
+
+
+/* MACRO BR expansion: Fortnite hub, local profile, settings and personal records */
+function val(id){return $(id).value}
+function profileRead(){return{name:val('profileName').trim()||'Player',game:val('profileGame'),platform:val('profilePlatform'),about:val('profileAbout').trim()}}
+function profilePaint(p){$('profileName').value=p.name||'Player';$('profileGame').value=p.game||'Fortnite';$('profilePlatform').value=p.platform||'PC';$('profileAbout').value=p.about||'';$('profileMark').textContent=(p.name||'Player').split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()}
+function profileInit(){let p;try{p=JSON.parse(localStorage.getItem('mbr-player-profile')||'null')}catch{}if(p)profilePaint(p);else profilePaint(profileRead());$('profileSave').onclick=()=>{const p=profileRead();try{localStorage.setItem('mbr-player-profile',JSON.stringify(p));profilePaint(p);$('profileStatus').textContent='Player card saved on this device.';toast('Player card saved')}catch{$('profileStatus').textContent='Could not save in this browser.'}}}
+function sensValues(prefix){return{name:val(prefix+'Name').trim()||'Profile',type:val(prefix+'Type'),dpi:Number(val(prefix+'Dpi'))||800,x:Number(val(prefix+'X'))||0,y:Number(val(prefix+'Y'))||0,ads:Number(val(prefix+'Ads'))||0,scope:Number(val(prefix+'Scope'))||0}}
+function sensInit(){const keys=['sensAName','sensAType','sensADpi','sensAX','sensAY','sensAAds','sensAScope','sensBName','sensBType','sensBDpi','sensBX','sensBY','sensBAds','sensBScope'];const read=()=>Object.fromEntries(keys.map(k=>[k,val(k)]));const write=o=>keys.forEach(k=>{if(o&&o[k]!==undefined)$(k).value=o[k]});$('sensCompare').onclick=()=>{const a=sensValues('sensA'),b=sensValues('sensB'),rows=['PROFILE COMPARISON',a.name+' vs '+b.name,'', 'Input: '+a.type+' / '+b.type,'X sensitivity: '+a.x+'% / '+b.x+'% ('+(a.x-b.x>0?'+':'')+(a.x-b.x).toFixed(1)+' percentage points)','Y sensitivity: '+a.y+'% / '+b.y+'%','ADS: '+a.ads+'% / '+b.ads+'%','Scope: '+a.scope+'% / '+b.scope+'%'];if(a.type==='Mouse & keyboard'&&b.type==='Mouse & keyboard')rows.push('DPI: '+a.dpi+' / '+b.dpi,'eDPI-style comparison: '+(a.dpi*a.x/100).toFixed(1)+' / '+(b.dpi*b.x/100).toFixed(1)+' (DPI × X percentage; comparison only)');rows.push('','This is a side-by-side comparison, not an exact conversion between games or input types.');$('sensResult').textContent=rows.join('\n')};$('sensSave').onclick=()=>{try{localStorage.setItem('mbr-sens-profiles',JSON.stringify(read()));toast('Sensitivity profiles saved')}catch{toast('Could not save profiles')}};$('sensLoad').onclick=()=>{try{const o=JSON.parse(localStorage.getItem('mbr-sens-profiles')||'null');if(o){write(o);toast('Saved profiles loaded')}else toast('No saved profiles found')}catch{toast('Saved profiles could not be loaded')}}}
+function lbLoad(){try{return JSON.parse(localStorage.getItem('mbr-local-leaderboard')||'[]')}catch{return[]}}
+function lbPaint(){const rows=lbLoad();$('lbRows').replaceChildren();if(!rows.length){$('lbRows').textContent='No results yet. Add your first practice result.';return}rows.slice().reverse().forEach((r,i)=>{const el=document.createElement('div');el.className='lb-row';const left=document.createElement('span'),right=document.createElement('b');left.textContent=(r.name||'Player')+' · '+r.drill;right.textContent=r.score;el.append(left,right);$('lbRows').append(el)})}
+function lbInit(){$('lbAdd').onclick=()=>{const score=val('lbScore').trim();if(!score){$('lbStatus').textContent='Enter a score or time first.';return}const rows=lbLoad();rows.push({name:val('lbName').trim()||'Player',drill:val('lbDrill'),score,at:Date.now()});try{localStorage.setItem('mbr-local-leaderboard',JSON.stringify(rows.slice(-30)));$('lbScore').value='';$('lbStatus').textContent='Result added to this browser only.';lbPaint()}catch{$('lbStatus').textContent='Could not save this result.'}};$('lbClear').onclick=()=>{localStorage.removeItem('mbr-local-leaderboard');$('lbStatus').textContent='Local results cleared.';lbPaint()};lbPaint()}
+function setupInit(){const checks=[...document.querySelectorAll('[data-setup]')];try{const o=JSON.parse(localStorage.getItem('mbr-setup-checks')||'{}');checks.forEach(c=>c.checked=!!o[c.dataset.setup])}catch{}const update=()=>{const o={};checks.forEach(c=>o[c.dataset.setup]=c.checked);try{localStorage.setItem('mbr-setup-checks',JSON.stringify(o))}catch{}$('setupProgress').textContent=checks.filter(c=>c.checked).length+' / '+checks.length+' complete'};checks.forEach(c=>c.addEventListener('change',update));update()}
+profileInit();sensInit();lbInit();setupInit();
 
 addEventListener('hashchange',route);showCfg();showX();drawLib();drawDash();apply();fbSync();
 if(!location.hash&&set.start!=='home'&&VIEWS.includes(set.start))history.replaceState(null,'','#'+set.start);
